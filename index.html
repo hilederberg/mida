@@ -43,6 +43,22 @@ h1{font-size:clamp(44px,9vw,64px)}
 <div class="shelf" id="shelf"></div></section>
 
 <style>
+.oth{background:var(--card);margin-block:6px 18px;padding-block:20px}.grid{display:grid;gap:24px}@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+.oth h2{font-size:30px}.oth details{margin-top:12px}.oth summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;text-decoration:underline;text-underline-offset:3px}.oth .seg span,.oth #tcol button{background:var(--blk)}.oth .seg input:checked+span{background:var(--ink)}.oth textarea{direction:ltr;text-align:left;min-height:132px;margin-top:8px}.tsc{margin-top:8px;display:grid;gap:8px;justify-items:start}.btn{position:relative;display:flex;align-items:center;min-height:44px;padding:8px 16px;background:var(--ink);color:var(--bg);border-radius:10px;font-weight:600;cursor:pointer;overflow:hidden}.btn input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}.btn:focus-within{outline:3px solid var(--pin);outline-offset:2px}#tcol{display:flex;gap:6px;flex-wrap:wrap}#tcol [aria-pressed=true]{background:var(--ink);color:var(--bg)}.oth .seg{margin-block:12px}
+.tsc p:empty,#tcol:empty,.out:empty{display:none}.out{font-size:17px;margin-top:14px;max-width:620px;display:grid;gap:10px;align-content:start}.out .big{display:flex;gap:14px;align-items:center}.out .big .k{background:var(--tape);color:var(--tink);font-size:72px;padding:6px 20px 0;border-radius:6px;direction:ltr}
+.out ul{margin:0;padding:0;list-style:none}.out li.on{font-weight:700;background:var(--tape);color:var(--tink);padding-inline:8px;border-radius:4px}.out li{display:flex;justify-content:space-between;gap:12px;border-top:1.5px solid color-mix(in srgb,var(--ink) 18%,transparent);padding-block:6px}
+footer{background:var(--ink);color:var(--bg);padding-block:28px 40px}footer .w{display:grid;gap:12px}footer button{background:var(--bg);color:var(--ink)}footer input{color:var(--ink)}footer .mv{display:flex;gap:8px;flex-wrap:wrap}footer .mv input{flex:1 1 200px;max-width:360px}
+</style>
+<section class="oth" id="oth" aria-labelledby="oh"><div class="w"><h2 id="oh">מזמינים מ-Shein,‏ AliExpress או Temu?</h2>
+<p style="margin-top:6px">מצלמים מסך של טבלת המידות בעמוד המוצר, ומקבלים את המידה. אם הטבלה ארוכה, אפשר לבחור כמה צילומים יחד. אם בטלפון אין טבלה, לוחצים על מידה ומצלמים את המספרים שלה, וכך על עוד מידה או שתיים.</p>
+<div class="tsc"><label class="btn"><input type="file" id="tcam" accept="image/*" multiple>להעלות צילום של הטבלה</label><p id="tmsg" role="status"></p><div id="tcol"></div></div>
+<label id="tty" style="display:block;max-width:280px;margin-top:10px"><span style="font-weight:700">מה הבגד</span><select id="ttype"></select></label>
+<div class="out" id="oout" aria-live="polite"></div>
+<details id="ofix"><summary>לבדוק או להקליד את המספרים</summary><p>מה נמדד בטבלה</p><div class="seg" id="omode" role="radiogroup" aria-label="מה נמדד בטבלה"></div>
+<label for="otxt" id="olab"></label><textarea id="otxt" placeholder="M 96-100&#10;L 100-105&#10;XL 105-110" spellcheck="false"></textarea>
+<label for="oname" style="display:block;margin-top:12px">שם החנות, לא חובה</label><input id="oname" maxlength="40" autocomplete="off"></details></div></section>
+
+<style>
 .ctl{background:var(--bg);padding-block:4px 16px}.ctl .w{display:grid;gap:14px}
 .types{display:flex;gap:4px;overflow-x:auto;padding-bottom:4px;margin-inline:-16px;padding-inline:16px;flex-wrap:nowrap}.types label{flex:none}
 .two{display:flex;gap:14px 32px;flex-wrap:wrap}.two>div>p{font-weight:700;margin-bottom:4px}
@@ -82,18 +98,6 @@ h1{font-size:clamp(44px,9vw,64px)}
 <p class="sm" id="how">הקו האדום הוא הגוף שלכם. הצהוב הוא המידה המומלצת. לחיצה על חנות פותחת הסבר.</p>
 <div id="rows"></div></div></main></div>
 
-<style>
-.oth{padding-block:34px}.grid{display:grid;gap:24px}@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
-.oth textarea{direction:ltr;text-align:left;min-height:132px;margin-top:8px}.tsc{margin-top:8px;display:grid;gap:8px;justify-items:start}.btn{position:relative;display:flex;align-items:center;min-height:44px;padding:8px 16px;background:var(--ink);color:var(--bg);border-radius:10px;font-weight:600;cursor:pointer;overflow:hidden}.btn input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}.btn:focus-within{outline:3px solid var(--pin);outline-offset:2px}#tcol{display:flex;gap:6px;flex-wrap:wrap}#tcol [aria-pressed=true]{background:var(--ink);color:var(--bg)}.oth .seg{margin-block:12px}
-.out{font-size:17px;display:grid;gap:10px;align-content:start}.out .big{display:flex;gap:14px;align-items:center}.out .big .k{background:var(--tape);color:var(--tink);font-size:72px;padding:6px 20px 0;border-radius:6px;direction:ltr}
-.out ul{margin:0;padding:0;list-style:none}.out li{display:flex;justify-content:space-between;gap:12px;border-top:1.5px solid color-mix(in srgb,var(--ink) 18%,transparent);padding-block:6px}
-footer{background:var(--ink);color:var(--bg);padding-block:28px 40px}footer .w{display:grid;gap:12px}footer button{background:var(--bg);color:var(--ink)}footer input{color:var(--ink)}footer .mv{display:flex;gap:8px;flex-wrap:wrap}footer .mv input{flex:1 1 200px;max-width:360px}
-</style>
-<section class="oth"><div class="w grid"><div><h2>חנות אחרת: AliExpress,‏ Temu ועוד</h2>
-<p style="margin-top:10px">בחנויות האלה לכל מוצר יש טבלה משלו. העתיקו את המספרים מדף המוצר, שורה לכל מידה.</p>
-<div class="seg" id="omode" role="radiogroup" aria-label="מה כתוב בטבלה"></div>
-<label for="otxt" id="olab"></label><textarea id="otxt" placeholder="M 96-100&#10;L 100-105&#10;XL 105-110" spellcheck="false"></textarea><div class="tsc"><label class="btn"><input type="file" id="tcam" accept="image/*">למלא מצילום מסך של הטבלה</label><p id="tmsg" role="status"></p><div id="tcol"></div></div><label for="oname" style="display:block;margin-top:12px">שם החנות, לא חובה</label><input id="oname" maxlength="40" autocomplete="off"></div>
-<div class="out" id="oout" aria-live="polite"></div></div></section>
 <footer><div class="w"><p>הבגדים נשמרים רק בדפדפן הזה, והתמונות נקראות במכשיר ולא נשלחות לשום מקום. כדי לעבור לטלפון או למחשב אחר, מעתיקים קוד ומדביקים אותו שם.</p>
 <div class="mv"><button id="cp">העתקת הקוד שלי</button><input id="code" placeholder="הדבקת קוד" aria-label="הדבקת קוד" autocomplete="off"><button id="ld">טעינה</button></div>
 <p id="cmsg" role="status"></p><p style="font-size:14px">זו הערכה לפי טבלאות המידות של המותגים. לפני קנייה כדאי להציץ בטבלה שבדף המוצר.</p></div></footer>
@@ -174,7 +178,10 @@ const D={m:{
 }};
 for(const g in D)for(const b in D[g])for(const k of 'LNJ'){const t=D[g][b][k];if(t)D[g][b][k]=t.split(' ').map(r=>{const[z,v]=r.split(':');const o={z};v.split('/').forEach((x,i)=>{if(x!=='_'){const p=x.split('-').map(Number);o['cwh'[i]]=[p[0],p[1]??p[0]]}});return o})}
 const MEAS={c:'חזה',w:'מותן',h:'ירכיים'};
-const TYPES={tee:['חולצת טי','top',10],shirt:['חולצה מכופתרת','top',12],knit:['סוודר','top',13],fleece:['פליז וקפוצ\'ון','top',16],coat:['מעיל','top',20],pants:['מכנסיים','bot'],jeans:['ג\'ינס','bot'],dress:['שמלה','dress',8]};
+const TYPES={tee:['חולצת טי','top'],shirt:['חולצה מכופתרת','top'],knit:['סוודר','top'],fleece:['פליז וקפוצ\'ון','top'],coat:['מעיל','top'],pants:['מכנסיים','bot'],jeans:['ג\'ינס','bot'],dress:['שמלה','dress']};
+// how many cm wider than the body each garment is: chest for tops and dresses, waist for trousers. Sources in tests/ease_notes.md
+const EASE={m:{tee:10,shirt:15,knit:9,fleece:16,coat:20,pants:4,jeans:5},f:{tee:2,shirt:12,knit:7,fleece:10,coat:20,pants:4,jeans:10,dress:9}};
+const ease=(t,g,m,taste)=>Math.max(0,(m==='h'?6:m==='w'&&TYPES[t][1]!=='bot'?4:EASE[g][t])+(taste==='tight'?-4:taste==='over'?10:0));
 const need=(t,g)=>TYPES[t][1]==='top'?['c']:TYPES[t][1]==='dress'?['c','w','h']:g==='f'?['w','h']:['w'];
 const kinds=(t,g)=>TYPES[t][1]==='top'?['L']:t==='jeans'?['J','N','L']:t==='dress'?['L','N']:['L','N'];
 function tables(g,b,t){const s=D[g]?.[b];if(!s)return[];let k=kinds(t,g).filter(x=>s[x]);if(k.includes('J'))k=k.filter(x=>x!=='N');
@@ -225,7 +232,7 @@ function told(p,items,g,b,t,cut){const i=items.filter(i=>i.fb&&!i.own&&i.g===g&&
 // reads labels and size tables on the device itself: nothing is uploaded
 const LBL={'American Eagle':['AMERICANEAGLE','AMERICAN','EAGLE','AEO'],'The North Face':['THENORTHFACE','NORTHFACE','NORTH'],"Levi's":['LEVIS','LEVI','LEVISTRAUSS'],'Nike':['NIKE'],'adidas':['ADIDAS'],'Zara':['ZARA','ZARAMAN','ZARAWOMAN','ZARABASIC'],'H&M':['H&M','HM','HENNES','DIVIDED'],'ASOS':['ASOS','ASOSDESIGN'],'FOX':['FOX'],'קסטרו':['CASTRO'],'רנואר':['RENUAR'],'דלתא':['DELTA'],'Hoodies':['HOODIES'],'Shein':['SHEIN','ROMWE','MANFINITY','DAZY'],'Next':['NEXT'],'Amazon Essentials':['AMAZONESSENTIALS','ESSENTIALS'],'boohooMAN':['BOOHOOMAN','BOOHOO'],'Pull&Bear':['PULL&BEAR','PULLBEAR','PULLANDBEAR'],'Mango':['MANGO','MNG']};
 const lev=(a,b)=>{let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const q=[i];for(let j=1;j<=b.length;j++)q[j]=Math.min(p[j]+1,q[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=q}return p[b.length]};
-const LET={XXS:'XXS','2XS':'XXS',XS:'XS',S:'S',M:'M',L:'L',XL:'XL',XXL:'XXL','2XL':'XXL',XXXL:'3XL','3XL':'3XL',SMALL:'S',MEDIUM:'M',LARGE:'L'};
+const LET={XXXS:'XXXS','3XS':'XXXS',XXS:'XXS','2XS':'XXS',XS:'XS',S:'S',M:'M',L:'L',XL:'XL',XXL:'XXL','2XL':'XXL',XXXL:'3XL','3XL':'3XL',SMALL:'S',MEDIUM:'M',LARGE:'L'};
 function label(words){const up=words.map(w=>({...w,t:w.text.toUpperCase().replace(/[’`']/g,'').replace(/[^A-Z0-9&\/]/g,'')})).filter(w=>w.t);
  let brand='',bs=9;const joins=[];up.forEach((w,i)=>{let s='';for(let j=i;j<Math.min(i+3,up.length);j++){s+=up[j].t;joins.push(s)}});
  for(const b in LBL)for(const k of LBL[b])for(const j of joins){const tol=k.length>=8?2:k.length>=5?1:0;const d=lev(j,k);if(d<=tol){const sc=d-k.length*.12;if(sc<bs){bs=sc;brand=b}}}
@@ -234,7 +241,7 @@ function label(words){const up=words.map(w=>({...w,t:w.text.toUpperCase().replac
   const gl=w.t.match(/^(?:EUR?|USA?|UK)(X{0,3}[SL]|M|\dXL)$/);const z=LET[w.t]||(gl&&LET[gl[1]]);
   if(z&&(w.t.length>1||w.confidence>45||eu))add('L',z,c+eu+(w.h||0)*2);
   const n=w.t.match(/^(?:W|EUR?|US|UK)?(\d{1,2})(?:W|R|X\d\d)?$/);
-  if(n&&!/%/.test(w.text)&&!/^L\d/.test(w.t)&&(+n[1]>=24&&+n[1]<=52||(+n[1]<=22&&(eu||/^(US|UK)/.test(w.t))))&&!/^(CN|MEX|MX|KR|JP|IT|FR|RN|CA|L)$/.test(prev))add('N',String(+n[1]),c+eu+(/^W/.test(w.t)?1.5:0)+(/^EU/.test(prev)||/^EU/.test(w.t)?.5:0)+(w.h||0)*2);
+  if(n&&!/%/.test(w.text)&&!/^L\d/.test(w.t)&&(+n[1]>=24&&+n[1]<=52||(+n[1]<=22&&(eu||/^(US|UK)/.test(w.t)||/^\d+R$/.test(w.t)||/^[RP]$/.test(up[i+1]?.t))))&&!/^(CN|MEX|MX|KR|JP|IT|FR|RN|CA|L)$/.test(prev))add('N',String(+n[1]),c+eu+(/^W/.test(w.t)?1.5:0)+(/^EU/.test(prev)||/^EU/.test(w.t)?.5:0)+(w.h||0)*2);
   const wl=w.t.match(/^W(\d\d)L\d\d$/);if(wl)add('N',wl[1],3)});
  sizes.sort((a,b)=>b.s-a.s);return{brand,sizes}}
 let eng=null;const here=p=>new URL(p,document.baseURI).href;
@@ -244,35 +251,122 @@ function engine(tell){return eng??=(async()=>{tell('מכינים את הסורק
  return Tesseract.createWorker([{code:'eng',data:d}],1,{workerPath:here('t/worker.min.js'),corePath:here('t/core.js'),cacheMethod:'none',errorHandler:()=>{}})})().catch(e=>{eng=null;throw e})}
 async function shrink(file,side){const u=URL.createObjectURL(file);try{const i=new Image;i.src=u;await i.decode();const k=Math.min(2,side/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(i.naturalWidth*k);c.height=Math.round(i.naturalHeight*k);c.getContext('2d',{willReadFrequently:true}).drawImage(i,0,0,c.width,c.height);return c}finally{URL.revokeObjectURL(u)}}
 // even out shadows, then stretch contrast
-function grey(c){const x=c.getContext('2d'),d=x.getImageData(0,0,c.width,c.height),a=d.data,h=new Uint32Array(256);for(let i=0;i<a.length;i+=4){const v=(a[i]*77+a[i+1]*151+a[i+2]*28)>>8;a[i]=v;h[v]++}
- const n=a.length/4;let lo=0,hi=255,s=0;while((s+=h[lo])<n*.02)lo++;s=0;while((s+=h[hi])<n*.02)hi--;for(let i=0;i<a.length;i+=4)a[i]=a[i+1]=a[i+2]=Math.max(0,Math.min(255,(a[i]-lo)*255/(hi-lo||1)));x.putImageData(d,0,0);return c}
+function grey(c,flat){const x=c.getContext('2d'),d=x.getImageData(0,0,c.width,c.height),a=d.data,h=new Uint32Array(256);for(let i=0;i<a.length;i+=4){const v=(a[i]*77+a[i+1]*151+a[i+2]*28)>>8;a[i]=v;h[v]++}
+ const n=a.length/4;let lo=0,hi=255,s=0;while((s+=h[lo])<n*.02)lo++;s=0;while((s+=h[hi])<n*.02)hi--;if(flat){lo=0;hi=255}for(let i=0;i<a.length;i+=4)a[i]=a[i+1]=a[i+2]=Math.max(0,Math.min(255,(a[i]-lo)*255/(hi-lo||1)));x.putImageData(d,0,0);return c}
 function turn(c,q,deg=0){if(!q&&!deg)return c;const o=document.createElement('canvas'),x=o.getContext('2d');o.width=q%2?c.height:c.width;o.height=q%2?c.width:c.height;x.translate(o.width/2,o.height/2);x.fillStyle='#808080';x.fillRect(-o.width,-o.height,o.width*2,o.height*2);x.rotate(q*Math.PI/2+deg*Math.PI/180);x.drawImage(c,-c.width/2,-c.height/2);return o}
 async function words(w,c,psm){await w.setParameters({tessedit_pageseg_mode:String(psm)});const{data}=await w.recognize(c,{},{blocks:true,text:false});const out=[];(data.blocks||[]).forEach(b=>b.paragraphs.forEach(p=>p.lines.forEach(l=>l.words.forEach(o=>out.push({text:o.text,confidence:o.confidence,x0:o.bbox.x0,x1:o.bbox.x1,y0:o.bbox.y0,y1:o.bbox.y1,h:(o.bbox.y1-o.bbox.y0)/c.height})))));return out.filter(o=>o.confidence>20)}
+// drop what cannot be a letter: the dark halo around a label's edge, and specks of fabric
+function tidy(a,W,H,tiny=Math.max(W,H)*.007){const n=W*H,seen=new Uint8Array(n),q=new Int32Array(n),box=[],big=Math.max(W,H)*.4;
+ for(let s=0;s<n;s++){if(seen[s]||a[s*4])continue;let e=1,x0=W,x1=0,y0=H,y1=0;q[0]=s;seen[s]=1;
+  for(let i=0;i<e;i++){const k=q[i],x=k%W,y=(k-x)/W;if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;
+   if(x&&!seen[k-1]&&!a[k*4-4]){seen[k-1]=1;q[e++]=k-1}if(x<W-1&&!seen[k+1]&&!a[k*4+4]){seen[k+1]=1;q[e++]=k+1}
+   if(y&&!seen[k-W]&&!a[(k-W)*4]){seen[k-W]=1;q[e++]=k-W}if(y<H-1&&!seen[k+W]&&!a[(k+W)*4]){seen[k+W]=1;q[e++]=k+W}}
+  const w=x1-x0+1,h=y1-y0+1;if(w>big||h>big||w<tiny&&h<tiny)for(let i=0;i<e;i++){const k=q[i]*4;a[k]=a[k+1]=a[k+2]=255}else box.push({x0,x1,y0,y1})}return box}
 // black or white ink whatever the light: compare each pixel with its neighbourhood
-function ink(c,inv){const W=c.width,H=c.height,o=document.createElement('canvas');o.width=W;o.height=H;const d=c.getContext('2d').getImageData(0,0,W,H),a=d.data,S=new Float64Array((W+1)*(H+1)),r=Math.round(Math.max(W,H)/14);
+function ink(c,inv,tiny){const W=c.width,H=c.height,o=document.createElement('canvas');o.width=W;o.height=H;const d=c.getContext('2d').getImageData(0,0,W,H),a=d.data,S=new Float64Array((W+1)*(H+1)),r=Math.round(Math.max(W,H)/14);
  for(let y=0;y<H;y++){let t=0;for(let x=0;x<W;x++){t+=a[(y*W+x)*4];S[(y+1)*(W+1)+x+1]=S[y*(W+1)+x+1]+t}}
  for(let y=0;y<H;y++){const y0=Math.max(0,y-r),y1=Math.min(H,y+r+1);for(let x=0;x<W;x++){const x0=Math.max(0,x-r),x1=Math.min(W,x+r+1),m=(S[y1*(W+1)+x1]-S[y0*(W+1)+x1]-S[y1*(W+1)+x0]+S[y0*(W+1)+x0])/((x1-x0)*(y1-y0)),v=a[(y*W+x)*4],k=(y*W+x)*4;const on=inv?v>m+26:v<m-26;a[k]=a[k+1]=a[k+2]=on?0:255}}
- o.getContext('2d').putImageData(d,0,0);return o}
+ if(tiny){const cut=[],run=(n,len,at,min)=>{for(let l=0;l<n;l++)for(let s=0,i=0;i<=len;i++)if(i===len||a[at(l,i)*4]){if(i-s>min)for(let k=s;k<i;k++)cut.push(at(l,k)*4);s=i+1}};run(H,W,(y,x)=>y*W+x,W*.05);run(W,H,(x,y)=>y*W+x,Math.max(90,H*.06));for(const k of cut)a[k]=a[k+1]=a[k+2]=255}
+ o.box=tidy(a,W,H,tiny);o.getContext('2d').putImageData(d,0,0);return o}
 async function readLabel(file,tell){const w=await engine(tell);tell('קוראים את התווית');const c=grey(await shrink(file,1300));let turnBy=0;const brands={},sizes=[];
  const take=r=>{if(r.brand)brands[r.brand]=(brands[r.brand]||0)+1;r.sizes.forEach(z=>{const o=sizes.find(x=>x.k===z.k&&x.z===z.z);if(o){o.s+=z.s;o.n++}else sizes.push({...z,n:1})})};
  const done=()=>Object.keys(brands).length&&sizes.some(z=>z.s>=1.8);
  const seen=()=>Object.keys(brands).length||sizes.some(z=>z.s>1);
- const pass=async(q,deg)=>{const t=turn(c,q,deg);for(const v of[()=>t,()=>ink(t),()=>ink(t,1)]){take(label(await words(w,v(),11)));if(done())return true}return false};
+ const pass=async(q,deg)=>{const t=turn(c,q,deg);for(const v of[()=>t,()=>ink(t),()=>ink(t,1)]){const p=v(),W=await words(w,p,11),r=label(W);if(p.box&&r.brand&&!r.sizes.length)r.sizes=await lone(w,p,W);take(r);if(done())return true}return false};
  if(!await pass(0,0)&&!await pass(0,8)&&!await pass(0,-8)&&!seen())for(const q of[1,3,2])if(await pass(q,0)||seen()){if(!done())await pass(q,8)||await pass(q,-8);break}
  sizes.sort((a,b)=>b.s-a.s);const brand=Object.entries(brands).sort((a,b)=>b[1]-a[1])[0]?.[0]||'';
  return{brand,sizes:sizes.filter(z=>z.s>.5&&(!brand||typeof D==='undefined'||['m','f'].some(g=>D[g][brand]&&['L','N','J'].some(k=>(k==='L')===(z.k==='L')&&D[g][brand][k]?.some(r=>r.z===z.z))))).slice(0,4)}}
-// a size table: rows that start with a size, then numbers; columns come back so the person can confirm which one
-async function readTable(file,tell,meas){const w=await engine(tell);tell('קוראים את הטבלה');const c=grey(await shrink(file,1700));let best={rows:[]};
- for(const psm of[6,11,4]){const W=await words(w,c,psm);if(!W.length)continue;const hs=W.map(o=>o.y1-o.y0).sort((a,b)=>a-b),mh=hs[hs.length>>1]||10,L=[];
-  W.sort((a,b)=>a.y0+a.y1-b.y0-b.y1).forEach(o=>{const y=(o.y0+o.y1)/2,l=L.at(-1);if(l&&Math.abs(l.y-y)<mh*.7){l.w.push(o);l.y=(l.y*(l.w.length-1)+y)/l.w.length}else L.push({y,w:[o]})});
-  const rows=[];let head=null;L.forEach(l=>{l.w.sort((a,b)=>a.x0-b.x0);const up=l.w.map(o=>o.text.toUpperCase().replace(/[^A-Z0-9.\-]/g,''));
-   const si=up.findIndex((t,i)=>i<2&&(LET[t]||/^(4|5|6)XL$/.test(t)||(/^\d\d$/.test(t)&&+t>=24&&+t<=52)));
-   const nums=l.w.map((o,i)=>i!==si&&/^\d{2,3}(\.\d+)?(-\d{2,3}(\.\d+)?)?$/.test(up[i])?{x:(o.x0+o.x1)/2,v:up[i]}:null).filter(Boolean);
-   if(si>=0&&nums.length)rows.push({z:LET[up[si]]||up[si],n:nums});
-   const re={c:/BUST|CHEST/,w:/WAIST/,h:/HIP/}[meas],hi=up.findIndex(t=>re.test(t));if(hi>=0&&!head&&!rows.length)head=(l.w[hi].x0+l.w[hi].x1)/2});
-  if(rows.length>best.rows.length)best={rows,head};if(rows.length>=3)break}
- const R=best.rows;if(R.length<2)return null;const ref=R.reduce((a,r)=>r.n.length>a.n.length?r:a).n,near=(r,x)=>r.n.reduce((a,o)=>Math.abs(o.x-x)<Math.abs(a.x-x)?o:a).v;
- const cols=ref.map(o=>({x:o.x,lines:R.map(r=>r.z+' '+near(r,o.x))}));let sel=-1;if(best.head!=null)sel=cols.reduce((a,o,i)=>Math.abs(o.x-best.head)<Math.abs(cols[a].x-best.head)?i:a,0);if(cols.length===1)sel=0;return{cols,sel}}
+// a size printed as one letter on its own line is skipped by the reader: find it next to the brand and read it alone
+async function lone(w,c,W){const good=W.filter(o=>o.confidence>60&&o.text.length>2);if(!good.length)return[];const hs=good.map(o=>o.y1-o.y0).sort((a,b)=>a-b),mh=hs[hs.length>>1],x0=Math.min(...good.map(o=>o.x0)),x1=Math.max(...good.map(o=>o.x1)),y0=Math.min(...good.map(o=>o.y0)),y1=Math.max(...good.map(o=>o.y1));
+ const B=(c.box||[]).filter(b=>b.y1-b.y0>mh*.5&&b.y1-b.y0<mh*4),out=[];
+ const solo=B.filter(b=>{const h=b.y1-b.y0,v=(b.x1-b.x0)/h;return v>.35&&v<1.6&&b.x0>x0-h&&b.x1<x1+h&&b.y0>y0-mh*4&&b.y1<y1+mh*4&&!B.some(o=>o!==b&&Math.min(o.y1,b.y1)-Math.max(o.y0,b.y0)>h*.4&&Math.max(o.x0-b.x1,b.x0-o.x1)<h*1.5)}).slice(0,3);
+ for(const b of solo){const h=b.y1-b.y0,k=60/h,p=30,o=document.createElement('canvas'),x=o.getContext('2d');o.width=(b.x1-b.x0)*k+p*2;o.height=60+p*2;x.fillStyle='#fff';x.fillRect(0,0,o.width,o.height);x.drawImage(c,b.x0,b.y0,b.x1-b.x0+1,h+1,p,p,(b.x1-b.x0)*k,60);
+  for(const g of await words(w,o,10)){const t=g.text.toUpperCase().replace(/[^A-Z0-9]/g,'');if(/^[SML]$/.test(t)&&g.confidence>80)out.push({k:'L',z:t,s:g.confidence/100})}}
+ return out}
+// a size table, anywhere in a screenshot. First find the block of numbers, then cut it out, enlarge it and read every cell on its own
+const ORD=['XXXS','XXS','XS','S','M','L','XL','XXL','3XL','4XL','5XL','6XL','7XL','8XL','9XL','10XL'];
+const ordz=z=>z==='0XL'?5:z==='1XL'?6:ORD.includes(z)?ORD.indexOf(z):100+(parseFloat(z)||0);
+function sizeOf(s){if(/^\W*[O0]XL\W*$/i.test(s))return'0XL';if(/^\W*[1I]XL\W*$/.test(s))return'1XL';if(/^\W*(ONE|FREE)\s?SIZE\W*$/i.test(s))return'OneSize';const t=s.toUpperCase().replace(/^[ÉÈ](?=XL$)/,'6').replace(/[^A-Z0-9]+/g,' ').trim().split(' ').map(x=>x.replace(/^(?:EU|US|UK|ASIAN?|CN)(?=\d?X*[SML]$)/,'').replace(/^(\d)[AKY]XL$/,'$1XL').replace(/^SXL$/,'5XL'));
+ for(const x of t){if(LET[x])return LET[x];if(/^([4-9]|10)XL$/.test(x))return x;const m=x.match(/^X{4,9}L$/);if(m)return x.length-1+'XL'}return''}
+const numOf=s=>{const m=s.replace(/[|[\]]/g,'').replace(/[–—~]/g,'-').replace(/,/g,'.').replace(/\s*(CM|IN|")\s*$/i,'').trim().match(/^(\d{1,4}(?:\.\d+)?)(?:\s*-\s*(\d{1,4}(?:\.\d+)?))?$/),f=x=>x>=1000?x/100:x>250?x/10:x;return m?[f(+m[1]),f(+(m[2]||m[1]))]:null};
+const mid=a=>{const s=[...a].sort((x,y)=>x-y);return s[s.length>>1]};
+// every run of ink becomes a cell; a table is cells that repeat down at an even pitch and have company on their row
+function runs(i){const B=i.box.filter(b=>{const h=b.y1-b.y0+1;return h>=7&&h<=80&&b.x1-b.x0<h*4}).sort((a,b)=>a.x0-b.x0),rowsAt=new Map(),C=[];
+ for(const b of B){const h=b.y1-b.y0+1,y=(b.y0+b.y1)/2;let hit=null;for(let k=(y-h)>>4;k<=(y+h)>>4&&!hit;k++)for(const c of rowsAt.get(k)||[])if(b.x0-c.x1<Math.max(h,c.h)*1.1&&b.x0-c.x1>-h&&Math.abs(c.y-y)<Math.max(h,c.h)*.45&&h<c.h*2.2&&c.h<h*2.2){hit=c;break}
+  if(hit){hit.x1=Math.max(hit.x1,b.x1);hit.y0=Math.min(hit.y0,b.y0);hit.y1=Math.max(hit.y1,b.y1);hit.h=Math.max(hit.h,h)}else{const c={...b,h,y,a:[]};hit=c;C.push(c);const k=y>>4;rowsAt.has(k)?rowsAt.get(k).push(c):rowsAt.set(k,[c])}hit.a.push((b.x1-b.x0+1)/h)}
+ const K=C.filter(c=>c.x1-c.x0<c.h*14&&c.h>=8);K.forEach(c=>{c.x=(c.x0+c.x1)/2;c.y=(c.y0+c.y1)/2;c.l=new Set()});return K}
+function blocks(i,inv){const K=runs(i),V=runs(inv);V.forEach(c=>c.inv=1);K.sort((a,b)=>a.y-b.y);
+ const below=K.map((a,n)=>{const o=[];for(let j=n+1;j<K.length&&K[j].y-a.y<a.h*9;j++){const b=K[j];if(b.y-a.y>a.h*1.3&&Math.abs(b.x-a.x)<a.h*1.2&&b.h<a.h*1.5&&a.h<b.h*1.5)o.push(b)}return o}),at=new Map(K.map((c,n)=>[c,n]));
+ K.forEach((a,n)=>below[n].forEach(b=>below[at.get(b)].forEach(c=>{const p=b.y-a.y,q=c.y-b.y;if(Math.abs(p-q)<p*.14){a.l.add(b).add(c);b.l.add(a).add(c);c.l.add(a).add(b);a.p=b.p=c.p=p}})));
+ const G=K.filter(c=>c.l.size),left=new Set(G),out=[];
+ while(left.size){const q=[left.values().next().value];left.delete(q[0]);for(let j=0;j<q.length;j++)for(const b of[...left])if(q[j].l.has(b)||Math.abs(q[j].y-b.y)<b.h*.6&&Math.abs(q[j].x-b.x)<b.h*28&&b.h<q[j].h*1.6&&q[j].h<b.h*1.6){left.delete(b);q.push(b)}
+  const ys=[];q.forEach(c=>{if(!ys.some(y=>Math.abs(y-c.y)<c.h*.6))ys.push(c.y)});if(q.length>=6&&ys.length>=3&&q.length>=ys.length*1.5){const p=mid(q.map(c=>c.p)),h=mid(q.map(c=>c.h)),x0=Math.min(...q.map(c=>c.x0)),x1=Math.max(...q.map(c=>c.x1)),y0=Math.min(...q.map(c=>c.y0)),y1=Math.max(...q.map(c=>c.y1));
+   const over=(c,k)=>Math.abs(k.y-c.y)<h*.6&&k.x0<c.x1+h*.3&&k.x1>c.x0-h*.3,size=c=>c.h<h*1.8&&c.h>h*.55,N=K.filter(c=>c.y>y0-p*1.3&&c.y<y1+p*1.2&&c.x>x0-h*12&&c.x<x1+h*12&&size(c)),
+    head=V.filter(c=>c.y>y0-p*1.5&&c.y<y0&&c.x>x0-h*12&&c.x<x1+h*12&&size(c)&&c.x1-c.x0>h),
+    // a size column that is light on dark, where the first pass saw nothing in most rows
+    S=V.filter(c=>c.x>x0-h*14&&c.x<x1+h*14&&size(c)&&ys.some(y=>Math.abs(y-c.y)<h*.5)),light=S.filter(c=>{const g=S.filter(o=>Math.abs(o.x-c.x)<h);return g.length>=Math.max(3,ys.length*.6)&&g.filter(o=>!N.some(k=>over(o,k))).length>g.length*.6});
+   out.push({n:q.length,h,c:N.filter(k=>!light.some(c=>over(c,k))).concat(head,light)})}}
+ return out.sort((a,b)=>b.n-a.n).slice(0,3)}
+async function cells(w,src,B){const lines=[];for(const c of B.c){const l=lines.find(l=>Math.abs(l.y-c.y)<B.h*.6);if(l)l.c.push(c);else lines.push({y:c.y,c:[c]})}lines.sort((a,b)=>a.y-b.y);
+ const asp=mid(B.c.flatMap(c=>c.a)),wid=asp<.45?.6/asp:1,read=async(b,hard,psm,H=44)=>{const cw=b.x1-b.x0+1,ch=b.y1-b.y0+1,s=H/ch,p=24,o=document.createElement('canvas'),x=o.getContext('2d',{willReadFrequently:true});o.width=Math.round(cw*s*wid);o.height=H;x.imageSmoothingQuality='high';x.drawImage(src,b.x0,b.y0,cw,ch,0,0,o.width,H);const d=x.getImageData(0,0,o.width,H),a=d.data;let lo=255,hi=0;for(let i=0;i<a.length;i+=4){const v=(a[i]*77+a[i+1]*151+a[i+2]*28)>>8;a[i]=v;if(v<lo)lo=v;if(v>hi)hi=v;}const neg=b.inv;
+  for(let i=0;i<a.length;i+=4){let v=(a[i]-lo)*255/(hi-lo||1);if(neg)v=255-v;if(hard)v=v<150?0:255;a[i]=a[i+1]=a[i+2]=v}x.putImageData(d,0,0);const e=document.createElement('canvas'),q=e.getContext('2d');e.width=o.width+p*2;e.height=H+p*2;q.fillStyle='#fff';q.fillRect(0,0,e.width,e.height);q.drawImage(o,p,p);const W=await words(w,e,psm);return{t:W.map(z=>z.text).join(' '),s:W.length?Math.min(...W.map(z=>z.confidence)):0}};
+ const rows=[];for(const l of lines){const row=[];for(const b of l.c){let r=await read(b,0,7);const good=r=>numOf(r.t)||sizeOf(r.t)||/[A-Z]{3}/i.test(r.t);if(r.s<75||!good(r))for(const[h,m]of[[1,7],[0,b.x1-b.x0<B.h*1.6?10:8]]){const q=await read(b,h,m);if(good(q)&&(!good(r)||q.s>r.s))r=q;if(good(r)&&r.s>85)break}
+   row.push({x:b.x,t:r.t,again:async()=>{const o=[];for(const[h,m,H]of[[1,7],[0,8],[1,8],[0,7,30],[0,7,64],[1,7,64],[0,6],[0,13]])o.push((await read(b,h,m,H)).t);return o}})}if(row.length)rows.push(row.sort((a,b)=>a.x-b.x))}
+ return{rows,th:B.h}}
+const HEAD={c:/BUST|CHEST/i,w:/WAIST/i,h:/\bHIP/i,x:/LENGTH|SLEEVE|SHOULDER|HEIGHT|WEIGHT|THIGH|HEM|CUFF/i,s:/\b(US|EU|UK|CN|JP|BR|ASIAN?|INT|TAG|AGE)\b|^SIZE/i};
+function grid({rows,th}){const all=rows.flat().filter(c=>numOf(c.t)||sizeOf(c.t)).sort((a,b)=>a.x-b.x),cols=[];all.forEach(c=>{const l=cols.at(-1);if(l&&c.x-l.x<th*1.6){l.n++;l.x+=(c.x-l.x)/l.n}else cols.push({x:c.x,n:1})});{const t=Math.max(0,...cols.map(c=>c.n))*.4;for(let i=cols.length;i--;)if(cols[i].n<t)cols.splice(i,1)}
+ const at=c=>cols.reduce((a,o,i)=>Math.abs(o.x-c.x)<Math.abs(cols[a].x-c.x)?i:a,0);let M=rows.map(r=>{const o=Array(cols.length).fill('');o.c=[];r.forEach(c=>{const i=cols.length?at(c):0;if(cols.length&&Math.abs(cols[i].x-c.x)<th*3){o[i]+=(o[i]?' ':'')+c.t;o.c[i]=c}});return o});if(!cols.length)return null;
+ const cnt=r=>r.filter(sizeOf).length,turned=Math.max(...M.map(cnt))>=3&&Math.max(...M.map(cnt))>Math.max(...cols.map((_,i)=>cnt(M.map(r=>r[i]))));if(turned)M=M[0].map((_,i)=>Object.assign(M.map(r=>r[i]),{c:M.map(r=>r.c[i])}));
+ const n=M[0].length;let si=0,bc=0;for(let i=0;i<n;i++){const k=cnt(M.map(r=>r[i]));if(k>bc){bc=k;si=i}}let name=sizeOf;
+ if(bc<2){// number sizes climb by one or two; a row that was misread is left blank and filled in below
+  const climb=i=>{const v=M.map((r,j)=>({j,x:numOf(r[i])?.[0]})).filter(o=>o.x!=null),w=v.filter(o=>o.x%1===0&&o.x>=24&&o.x<=60);let top=[];w.forEach((o,k)=>{const l=[o];for(const q of w.slice(k+1)){const e=l.at(-1);if(q.x>e.x&&q.x-e.x<=2*(q.j-e.j))l.push(q)}if(l.length>top.length)top=l});return top.length>2&&top.length>=v.length*.6?top:null},L=[0,n-1].find(climb);if(L==null)return null;si=L;const seen=climb(si);M.forEach((r,j)=>{if(!seen.some(o=>o.j===j)&&r.some((s,i)=>i!==si&&numOf(s)))r[si]=''});name=s=>numOf(s)?.[0]+''||''}
+ const D=M.map(r=>({z:r[si]?name(r[si]):'',t:r[si],n:r.map((s,i)=>i===si?null:numOf(s)),c:r.c})).filter(r=>r.n.some(Boolean));
+ // a size letter that was not read but sits between two that were
+ for(let i=1;i<D.length;i++)if(!D[i].z&&D[i-1].z){let k=i;while(D[k]&&!D[k].z)k++;const O=z=>ordz(z)<100?ordz(z):-1,a=O(D[i-1].z),b=D[k]?O(D[k].z):-1;if(a<0&&D[k]&&+D[k].z-D[i-1].z===k-i+1)for(let j=i;j<k;j++)D[j].z=String(+D[i-1].z+1+j-i);if(a>=0&&b===a+k-i+1)for(let j=i;j<k;j++)D[j].z=ORD[a+1+j-i];else if(!D[k]&&a>=ORD.indexOf('XXL')&&/XL$/i.test(D[i].t||''))D[i].z=ORD[a+1]}
+ const top=M.slice(0,Math.max(0,M.findIndex(r=>r[si]&&name(r[si])&&r.some((s,i)=>i!==si&&numOf(s))))),head=Array(n).fill('');top.forEach(r=>{if(!r.some(numOf))r.forEach((s,i)=>{for(const k in HEAD)if(!head[i]&&HEAD[k].test(s))head[i]=k})});
+ const keep=[...Array(n).keys()].filter(i=>i!==si&&D.filter(r=>r.z&&r.n[i]).length>1);if(si>n/2)keep.reverse();
+ const R=D.filter(r=>r.z&&r.z!=='undefined').map(r=>({z:r.z,n:keep.map(i=>r.n[i]),c:keep.map(i=>r.c[i])}));return R.length>1&&keep.length?mend({rows:R,head:keep.map(i=>head[i]),item:top.some(r=>r.some(s=>/WIDTH/i.test(s)))}):null}
+// sizes grow evenly: a number far off its column was misread. 595 between 58 and 61 is 59.5; anything else is dropped, not guessed
+function mend(T){T.miss=[];const nums=T.rows.flatMap(r=>r.n).filter(Boolean).flat(),fine=inches(nums),at=T.rows.map(r=>ordz(r.z));for(let i=0;i<T.head.length;i++){const P=T.rows.map((r,j)=>({r,j:at[j],v:r.n[i]?.[0]})).filter(p=>p.v!=null);if(P.length<3)continue;const m=mid(P.map(p=>p.v));let f=()=>m;
+  if(P.length>3){const s=[];P.forEach((a,x)=>P.slice(x+1).forEach(b=>b.j!==a.j&&s.push((b.v-a.v)/(b.j-a.j))));const k=mid(s),q=mid(P.map(p=>p.v-k*p.j));f=j=>q+k*j}
+  const tol=P.length>3?Math.max(fine?1.3:3,m*(fine?.05:.07)):m*.35;for(const p of P){const e=f(p.j);if(Math.abs(p.v-e)<=tol)continue;const d=[10,100,.1].find(d=>Math.abs(p.v/d-e)<=tol);p.r.n[i]=d?p.r.n[i].map(x=>x/d):null}
+  if(P.length>3)T.rows.forEach((r,j)=>{if(!r.n[i]&&r.c?.[i])T.miss.push({r,i,e:f(at[j]),tol,c:r.c[i]})})}
+ return T}
+// inches made from whole centimetres give themselves away: 42.52 x 2.54 = 108
+function inches(v){const d=v.filter(x=>x*2%1>1e-6),ok=d.filter(x=>Math.abs(x*5.08-Math.round(x*5.08))<.07);return d.length>=4&&d.length>=v.length*.5&&ok.length>=d.length*.7}
+// which column is the measure we need, and is it the body, the garment around, or the garment lying flat? Columns come ordered from the size outwards
+function guess(T,m,top){if(T.card||T.rows.length===1){const N=T.rows.flatMap(r=>r.n).filter(Boolean).flat(),inch=T.inch??inches(N),V=T.head.map((h,i)=>({i,h,v:mid(T.rows.map(r=>r.n[i]?.[0]).filter(Boolean))*(inch?2.54:1)})).filter(c=>c.v),a=V.filter(c=>c.h===m),b=a.length?a:V.filter(c=>!c.h&&c.v>=(top?76:56)&&c.v<170),c=b.length===1?b[0]:null;return{sel:c?c.i:-1,mode:c&&c.v<(top?72:52)?'flat':'circ',inch,sure:!!c,none:!b.length}}
+ const rows=[...T.rows].sort((a,b)=>ordz(a.z)-ordz(b.z));let inch=inches(rows.flatMap(r=>r.n).filter(Boolean).flat());
+ let C=T.head.map((h,i)=>{const R=rows.filter(r=>r.n[i]),y=R.map(r=>(r.n[i][0]+r.n[i][1])/2),o=r=>ordz(r.z)<100?ordz(r.z):rows.indexOf(r);return{i,h,v:mid(y),s:(y.at(-1)-y[0])/(R.length>1?o(R.at(-1))-o(R[0])||1:1),r:R.filter(r=>r.n[i][1]>r.n[i][0]).length>R.length/2,w:R.every(r=>r.n[i][0]%1===0)}}).filter(c=>c.v);
+ // a column of US sizes: whole numbers two apart next to the size, where the rest is in fine inches or is much bigger
+ C=C.filter(c=>c.h!=='s'&&!(inch&&c.w)&&!(c.i===0&&c.w&&c.v<62&&c.v>=28&&c.s>=.9&&c.s<=2.3&&C.some(x=>x.v>=62&&x.s>=2.6)));if(!C.length)return{sel:-1,mode:'circ',inch,sure:false};
+ const d=[...C].sort((a,b)=>b.v-a.v);if(!inch&&C.length>2&&d[0].v>=30&&d[0].v<62&&d[0].v/d[1].v>1.35)inch=true;if(inch)C=C.map(c=>({...c,v:c.v*2.54,s:c.s*2.54}));
+ const res=(c,mode,sure,more)=>({sel:c?c.i:-1,mode,inch,sure:!!c&&sure,...more}),tall=C.some(c=>c.v>=145&&c.r),U=C.filter(c=>c.v<145&&c.s>0&&!(tall&&c.r&&c.h!==m)),wide=U.filter(c=>c.s>=2.6&&c.v>=(top?58:50)&&c.h!=='x'),range=wide.some(c=>c.r);
+ // lengths and shoulders are measured on the garment only
+ const item=T.item||C.some(c=>!wide.includes(c)&&!c.r&&c.s>0&&c.s<2.6&&c.v<165),named=(c=>c.length===1&&(!wide.length||wide.includes(c[0]))?c[0]:null)(C.filter(c=>c.h===m));
+ if(C.every(c=>c.r)&&tall&&C.length<3&&C.every(c=>c.v>=145||c.h==='x'||c.s>=9||c.s<=0))return{sel:-1,mode:'circ',inch,sure:false,none:true};
+ if(!top){const a=C.filter(c=>c.v>=60&&c.v<145&&c.s>1);for(const x of a)for(const y of a)if(x.i<y.i&&Math.abs(x.v-y.v)<.6&&Math.abs(x.s-y.s)<.3)return res(x,'circ',false,{same:true})}
+ if(wide.length&&(!top||wide.some(c=>c.v>=62))){const W=wide.filter(c=>c.s>=Math.max(...wide.map(x=>x.s))*(top?.7:.5)),lo=W.reduce((a,c)=>c.v<a.v?c:a),hi=W.reduce((a,c)=>c.v>a.v?c:a),q=hi.v/lo.v,mode=range||!item&&!(!top&&W.length===2&&q>1.4)?'body':'circ',known=range||mode==='circ'||W.length>2;
+  if(W.length>1&&!top&&q<1.04)return res(W[0],mode,false,{same:true});if(named)return res(named,mode,known);if(W.length===1)return res(W[0],mode,known);
+  if(!top){if(m==='h')return res(hi,mode,known);if(W.length===2)return res(lo,mode,known);const b=W.filter(c=>c.i<hi.i).at(-1);return res(b||null,mode,known)}
+  if(W.length===2)return res(m==='w'?lo:hi,mode,known&&q>1.08);if(W.length===3&&W[1]===lo)return res(m==='h'?W[2]:m==='w'?lo:W[0],mode,known);return res(null,mode,false)}
+ if(!top&&C.some(c=>c.v>=50&&c.v<75&&c.i===C[0].i)&&C.some(c=>c.v>=70&&c.v<145))return res(null,'circ',false);
+ const L=[...U].sort((a,b)=>b.v-a.v),len=L.length>1&&L[0].v>=62&&L[0].v>L[1].v*1.1?L[0]:null,F=U.filter(c=>c!==len&&c.v>=30&&c.v<75&&c.h!=='x').sort((a,b)=>b.s-a.s);if(named)return res(named,'flat',U.length>1);
+ if(!F.length)return res(null,'flat',false);return res(top?F[0]:null,'flat',top&&U.length>1&&F[0].s>=1.7&&(!F[1]||F[0].s>F[1].s*1.25))}
+// the phone site shows no table, only the numbers of the size that was tapped; some garments come in one size
+async function readCard(w,c){const W=await words(w,grey(c),11),t=W.map(o=>o.text).join(' '),size=s=>sizeOf(s)||(/^\d\d$/.test(s)&&+s>=24&&+s<=60?s:''),z=[...t.matchAll(/\bSize\s*[:;]\s*(\S+)/gi)].map(m=>size(m[1])).find(Boolean),head=[],n=[];let inch;
+ for(const m of t.matchAll(/(Bust|Chest|Waist|Hips?|Length|Shoulder|Sleeve|Thigh|Hem|Cuff)(?:\s+(?:Size|Width|Length|Circumference|Opening))*\s*[:;]\s*(\d+(?:[.,]\d+)?(?:\s*-\s*\d+(?:[.,]\d+)?)?)\s*(cm|["”“″]|'')?/gi)){const v=numOf(m[2]);if(!v)continue;head.push(Object.keys(HEAD).find(k=>HEAD[k].test(m[1]))||'');n.push(v);if(m[3])inch=!/cm/i.test(m[3])}
+ if(z&&n.length)return{card:true,inch,head,rows:[{z,n}]};
+ const i=W.findIndex((o,j)=>/^(one|free)$/i.test(o.text)&&/^size$/i.test(W[j+1]?.text||'')&&Math.abs(W[j+1].y0-o.y0)<(o.y1-o.y0));if(i<0)return null;const o=W[i],h=o.y1-o.y0,y=(o.y0+o.y1)/2,x=q=>(q.x0+q.x1)/2,L=W.filter(q=>Math.abs((q.y0+q.y1)/2-y)<h*.7&&numOf(q.text)).sort((a,b)=>a.x0-b.x0);
+ return L.length?{card:true,head:L.map(q=>{const a=W.filter(p=>p.y1<q.y0&&p.y0>q.y0-h*6&&Math.abs(x(p)-x(q))<h*4).map(p=>p.text).join(' ');return Object.keys(HEAD).find(k=>HEAD[k].test(a))||''}),rows:[{z:'OneSize',n:L.map(q=>numOf(q.text))}]}:null}
+async function readTable(file,tell){const w=await engine(tell);tell('קוראים את הטבלה');const full=await shrink(file,2600),i=ink(grey(full,1),0,1),v=ink(full,1,1);let best=null;
+ for(const B of blocks(i,v)){const g=grid(await cells(w,full,B));if(g&&(!best||g.rows.length*g.head.length>best.rows.length*best.head.length))best=g;if(best&&best.rows.length>2)break}
+ if(best){for(const m of best.miss.slice(0,12))for(const t of await m.c.again()){const v=numOf(t),d=v&&[1,10,100,.1].find(d=>Math.abs(v[0]/d-m.e)<=m.tol);if(d){m.r.n[m.i]=v.map(x=>x/d);break}}best={head:best.head,item:best.item,rows:best.rows.map(r=>({z:r.z,n:r.n}))}}
+ return best||readCard(w,full)}
+// the same table in several screenshots: join the rows
+function joinTables(L){const G=[];L.filter(Boolean).forEach(t=>{const g=G.find(g=>g.head.length===t.head.length&&t.rows.every(r=>{const o=g.rows.find(x=>x.z===r.z);return!o||r.n.every((v,i)=>!v||!o.n[i]||Math.abs(v[0]-o.n[i][0])<1.5)}));
+  if(!g){G.push({rows:t.rows.map(r=>({...r,n:[...r.n]})),head:[...t.head],item:t.item,card:t.card,inch:t.inch});return}t.rows.forEach(r=>{const o=g.rows.find(x=>x.z===r.z);if(!o)g.rows.push(r);else o.n=o.n.map((v,i)=>v||r.n[i])});g.head=g.head.map((h,i)=>h||t.head[i])});
+ if(!G.length)return null;const b=G.reduce((a,g)=>g.rows.length>a.rows.length?g:a);b.rows.sort((a,c)=>ordz(a.z)-ordz(c.z));return mend(b)}
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const EX={m:[{b:'FOX',t:'tee',k:'L',z:'L'},{b:'H&M',t:'knit',k:'L',z:'M'},{b:'קסטרו',t:'coat',k:'L',z:'M',sit:'loose'},{b:"Levi's",t:'jeans',k:'N',z:'32'}],
  f:[{b:'FOX',t:'tee',k:'L',z:'M'},{b:'Zara',t:'dress',k:'L',z:'M'},{b:'רנואר',t:'jeans',k:'N',z:'38'},{b:'H&M',t:'fleece',k:'L',z:'M',sit:'loose'}]};
@@ -307,7 +401,7 @@ function draw(){const dm=demo(),items=its(),t=st.type,g=st.g;B=body(items,st.mea
  items.map(i=>`<button class="tag${bad.has(i.id)?' bad':''}" ${dm?'data-add':`${i.own||i.fb?'data-fb':'data-ed'}="${i.id}"`}><b>${esc(i.b)}</b><span class="k" dir="ltr">${esc(szl(i.g,i.b,i.k,i.z))}</span><small>${TYPES[i.t][0]}${i.cut==='reg'?'':', '+CUTS.find(c=>c[0]===i.cut)[1]}<br>${i.sit==='reg'?'יושב בול':'יושב '+SITS.find(c=>c[0]===i.sit)[1]}</small>${bad.has(i.id)?'<em>לא מסתדר עם השאר</em>':''}</button>`).join('')+
  `<button class="tag add" data-me><svg width="40" height="24" aria-hidden="true"><path d="M2 3h36v18H2zM9 3v8M16 3v12M23 3v8M30 3v12" fill="none" stroke="currentColor" stroke-width="3"/></svg>${mt?`<span>${mt}</span>`:'מדידה עם סרט'}</button>`;
  seg('dept',[['m','גברים'],['f','נשים']],g,v=>{st.g=v;if(v==='m'&&st.type==='dress')st.type='tee';draw()});
- seg('type',Object.entries(TYPES).filter(([k])=>g==='f'||k!=='dress').map(([k,v])=>[k,v[0]]),t,v=>{st.type=v;draw()});
+ seg('type',Object.entries(TYPES).filter(([k])=>g==='f'||k!=='dress').map(([k,v])=>[k,v[0]]),t,v=>{st.type=v;if(v==='dress')st.axis='c';draw()});
  const lt=learn(items,t),taste=st.taste[t]||lt;
  seg('taste',TASTE,taste,v=>{st.taste[t]=v;draw()});seg('cut',CUTS,st.cut,v=>{st.cut=v;draw()});
  $('tnote').textContent=st.taste[t]?`נשמר בנפרד לכל סוג בגד. עכשיו: ${TYPES[t][0]}.`:'הטעם נבחר לפי הבגדים שאוהבים, ואפשר לשנות.';
@@ -337,19 +431,24 @@ function rows(ax,v,taste){const t=st.type,g=st.g,q=$('q').value.trim().toLowerCa
   if(!why.length)why.push('יושב באמצע הטווח של המידה.');
   const r=s[p.k].find(x=>x.z===p.z);why.push(`${lab(p)} בטבלה: ${need(t,g).filter(m=>r[m]).map(m=>`${MEAS[m]} ${r[m][0]===r[m][1]?r[m][0]:r[m][0]+' עד '+r[m][1]}`).join(', ')} ס"מ.`);
   return`<details class="row" data-b="${esc(b)}"${open.has(b)?' open':''}><summary><span class="nm">${esc(b)}${s.s==='n'?'<small>לא רשמי</small>':''}${P[1]?`<small>${P[1].k==='L'?'באותיות':'במספרים'}: <bdi>${esc(lab(P[1]))}</bdi></small>`:''}</span><span class="sz">${sub?`<small>${sub}</small>`:''}<span class="k">${esc(lab(p))}</span></span>${strip?`<span class="strip" aria-hidden="true">${strip}</span>`:''}</summary><div class="more">${why.map(x=>`<p>${esc(x)}</p>`).join('')}<p class="sm">${SRC[s.s]}. ${s.n?esc(s.n)+' ':''}<a href="${esc(s.u)}" target="_blank" rel="noopener">לטבלה</a></p>${demo()||p.off?'':`<div class="act">${P.flatMap(x=>[x.z,x.alt].filter(Boolean).map(z=>`<button data-buy="${esc(b)}|${x.k}|${esc(z)}">הזמנתי <bdi>${esc(szl(g,b,x.k,z))}</bdi></button>`)).join('')}</div>`}</div></details>`}).join('');
- $('rows').innerHTML=L||'<p class="none">אין חנות כזו ברשימה. אפשר להזין את הטבלה שלה למטה.</p>'}
-function other(taste){const t=st.type,g=st.g,ms=need(t,g).filter(m=>B[m]),m=ms.includes(st.axis)?st.axis:ms[0],o=$('oout'),flat=st.omode==='flat',bodyM=st.omode==='body';
- seg('omode',[['body','מידות גוף'],['circ','היקף הבגד'],['flat','רוחב הבגד מונח']],st.omode,v=>{st.omode=v;draw()});
+ $('rows').innerHTML=L||'<p class="none">אין חנות כזו ברשימה. אפשר להעלות צילום של הטבלה שלה, בחלק של Shein ו-AliExpress למעלה.</p>'}
+function other(taste){retab();const t=st.type,g=st.g,ms=need(t,g).filter(m=>B[m]),m=ms.includes(st.axis)?st.axis:ms[0],o=$('oout'),flat=st.omode==='flat',bodyM=st.omode==='body';
+ $('ttype').innerHTML=Object.entries(TYPES).filter(([k])=>g==='f'||k!=='dress').map(([k,v])=>`<option value="${k}"${k===t?' selected':''}>${v[0]}</option>`).join('');
+ seg('omode',[['body','מידות גוף'],['circ','היקף הבגד'],['flat','רוחב הבגד מונח']],tabR?.ask?'':st.omode,v=>{st.omode=v;if(tabR){tabR.ask='';tabR.mode=v}told2();draw()});
  $('olab').textContent=`${TYPES[t][0]}: מידה ואחריה ${flat?'רוחב':'היקף'} ה${m==='h'?'ירכיים':MEAS[m||need(t,g)[0]]} בס"מ`;
- const R=st.otxt.split('\n').map(l=>{const x=l.trim().replace(/[–—~]/g,'-').match(/^(\S+?)[\s:,\t]+(\d+(?:\.\d+)?)(?:\s*-\s*(\d+(?:\.\d+)?))?/);return x?{z:x[1],a:+x[2]*(flat?2:1),b:+(x[3]||x[2])*(flat?2:1)}:null}).filter(Boolean);
- if(!m){o.innerHTML='<p>קודם מוסיפים בגד או מדידה, ואז אפשר להשוות לכל טבלה.</p>';return}
- if(R.length<2){o.innerHTML=`<p>${bodyM?'בטבלאות "Body measurements" כתוב מה מתאים לאיזה גוף.':'בטבלאות "Product measurements" נמדד הבגד עצמו, לכן הוא צריך להיות גדול מהגוף.'}</p><p>אחרי שתי שורות לפחות תופיע כאן המידה.</p>`;return}
+ const least=tabR?1:2,R=st.otxt.split('\n').map(l=>{const x=l.trim().replace(/[–—~]/g,'-').match(/^(\S+?)[\s:,\t]+(\d+(?:\.\d+)?)(?:\s*-\s*(\d+(?:\.\d+)?))?/);return x?{z:x[1]==='OneSize'?'מידה אחת':x[1],a:+x[2]*(flat?2:1),b:+(x[3]||x[2])*(flat?2:1)}:null}).filter(Boolean);
+ $('tty').hidden=!tabR&&R.length<least;if(tabR?.ask){o.innerHTML='';return}
+ if(R.length>=least&&(!m||demo())){o.innerHTML=`<p><b>כדי לדעת מה המידה שלכם צריך קודם ${TYPES[t][1]==='bot'?'מכנסיים':'בגד'} שיושב עליכם טוב.</b> מוסיפים אותו פעם אחת, והטבלה תחושב מיד.</p><div><button class="go" data-cam>לצלם תווית</button> <button data-add style="background:var(--blk)">הוספה ידנית</button></div>`;return}
+ if(!m){o.innerHTML='';return}
+ if(R.length<least){o.innerHTML='';return}
  const v=B[m].v;let best,txt,list,own;
  R.sort((x,y)=>x.a-y.a);
- if(bodyM){const rr=R.map(r=>({z:r.z,[m]:[r.a,r.b]})),E=edges(rr,m),p=pos(E,v)+NET[taste][st.cut],i=Math.max(0,Math.min(E.z.length-1,Math.floor(p)));best=p<-.6||p>E.z.length+.6?'–':E.z[i];own=[E.e[i],E.e[i+1]];txt=p<-.6?'המידות שלכם קטנות מהטבלה.':p>E.z.length+.6?'המידות שלכם גדולות מהטבלה.':`לפי ${MEAS[m]} ${n0(v)} ס"מ.`;list=R.map(r=>[r.z,r.a===r.b?r.a:r.a+'–'+r.b])}
- else{const ez=(m==='c'?TYPES[t][2]:m==='w'?2:6)+(taste==='tight'?-4:taste==='over'?10:0),w=v+Math.max(0,ez);const s=R.map(r=>({z:r.z,c:(r.a+r.b)/2})).sort((x,y)=>Math.abs(x.c-w)-Math.abs(y.c-w))[0];best=flat&&s.c>v*1.35||s.c<v?'–':s.z;{const n=v+s.c-w;own=[n-3.5,n+3.5]}
-  txt=flat&&s.c>v*1.35?'המספרים נראים כמו היקף ולא כמו רוחב. כדאי לעבור ל"היקף הבגד".':s.c<v?'גם המידה הקרובה ביותר קטנה מהגוף. כדאי לוותר על הבגד.':`הבגד יהיה רחב מהגוף ב-${n0(s.c-v)} ס"מ. חיפשנו בערך ${n0(w-v)}, כמו שמקובל ב${TYPES[t][0]} בטעם הזה.`;list=R.map(r=>[r.z,((r.a+r.b)/2-v>0?'+':'')+n0((r.a+r.b)/2-v)+' מהגוף'])}
- o.innerHTML=`<div class="big"><span class="k">${esc(best)}</span><p>${esc(txt)}</p></div><ul>${list.map(([z,x])=>`<li><b dir="ltr">${esc(z)}</b><bdi>${esc(x)}</bdi></li>`).join('')}</ul>${best==='–'||demo()?'':`<div><button class="go" id="obuy">הזמנתי <bdi>${esc(best)}</bdi></button></div>`}`;
+ if(bodyM){const rr=R.map(r=>({z:r.z,[m]:[r.a,r.b]})),E=edges(rr,m),p=pos(E,v)+NET[taste][st.cut],i=Math.max(0,Math.min(E.z.length-1,Math.floor(p)));best=p<-.6||p>E.z.length+.6?'–':E.z[i];own=[E.e[i],E.e[i+1]];txt=p<-.6?'המידות שלכם קטנות מהטבלה.':p>E.z.length+.6?'המידות שלכם גדולות מהטבלה.':`לפי ${MEAS[m]} ${n0(v)} ס"מ, הטבלה מתאימה לגוף שלכם במידה הזו.`;list=R.map(r=>[r.z,r.a===r.b?r.a:r.a+'–'+r.b])}
+ else{const w=v+ease(t,g,m,taste),near=R.map(r=>({z:r.z,c:(r.a+r.b)/2})).sort((x,y)=>Math.abs(x.c-w)-Math.abs(y.c-w)),s=near.find(x=>x.c>=v)||near[0];const off=s.z===R[0].z&&s.c-w>(g==='f'&&m==='c'?20:12);best=flat&&s.c>v*1.35||s.c<v||off?'–':s.z;{const n=v+s.c-w;own=[n-3.5,n+3.5]}
+  txt=flat&&s.c>v*1.35?'המספרים נראים כמו היקף ולא כמו רוחב. כדאי לעבור ל"היקף הבגד".':off?`גם המידה הקטנה ביותר רחבה מהגוף ב-${n0(s.c-v)} ס"מ. כדאי לבדוק שסוג הבגד שנבחר למעלה נכון.`:s.c<v?'גם המידה הקרובה ביותר קטנה מהגוף. כדאי לוותר על הבגד.':`${s.c-v<1?'הבגד יהיה ברוחב של הגוף, צמוד':`הבגד יהיה רחב מהגוף ב-${n0(s.c-v)} ס"מ`}. חיפשנו ${w-v<1?'בגד צמוד':`בערך ${n0(w-v)}`}, כמו שמקובל ב${TYPES[t][0]} בטעם הזה.${s.z===R.at(-1).z&&w-s.c>3?' זו המידה הגדולה ביותר בטבלה שקראנו. אם יש בעמוד גדולה ממנה, כדאי לצלם גם אותה.':''}${t==='pants'&&m==='w'&&s.z!==R[0].z?' אם יש גומי במותן, בדרך כלל תתאים מידה אחת פחות, כי הגומי נמדד רפוי.':''}`;list=R.map(r=>[r.z,((r.a+r.b)/2-v>0?'+':'')+n0((r.a+r.b)/2-v)+' ס"מ מהגוף'])}
+ if(R.length===1&&!bodyM){const c=(R[0].a+R[0].b)/2,d=c-v-ease(t,g,m,taste),all=R[0].z==='מידה אחת',ok=d<=4&&d>=-4&&c>=v;best=ok?R[0].z:'–';const name=all?'הבגד':'מידה '+R[0].z,more=w=>all?'':` כדאי לבדוק באתר מידה ${w} יותר, ולצלם גם אותה.`;
+  txt=c<v?`${name} צר מהגוף ב-${n0(v-c)} ס"מ.${all?' כדאי לוותר עליו.':more('גדולה')}`.replace(/^מידה (\S+) צר /,'מידה $1 צרה '):ok?`הבגד יהיה רחב מהגוף ב-${n0(c-v)} ס"מ, כמו שמקובל ב${TYPES[t][0]} בטעם הזה.`:d>4?`במידה הזו הבגד רחב מהגוף ב-${n0(c-v)} ס"מ, יותר ממה שמקובל ב${TYPES[t][0]} בטעם הזה.${more('קטנה')}`:`במידה הזו הבגד רחב מהגוף רק ב-${n0(c-v)} ס"מ, צמוד יותר ממה שמקובל ב${TYPES[t][0]} בטעם הזה.${more('גדולה')}`}
+ o.innerHTML=`<div class="big"><span class="k">${esc(best)}</span><p>${best==='–'?'':best==='מידה אחת'?'<b>אפשר להזמין.</b> ':`<b>להזמין <bdi>${esc(best)}</bdi>.</b> `}${esc(txt)}</p></div><ul>${list.map(([z,x])=>`<li${z===best?' class="on"':''}><b dir="ltr">${esc(z)}</b><bdi>${esc(x)}</bdi></li>`).join('')}</ul>${best==='–'||demo()?'':`<div><button class="go" id="obuy">הזמנתי <bdi>${esc(best)}</bdi></button></div>`}`;
  if($('obuy'))$('obuy').onclick=()=>order({b:st.oname.trim()||'חנות אחרת',k:'L',z:best,own:{[m]:own}})}
 const LIKE=[['1','כן, ככה'],['s','עדיף צמוד יותר'],['b','עדיף רחב יותר']];
 function order(x){const prev=[...st.orders];st.orders=[...st.orders,{id:'o'+Date.now().toString(36),g:st.g,t:st.type,cut:st.cut,...x}];draw();toast('נשמר בבגדים שלי. כשהוא יגיע, לסמן שם איך הוא יושב',()=>{st.orders=prev;draw()})}
@@ -381,13 +480,21 @@ async function next(){const f=line.shift();if(!f)return;lineAt++;const me=++job;
  if(r.brand&&!fs.b)fs.b=r.brand;const ok=r.brand&&r.sizes.length&&!fs.z&&set(r.sizes[0]);fdraw();
  tell(ok?'קראנו את זה מהתווית. כדאי לוודא, ולסמן מה הבגד ואיך הוא יושב.':r.brand?'זיהינו את המותג. את המידה צריך לבחור.':r.sizes.length?`המידה נראית ${r.sizes[0].z}. את המותג צריך לבחור.`:'לא הצלחנו לקרוא. אפשר לבחור ידנית, או לצלם שוב מקרוב וישר.');
  if(r.brand&&r.sizes.length>1){$('sug').innerHTML='<span>או אולי</span>'+r.sizes.slice(1).map((z,i)=>`<button type="button" data-i="${i+1}" dir="ltr">${esc(z.z)}</button>`).join('');$('sug').onclick=e=>{const b=e.target.closest('[data-i]');if(b){set(r.sizes[+b.dataset.i]);fdraw()}}}}
-$('tcam').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const m=$('tmsg'),col=$('tcol');col.innerHTML='';const g=st.g,ms=need(st.type,g),ax=ms.includes(st.axis)?st.axis:ms[0];
- let r;try{r=await readTable(f,s=>m.textContent=s,ax)}catch{m.textContent='הסורק לא נפתח במכשיר הזה. אפשר להקליד את המספרים.';return}
- if(!r){m.textContent='לא מצאנו טבלה בתמונה. כדאי לחתוך את צילום המסך כך שתופיע רק הטבלה, או להקליד.';return}
- const use=i=>{st.otxt=r.cols[i].lines.join('\n');$('otxt').value=st.otxt;[...col.children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));draw()};
- const big=r.cols.map((c,i)=>i);col.innerHTML=r.cols.length>1?big.map(i=>`<button type="button" data-i="${i}" dir="ltr">${esc(r.cols[i].lines.slice(0,3).map(l=>l.split(' ')[1]).join(', '))}</button>`).join(''):'';
- col.onclick=e=>{const b=e.target.closest('[data-i]');if(b)use(+b.dataset.i)};
- if(r.sel>=0){use(r.sel);m.textContent='מילאנו את השורות. כדאי לוודא מול הטבלה'+(r.cols.length>1?', ואם זו לא העמודה הנכונה לבחור אחרת:':'.')}else m.textContent=`איזו עמודה היא ה${MEAS[ax]==='ירכיים'?'ירכיים':MEAS[ax]}?`};
+// the last table read from screenshots. The column and the kind of measure depend on the garment, so they are worked out again when it changes
+let tabR=null;
+function retab(force){if(!tabR)return;const ms=need(st.type,st.g),ax=ms.includes(st.axis)&&B[st.axis]?st.axis:ms.find(m=>B[m])||ms[0],key=ax+TYPES[st.type][1];if(tabR.key===key&&!force)return;const g=guess(tabR.T,ax,TYPES[st.type][1]!=='bot');Object.assign(tabR,g,{key,ax,ask:g.none?'none':g.sure?'':g.sel<0?'col':'mode'});fillT()}
+function fillT(){const{T,sel,inch,mode}=tabR,c=v=>inch?Math.round(v*25.4)/10:v;if(sel>=0)st.otxt=T.rows.filter(r=>r.n[sel]).map(r=>r.z+' '+c(r.n[sel][0])+(r.n[sel][1]>r.n[sel][0]?'-'+c(r.n[sel][1]):'')).join('\n');else st.otxt='';st.omode=mode;$('otxt').value=st.otxt;told2()}
+function told2(){if(!tabR)return;const{T,sel,ask,ax,inch}=tabR,lost=sel<0?[]:T.rows.filter(r=>!r.n[sel]).map(r=>r.z),name='ה'+(ax==='h'?'ירכיים':MEAS[ax]);$('tcol').innerHTML='';
+ if(ask==='none')$('tmsg').textContent=T.head.every(h=>h==='x'||!h)&&T.rows.some(r=>r.n.some(v=>v&&v[0]>=145))?'בטבלה הזו יש רק גובה ומשקל, ולפיהם אי אפשר לדעת איך הבגד יושב. כדאי לחפש בעמוד טבלה עם מידות הבגד.':`לא מצאנו בצילום את מידת ${name}. כדאי לבדוק שסוג הבגד שנבחר למטה נכון, או לצלם את הטבלה המלאה.`;
+ else if(ask==='col'){$('tmsg').textContent=`איזו עמודה היא ${name}?`;$('tcol').innerHTML=T.head.map((h,i)=>`<button type="button" data-i="${i}" dir="ltr">${esc(T.rows.map(r=>r.n[i]).filter(Boolean).slice(0,3).map(x=>x[0]).join(', '))}</button>`).join('')}
+ else if(ask==='mode'){$('ofix').open=true;$('tmsg').textContent='הטבלה נקראה, אבל לא ברור מה נמדד בה: הגוף, או הבגד עצמו? לבחור למטה, ואז תופיע המידה.'+(T.rows.every(r=>!r.n[sel]||r.n[sel][0]<62)?' אם המספרים באינצ\'ים, לעבור בעמוד ל-CM ולצלם שוב.':'')}
+ else $('tmsg').textContent=`קראנו ${T.rows.length-lost.length===1?'מידה אחת':T.rows.length-lost.length+' מידות'}, לפי ${name} של ${st.omode==='body'?'הגוף':'הבגד'}${inch?', והמרנו מאינצ\'ים לס"מ':''}.${lost.length?` לא הצלחנו לקרוא את ${lost.join(', ')}.`:''}`}
+$('tcol').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;tabR.sel=+b.dataset.i;tabR.ask=tabR.T.rows.some(r=>r.n[tabR.sel]?.[1]>r.n[tabR.sel]?.[0])?'':'mode';fillT();draw()};
+$('ttype').onchange=e=>{st.type=e.target.value;if(st.type==='dress')st.axis='c';draw()};
+$('tcam').onchange=async e=>{const f=[...e.target.files].slice(0,6);e.target.value='';if(!f.length)return;tabR=null;st.otxt=$('otxt').value='';$('tcol').innerHTML='';draw();const m=$('tmsg'),L=[];
+ try{for(const[i,x]of f.entries())L.push(await readTable(x,s=>m.textContent=s+(f.length>1?` (${i+1} מתוך ${f.length})`:'')))}catch{m.textContent='הסורק לא נפתח במכשיר הזה. אפשר להקליד את המספרים.';$('ofix').open=true;return}
+ const T=joinTables(L);if(!T){m.textContent='לא מצאנו טבלת מידות בתמונה. כדאי לוודא שכל הטבלה נראית בצילום, עם שמות המידות, ולצלם שוב. אפשר גם להקליד.';return}
+ tabR={T};draw()};
 function form(i){ed=i?.id||null;fs={g:st.g,t:st.type,b:'',z:'',k:'',cut:'reg',sit:'reg',like:1,...i};$('fdel').hidden=!i;$('dh').textContent=i?'עריכת בגד':'בגד שיש לי';$('ferr').hidden=true;fdraw();$('dg').showModal()}
 function fdraw(){if(fs.g==='m'&&fs.t==='dress')fs.t='tee';
  seg('fdept',[['m','גברים'],['f','נשים']],fs.g,v=>{fs.g=v;fs.z='';fdraw()});seg('ftype',Object.entries(TYPES).filter(([k])=>fs.g==='f'||k!=='dress').map(([k,v])=>[k,v[0]]),fs.t,v=>{fs.t=v;fdraw()});
@@ -409,7 +516,7 @@ document.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>b.closest('dialog
 document.querySelectorAll('dialog').forEach(d=>{d.addEventListener('close',()=>{if(d.id==='dg'&&!d.open){job++;unpic()}snap()});d.onclick=e=>{if(e.target===d)d.close()}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-add],[data-ed],[data-me],[data-or],[data-fb],[data-buy],[data-cam],#start');if(!b)return;if('cam' in b.dataset||b.id==='start')$('cam').click();else if('me' in b.dataset)me();else if(b.dataset.or||b.dataset.fb)feed(b.dataset.or||b.dataset.fb);else if(b.dataset.buy){const[n,k,z]=b.dataset.buy.split('|');order({b:n,k,z})}else if(b.dataset.ed)form(st.items.find(i=>i.id===b.dataset.ed));else form()});
 let tm;function toast(s,undo){const t=$('toast');t.firstElementChild.textContent=s;t.hidden=false;t.lastElementChild.hidden=!undo;t.lastElementChild.onclick=()=>{undo();t.hidden=true};clearTimeout(tm);tm=setTimeout(()=>t.hidden=true,7000)}
-$('q').oninput=draw;$('otxt').value=st.otxt;$('oname').value=st.oname;$('oname').oninput=e=>{st.oname=e.target.value;save()};$('otxt').oninput=e=>{st.otxt=e.target.value;draw()};
+$('q').oninput=draw;$('otxt').value=st.otxt;$('oname').value=st.oname;$('oname').oninput=e=>{st.oname=e.target.value;save()};$('otxt').oninput=e=>{tabR=null;$('tmsg').textContent='';$('tcol').innerHTML='';st.otxt=e.target.value;draw()};
 $('cp').onclick=async()=>{const c=btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify({g:st.g,items:st.items.map(({id,...i})=>i),orders:st.orders.map(({id,...i})=>i),meas:st.meas,taste:st.taste}))));try{await navigator.clipboard.writeText(c);$('cmsg').textContent='הקוד הועתק.'}catch{$('code').value=c;$('code').select();$('cmsg').textContent='לא הצלחנו להעתיק. הקוד נמצא בשדה, אפשר להעתיק ממנו.'}};
 $('ld').onclick=()=>{let o;try{o=clean(JSON.parse(new TextDecoder().decode(Uint8Array.from(atob($('code').value.trim()),c=>c.charCodeAt(0)))))}catch{}
  if(!o||!(o.items.length||o.orders.length||Object.keys(o.meas).length)){$('cmsg').textContent='הקוד לא תקין או ריק. כדאי להעתיק אותו שוב במלואו.';return}

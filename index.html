@@ -254,18 +254,19 @@ function fit(R,{t,g,m,v,taste,cut,mode}){const flat=mode==='flat',bodyM=mode==='
   txt=c<lo?`${name} צר מהגוף ב-${n0(v-c)} ס"מ.${all?' כדאי לוותר עליו.':more('גדולה')}`.replace(/^מידה (\S+) צר /,'מידה $1 צרה '):ok&&c<v?'הטייץ נמדד רפוי, ולכן הוא צר מהגוף ונמתח עליו.':ok?`הבגד יהיה רחב מהגוף ב-${n0(c-v)} ס"מ, כמו שמקובל ב${TYPES[t][0]} בטעם הזה.`:d>4?`במידה הזו הבגד רחב מהגוף ב-${n0(c-v)} ס"מ, יותר ממה שמקובל ב${TYPES[t][0]} בטעם הזה.${more('קטנה')}`:`במידה הזו הבגד רחב מהגוף רק ב-${n0(c-v)} ס"מ, צמוד יותר ממה שמקובל ב${TYPES[t][0]} בטעם הזה.${more('גדולה')}`}
  return{best,txt,list,own,why,gap}}
 // reads labels and size tables on the device itself: nothing is uploaded
-const LBL={'American Eagle':['AMERICANEAGLE','AMERICAN','EAGLE','AEO'],'The North Face':['THENORTHFACE','NORTHFACE','NORTH'],"Levi's":['LEVIS','LEVI','LEVISTRAUSS'],'Nike':['NIKE'],'adidas':['ADIDAS'],'Zara':['ZARA','ZARAMAN','ZARAWOMAN','ZARABASIC'],'H&M':['H&M','HM','HENNES','DIVIDED'],'ASOS':['ASOS','ASOSDESIGN'],'FOX':['FOX'],'קסטרו':['CASTRO'],'רנואר':['RENUAR'],'דלתא':['DELTA'],'Hoodies':['HOODIES'],'Shein':['SHEIN','ROMWE','MANFINITY','DAZY'],'Next':['NEXT'],'Amazon Essentials':['AMAZONESSENTIALS','ESSENTIALS'],'boohooMAN':['BOOHOOMAN','BOOHOO'],'Pull&Bear':['PULL&BEAR','PULLBEAR','PULLANDBEAR'],'Mango':['MANGO','MNG']};
+// 54485 and 03873 are the RN and CA numbers of American Eagle: often sharper on the label than the name
+const LBL={'American Eagle':['AMERICANEAGLE','AMERICAN','EAGLE','AEO','54485','03873'],'The North Face':['THENORTHFACE','NORTHFACE','NORTH'],"Levi's":['LEVIS','LEVI','LEVISTRAUSS'],'Nike':['NIKE'],'adidas':['ADIDAS'],'Zara':['ZARA','ZARAMAN','ZARAWOMAN','ZARABASIC'],'H&M':['H&M','HM','HENNES','DIVIDED'],'ASOS':['ASOS','ASOSDESIGN'],'FOX':['FOX'],'קסטרו':['CASTRO'],'רנואר':['RENUAR'],'דלתא':['DELTA'],'Hoodies':['HOODIES'],'Shein':['SHEIN','ROMWE','MANFINITY','DAZY'],'Next':['NEXT'],'Amazon Essentials':['AMAZONESSENTIALS','ESSENTIALS'],'boohooMAN':['BOOHOOMAN','BOOHOO'],'Pull&Bear':['PULL&BEAR','PULLBEAR','PULLANDBEAR'],'Mango':['MANGO','MNG']};
 const lev=(a,b)=>{let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const q=[i];for(let j=1;j<=b.length;j++)q[j]=Math.min(p[j]+1,q[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=q}return p[b.length]};
 const LET={XXXS:'XXXS','3XS':'XXXS',XXS:'XXS','2XS':'XXS',XS:'XS',S:'S',M:'M',L:'L',XL:'XL',XXL:'XXL','2XL':'XXL',XXXL:'3XL','3XL':'3XL',SMALL:'S',MEDIUM:'M',LARGE:'L'};
 function label(words){const up=words.map(w=>({...w,t:w.text.toUpperCase().replace(/[’`']/g,'').replace(/[^A-Z0-9&\/]/g,'')})).filter(w=>w.t);
  let brand='',bs=9;const joins=[];up.forEach((w,i)=>{let s='';for(let j=i;j<Math.min(i+3,up.length);j++){s+=up[j].t;joins.push(s)}});
- for(const b in LBL)for(const k of LBL[b])for(const j of joins){const tol=k.length>=8?2:k.length>=5?1:0;const d=lev(j,k);if(d<=tol){const sc=d-k.length*.12;if(sc<bs){bs=sc;brand=b}}}
+ for(const b in LBL)for(const k of LBL[b])for(const j of joins){const tol=/^\d/.test(k)?0:k.length>=8?2:k.length>=5?1:0;const d=lev(j,k);if(d<=tol){const sc=d-k.length*.12;if(sc<bs){bs=sc;brand=b}}}
  const sizes=[];const add=(k,z,s)=>{const o=sizes.find(x=>x.k===k&&x.z===z);if(o)o.s+=s;else sizes.push({k,z,s})};
  up.forEach((w,i)=>{const prev=up[i-1]?.t||'',c=w.confidence/100;const eu=/^(EU|EUR|EURO|SIZE|USA?|UK|INT)$/.test(prev)?1:0;
   const gl=w.t.match(/^(?:EUR?|USA?|UK)(X{0,3}[SL]|M|\dXL)$/);const z=LET[w.t]||(gl&&LET[gl[1]]);
   if(z&&(w.t.length>1||w.confidence>45||eu))add('L',z,c+eu+(w.h||0)*2);
   const n=w.t.match(/^(?:W|EUR?|US|UK)?(\d{1,2})(?:W|R|X\d\d)?$/);
-  if(n&&!/%/.test(w.text)&&!/^L\d/.test(w.t)&&(+n[1]>=24&&+n[1]<=52||(+n[1]<=22&&(eu||/^(US|UK)/.test(w.t)||/^\d+R$/.test(w.t)||/^[RP]$/.test(up[i+1]?.t))))&&!/^(CN|MEX|MX|KR|JP|IT|FR|RN|CA|L)$/.test(prev))add('N',String(+n[1]),c+eu+(/^W/.test(w.t)?1.5:0)+(/^EU/.test(prev)||/^EU/.test(w.t)?.5:0)+(w.h||0)*2);
+  if(n&&(eu||w.confidence>=75||!/^\d+$/.test(w.t))&&!/%/.test(w.text)&&!/^L\d/.test(w.t)&&(+n[1]>=24&&+n[1]<=52||(+n[1]<=22&&(eu||/^(US|UK)/.test(w.t)||/^\d+R$/.test(w.t)||/^[RP]$/.test(up[i+1]?.t))))&&!/^(CN|MEX|MX|KR|JP|IT|FR|RN|CA|L)$/.test(prev))add('N',String(+n[1]),c+eu+(/^W/.test(w.t)?1.5:0)+(/^EU/.test(prev)||/^EU/.test(w.t)?.5:0)+(w.h||0)*2);
   const wl=w.t.match(/^W(\d\d)L\d\d$/);if(wl)add('N',wl[1],3)});
  sizes.sort((a,b)=>b.s-a.s);return{brand,sizes}}
 let eng=null;const here=p=>new URL(p,document.baseURI).href;
@@ -292,14 +293,48 @@ function ink(c,inv,tiny){const W=c.width,H=c.height,o=document.createElement('ca
  for(let y=0;y<H;y++){const y0=Math.max(0,y-r),y1=Math.min(H,y+r+1);for(let x=0;x<W;x++){const x0=Math.max(0,x-r),x1=Math.min(W,x+r+1),m=(S[y1*(W+1)+x1]-S[y0*(W+1)+x1]-S[y1*(W+1)+x0]+S[y0*(W+1)+x0])/((x1-x0)*(y1-y0)),v=a[(y*W+x)*4],k=(y*W+x)*4;const on=inv?v>m+26:v<m-26;a[k]=a[k+1]=a[k+2]=on?0:255}}
  if(tiny){const cut=[],run=(n,len,at,min)=>{for(let l=0;l<n;l++)for(let s=0,i=0;i<=len;i++)if(i===len||a[at(l,i)*4]){if(i-s>min)for(let k=s;k<i;k++)cut.push(at(l,k)*4);s=i+1}};run(H,W,(y,x)=>y*W+x,W*.05);run(W,H,(x,y)=>y*W+x,Math.max(90,H*.06));for(const k of cut)a[k]=a[k+1]=a[k+2]=255}
  o.box=tidy(a,W,H,tiny);o.getContext('2d').putImageData(d,0,0);return o}
-async function readLabel(file,tell){const w=await engine(tell);tell('קוראים את התווית');const c=grey(await shrink(file,1300));let turnBy=0;const brands={},sizes=[];
+// a label held at an angle leans both ways: turn it, and push the letters upright. zoom cuts out one part, larger
+function lean(c,deg,k,box,z=1){const o=document.createElement('canvas'),x=o.getContext('2d',{willReadFrequently:true}),[a,b,d,e]=box||[0,0,c.width,c.height];o.width=(d-a)*z;o.height=(e-b)*z;x.fillStyle='#808080';x.fillRect(0,0,o.width,o.height);x.scale(z,z);x.translate(c.width/2-a,c.height/2-b);x.transform(1,0,k,1,0,0);x.rotate(deg*Math.PI/180);x.drawImage(c,-c.width/2,-c.height/2);return o}
+// find the label itself: a smooth four-sided patch, darker or lighter than the cloth. Its corners give the angle and the lean
+function patches(c){const k=260/Math.max(c.width,c.height),W=Math.round(c.width*k),H=Math.round(c.height*k),o=document.createElement('canvas');o.width=W;o.height=H;const x=o.getContext('2d',{willReadFrequently:true});x.imageSmoothingQuality='high';x.drawImage(c,0,0,W,H);const d=x.getImageData(0,0,W,H).data,n=W*H,out=[];
+ for(const[dark,T]of[[1,40],[1,60],[1,85],[0,235],[0,215],[0,195],[0,175]]){const on=i=>dark?d[i*4]<T:d[i*4]>T,seen=new Uint8Array(n),q=new Int32Array(n);
+  for(let s=0;s<n;s++){if(seen[s]||!on(s))continue;let e=1;q[0]=s;seen[s]=1;const L=new Int32Array(H).fill(W),R=new Int32Array(H).fill(-1),far=[[1e9],[-1e9],[-1e9],[1e9]];
+   for(let i=0;i<e;i++){const p=q[i],a=p%W,b=(p-a)/W;if(a<L[b])L[b]=a;if(a>R[b])R[b]=a;const u=a+b,v=a-b;if(u<far[0][0])far[0]=[u,a,b];if(v>far[1][0])far[1]=[v,a,b];if(u>far[2][0])far[2]=[u,a,b];if(v<far[3][0])far[3]=[v,a,b];
+    for(const[t,ok]of[[p-1,a>0],[p+1,a<W-1],[p-W,b>0],[p+W,b<H-1]])if(ok&&!seen[t]&&on(t)){seen[t]=1;q[e++]=t}}
+   if(e<n*.02)continue;let A=0;for(let b=0;b<H;b++)if(R[b]>=0)A+=R[b]-L[b]+1;
+   const P=far.map(f=>[f[1],f[2]]),S=Math.abs(P.reduce((t,p,i)=>{const r=P[(i+1)%4];return t+p[0]*r[1]-r[0]*p[1]},0))/2;
+   const side=P.filter(p=>p[0]<2||p[0]>W-3||p[1]<2||p[1]>H-3).length;
+   if(side>1||S<n*.03||e/A<.6)continue;const fit=Math.abs(1-S/A);if(fit>.15)continue;
+   // a label ends sharply on every side; a fold or a shadow does not
+   const mx=P.reduce((t,p)=>t+p[0]/4,0),my=P.reduce((t,p)=>t+p[1]/4,0),px=(a,b)=>d[(Math.max(0,Math.min(H-1,Math.round(b)))*W+Math.max(0,Math.min(W-1,Math.round(a))))*4];let hit=0;
+   P.forEach((p,i)=>{const r=P[(i+1)%4],l=Math.hypot(r[0]-p[0],r[1]-p[1])||1;let nx=(r[1]-p[1])/l,ny=(p[0]-r[0])/l;if(nx*(p[0]-mx)+ny*(p[1]-my)<0){nx=-nx;ny=-ny}for(let j=1;j<=10;j++){const a=p[0]+(r[0]-p[0])*j/11,b=p[1]+(r[1]-p[1])*j/11,v=px(a+nx*5,b+ny*5)-px(a-nx*4,b-ny*4);if((dark?v:-v)>30)hit++}});if(hit<30)continue;
+   const same=out.find(z=>z.dark===dark&&z.P.every((p,i)=>Math.hypot(p[0]-P[i][0],p[1]-P[i][1])<12));if(same){if(hit>same.hit)Object.assign(same,{P,fit,hit});continue}out.push({P,fit,hit,dark,S:S/n})}}
+ return out.sort((a,b)=>b.hit-a.hit||a.fit-b.fit).slice(0,2).map(z=>({...z,P:z.P.map(p=>[(p[0]+.5)/k,(p[1]+.5)/k])}))}
+// pull the four corners into a straight picture, dark on light
+function flatten(c,{P,dark},side=1100){const D2=(a,b)=>Math.hypot(P[a][0]-P[b][0],P[a][1]-P[b][1]),w=(D2(0,1)+D2(3,2))/2,h=(D2(0,3)+D2(1,2))/2,z=Math.min(2,side/Math.max(w,h)),W=Math.round(w*z),H=Math.round(h*z),s=c.getContext('2d').getImageData(0,0,c.width,c.height).data,o=document.createElement('canvas'),x=o.getContext('2d',{willReadFrequently:true});o.width=W;o.height=H;const d=x.createImageData(W,H),e=.02;
+ for(let y=0;y<H;y++)for(let i=0;i<W;i++){const u=e+(1-2*e)*i/W,v=e+(1-2*e)*y/H,m=t=>(P[0][t]*(1-u)+P[1][t]*u)*(1-v)+(P[3][t]*(1-u)+P[2][t]*u)*v,X=Math.max(0,Math.min(c.width-1.01,m(0))),Y=Math.max(0,Math.min(c.height-1.01,m(1))),a=X|0,b=Y|0,f=X-a,g=Y-b,j=(b*c.width+a)*4,l=c.width*4,r=(s[j]*(1-f)+s[j+4]*f)*(1-g)+(s[j+l]*(1-f)+s[j+l+4]*f)*g,q=(y*W+i)*4;d.data[q]=d.data[q+1]=d.data[q+2]=dark?255-r:r;d.data[q+3]=255}
+ x.putImageData(d,0,0);return grey(o)}
+async function readLabel(file,tell){const w=await engine(tell);tell('קוראים את התווית');const c=grey(await shrink(file,1300));const brands={},sizes=[];
  const take=r=>{if(r.brand)brands[r.brand]=(brands[r.brand]||0)+1;r.sizes.forEach(z=>{const o=sizes.find(x=>x.k===z.k&&x.z===z.z);if(o){o.s+=z.s;o.n++}else sizes.push({...z,n:1})})};
- const done=()=>Object.keys(brands).length&&sizes.some(z=>z.s>=1.8);
+ const done=()=>Object.keys(brands).length&&sizes.some(z=>z.s>=1.8||z.n>1&&z.s>=1.4);
  const seen=()=>Object.keys(brands).length||sizes.some(z=>z.s>1);
- const pass=async(q,deg)=>{const t=turn(c,q,deg);for(const v of[()=>t,()=>ink(t),()=>ink(t,1)]){const p=v(),W=await words(w,p,11),r=label(W);if(p.box&&r.brand&&!r.sizes.length)r.sizes=await lone(w,p,W);take(r);if(done())return true}return false};
- if(!await pass(0,0)&&!await pass(0,8)&&!await pass(0,-8)&&!seen())for(const q of[1,3,2])if(await pass(q,0)||seen()){if(!done())await pass(q,8)||await pass(q,-8);break}
+ const read=async(p,W)=>{W??=await words(w,p,11);const r=label(W);if(p.box&&(!r.sizes.length||r.sizes[0].s<1))for(const z of await lone(w,p,W)){const o=r.sizes.find(x=>x.k===z.k&&x.z===z.z);if(o)o.s+=z.s;else r.sizes.push(z)}take(r);return done()};
+ const sure=()=>{const[a,b]=sizes.map(z=>z.s).sort((p,q)=>q-p);return Object.keys(brands).length===1&&a>=.85&&!(b>a/2)};
+ // the label cut out and straightened: clean enough to believe at once
+ const cut=async()=>{const big=grey(await shrink(file,2000));for(const z of patches(big)){const g=flatten(big,z);for(const v of[()=>ink(g),()=>g]){if(await read(v()))return true;if(sure())return true}}return false};
+ // the name was found but the size is not sure: read again, larger, around the words that were clear
+ let close=0;const near=async(W,v,t)=>{const g=W.filter(o=>o.confidence>75&&/[A-Za-z]{3}/.test(o.text));if(close>1||!g.length)return false;close++;
+  const x0=Math.min(...g.map(o=>o.x0)),x1=Math.max(...g.map(o=>o.x1)),y0=Math.min(...g.map(o=>o.y0)),y1=Math.max(...g.map(o=>o.y1)),m=Math.max(...g.map(o=>o.y1-o.y0))*2.5,b=[Math.max(0,x0-m),Math.max(0,y0-m),Math.min(t.width,x1+m),Math.min(t.height,y1+m)],z=Math.min(1.6,900/Math.max(b[2]-b[0],b[3]-b[1]));return read(v(lean(t,0,0,b,z)))};
+ const rough=ink(c).box.length>500;
+ const pass=async(q,deg)=>{const t=turn(c,q,deg);for(const v of rough?[t=>ink(t,1),t=>ink(t)]:[t=>t,t=>ink(t),t=>ink(t,1)]){const p=v(t),W=await words(w,p,11);if(await read(p,W)||label(W).brand&&await near(W,v,t))return true}return false};
+ const slant=async()=>{const big=grey(await shrink(file,1800));for(const[deg,k]of[[-7,-.2],[7,.2],[0,-.2],[0,.2]]){const p=ink(lean(big,deg,k)),W=await words(w,p,11);if(await read(p,W)||sure())return true;
+   const g=W.filter(o=>o.confidence>75&&o.text.replace(/[^A-Za-z0-9]/g,'').length>3);if(g.length<3)continue;
+   // real words: this is the right angle. The name and the size stand above the small print, so look closer there
+   const x0=Math.min(...g.map(o=>o.x0)),x1=Math.max(...g.map(o=>o.x1)),y0=Math.min(...g.map(o=>o.y0)),y1=Math.max(...g.map(o=>o.y1)),m=(x1-x0)*.3,box=[Math.max(0,x0-m),Math.max(0,y0-Math.max(y1-y0,x1-x0)),Math.min(big.width,x1+m),Math.min(big.height,y1+m)];
+   const z=Math.min(2,1600/Math.max(box[2]-box[0],box[3]-box[1]));for(const d of[0,-3,3])if(await read(ink(lean(big,deg+d,k,box,z))))return true;return sure()}return false};
+ if(!await cut()&&!await pass(0,0)&&!await slant()&&!await pass(0,8)&&!await pass(0,-8)&&!seen())for(const q of[1,3,2])if(await pass(q,0)||seen()){if(!done())await pass(q,8)||await pass(q,-8);break}
  sizes.sort((a,b)=>b.s-a.s);const brand=Object.entries(brands).sort((a,b)=>b[1]-a[1])[0]?.[0]||'';
- return{brand,sizes:sizes.filter(z=>z.s>.5&&(!brand||typeof D==='undefined'||['m','f'].some(g=>D[g][brand]&&['L','N','J'].some(k=>(k==='L')===(z.k==='L')&&D[g][brand][k]?.some(r=>r.z===z.z))))).slice(0,4)}}
+ return{brand,sizes:sizes.filter(z=>z.s>.5&&(brand||z.s>1)&&(!brand||typeof D==='undefined'||['m','f'].some(g=>D[g][brand]&&['L','N','J'].some(k=>(k==='L')===(z.k==='L')&&D[g][brand][k]?.some(r=>r.z===z.z))))).slice(0,4)}}
 // a size printed as one letter on its own line is skipped by the reader: find it next to the brand and read it alone
 async function lone(w,c,W){const good=W.filter(o=>o.confidence>60&&o.text.length>2);if(!good.length)return[];const hs=good.map(o=>o.y1-o.y0).sort((a,b)=>a-b),mh=hs[hs.length>>1],x0=Math.min(...good.map(o=>o.x0)),x1=Math.max(...good.map(o=>o.x1)),y0=Math.min(...good.map(o=>o.y0)),y1=Math.max(...good.map(o=>o.y1));
  const B=(c.box||[]).filter(b=>b.y1-b.y0>mh*.5&&b.y1-b.y0<mh*4),out=[];

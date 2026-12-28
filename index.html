@@ -35,7 +35,7 @@ option{display:flex;align-items:center;gap:8px;min-height:48px;padding:0 16px;bo
 #ftype,#type{padding:4px;border-radius:28px;background:var(--sand);box-shadow:var(--inset)}#ftype>.on,#type>.on{background:var(--surface);box-shadow:2px 2px 6px var(--shade),-2px -2px 5px var(--light)}
 #fmore[open]>summary{display:none}
 .tray{border-radius:24px;background:var(--sand);box-shadow:var(--inset);padding:8px 24px 8px 16px}
-.ln{display:flex;align-items:center;gap:16px;width:100%;min-height:56px;padding:0;border:0;background:none;text-align:start}.ln .n{flex:1;padding-block:4px}.ln .n b{display:block}
+.ln{display:flex;align-items:center;gap:16px;width:100%;min-height:56px;padding:0;border:0;background:none;text-align:start}.ln .n{flex:1;padding-block:4px}.ln .n b{display:block}.ln .n a{color:inherit;text-underline-offset:4px}
 .k{flex:none;min-width:56px;min-height:48px;padding:0 8px;border-radius:24px;display:grid;place-items:center;font-size:24px;line-height:1;font-weight:700;direction:ltr;background:var(--surface);box-shadow:var(--raised-sm);transition:box-shadow .12s}.k.flat{background:none;box-shadow:none}.ln:active>.k,.row[open]>summary .k{box-shadow:var(--inset)}
 .ln .b{width:auto;min-height:48px;padding:0 24px}
 .w{max-width:520px;margin:auto;padding:24px 24px 0;display:grid;gap:24px}
@@ -257,13 +257,13 @@ function told(p,items,g,b,t,cut){const i=items.filter(i=>i.fb&&!i.own&&i.g===g&&
  if(w<0||w>=Z.length)return{...p,off:w<0?'small':'big',alt:null,told:i};const z=Z[w];return{...p,z,off:null,alt:i.like===1||p.alt===i.z||p.alt===z?null:p.alt,told:i}}
 const n0=v=>String(Math.round(v));
 // the size to order from a table of one product. R: rows {z,a,b}, smallest first, in cm around (a flat width already doubled). mode: body, circ or flat
-function fit(R,{t,g,m,v,taste,cut,mode,tw}){const flat=mode==='flat',bodyM=mode==='body';let best,txt,list,own,why,gap,got;const goal=tw?tw.w:v+ease(t,g,m,taste),low=t==='leggings'?goal-4:tw?Math.min(v,goal-4):v;
- if(bodyM){const rr=R.map(r=>({z:r.z,[m]:[r.a,r.b]})),E=edges(rr,m),p=pos(E,v)+NET[taste][cut],i=Math.max(0,Math.min(E.z.length-1,Math.floor(p)));best=p<-.6||p>E.z.length+.6?'–':E.z[i];own=[E.e[i],E.e[i+1]];why=p<-.6?'small':p>E.z.length+.6?'big':'body';txt=p<-.6?'המידות שלכם קטנות מהטבלה.':p>E.z.length+.6?'המידות שלכם גדולות מהטבלה.':`לפי ${MEAS[m]} ${n0(v)} ס"מ, הטבלה מתאימה לגוף שלכם במידה הזו.`;list=R.map(r=>[r.z,r.a===r.b?r.a:r.a+'–'+r.b])}
- else{const w=goal,lo=low,near=R.map(r=>({z:r.z,c:(r.a+r.b)/2})).sort((x,y)=>Math.abs(x.c-w)-Math.abs(y.c-w)),s=near.find(x=>x.c>=lo)||near[0];const off=s.z===R[0].z&&s.c-w>(g==='f'&&m==='c'?20:12);best=flat&&s.c>v*1.35||s.c<lo||off?'–':s.z;{const n=v+s.c-w;own=[n-3.5,n+3.5]}why=flat&&s.c>v*1.35?'flat':off?'loose':s.c<lo?'narrow':'item';gap=s.c-v;got=s.c;
+function fit(R,{t,g,m,v,taste,cut,mode,tw}){const flat=mode==='flat',bodyM=mode==='body';let best,txt,list,own,why,gap,got,at;const goal=tw?tw.w:v+ease(t,g,m,taste),low=t==='leggings'?goal-4:tw?Math.min(v,goal-4):v;
+ if(bodyM){const rr=R.map(r=>({z:r.z,[m]:[r.a,r.b]})),E=edges(rr,m),p=pos(E,v)+NET[taste][cut],i=Math.max(0,Math.min(E.z.length-1,Math.floor(p)));best=p<-.6||p>E.z.length+.6?'–':E.z[i];own=[E.e[i],E.e[i+1]];at=z=>{const j=E.z.indexOf(z);return j<0?null:{own:[E.e[j],E.e[j+1]]}};why=p<-.6?'small':p>E.z.length+.6?'big':'body';txt=p<-.6?'המידות שלכם קטנות מהטבלה.':p>E.z.length+.6?'המידות שלכם גדולות מהטבלה.':`לפי ${MEAS[m]} ${n0(v)} ס"מ, הטבלה מתאימה לגוף שלכם במידה הזו.`;list=R.map(r=>[r.z,r.a===r.b?r.a:r.a+'–'+r.b])}
+ else{const w=goal,lo=low,near=R.map(r=>({z:r.z,c:(r.a+r.b)/2})).sort((x,y)=>Math.abs(x.c-w)-Math.abs(y.c-w)),s=near.find(x=>x.c>=lo)||near[0];const off=s.z===R[0].z&&s.c-w>(g==='f'&&m==='c'?20:12);best=flat&&s.c>v*1.35||s.c<lo||off?'–':s.z;{const n=v+s.c-w;own=[n-3.5,n+3.5]}at=z=>{const r=R.find(r=>r.z===z),c=r&&(r.a+r.b)/2;return r?{own:[v+c-w-3.5,v+c-w+3.5],got:c}:null};why=flat&&s.c>v*1.35?'flat':off?'loose':s.c<lo?'narrow':'item';gap=s.c-v;got=s.c;
   txt=flat&&s.c>v*1.35?'המספרים נראים כמו היקף ולא כמו רוחב. כדאי לעבור ל"היקף הבגד".':off?`גם המידה הקטנה ביותר רחבה מהגוף ב-${n0(s.c-v)} ס"מ. כדאי לבדוק שסוג הבגד שנבחר למעלה נכון.`:s.c<lo?'גם המידה הקרובה ביותר קטנה מהגוף. כדאי לוותר על הבגד.':tw?against(tw,s.c)+(s.z===R.at(-1).z&&w-s.c>3?' זו המידה הגדולה ביותר בטבלה שקראנו. אם יש בעמוד גדולה ממנה, כדאי לצלם גם אותה.':''):t==='leggings'?'הטייץ נמדד רפוי, ולכן הוא צר מהגוף ונמתח עליו.':`${s.c-v<1?'הבגד יהיה ברוחב של הגוף, צמוד':`הבגד יהיה רחב מהגוף ב-${n0(s.c-v)} ס"מ`}. חיפשנו ${w-v<1?'בגד צמוד':`בערך ${n0(w-v)}`}, כמו שמקובל ב${TYPES[t][0]} בטעם הזה.${s.z===R.at(-1).z&&w-s.c>3?' זו המידה הגדולה ביותר בטבלה שקראנו. אם יש בעמוד גדולה ממנה, כדאי לצלם גם אותה.':''}${(t==='pants'||t==='skirt')&&m==='w'&&s.z!==R[0].z?' אם יש גומי במותן, בדרך כלל תתאים מידה אחת פחות, כי הגומי נמדד רפוי.':''}`;list=R.map(r=>{const d=n0((r.a+r.b)/2-(tw?tw.real:v)).replace(/^-0$/,'0');return[r.z,tw&&d==='0'?'כמו הבגד '+YOU:(+d>0?'+':'')+d+(tw?' ס"מ מהבגד '+YOU:' ס"מ מהגוף')]})}
  if(R.length===1&&!bodyM){const c=(R[0].a+R[0].b)/2,d=c-goal,all=R[0].z==='מידה אחת',lo=low,ok=d<=4&&d>=-4&&c>=lo;best=ok?R[0].z:'–';why=ok?'item':c<lo||d<-4?'narrow':'loose';gap=c-v;const name=all?'הבגד':'מידה '+R[0].z,more=w=>all?'':` כדאי לבדוק באתר מידה ${w} יותר, ולצלם גם אותה.`;
   txt=c<lo?`${name} צר מהגוף ב-${n0(v-c)} ס"מ.${all?' כדאי לוותר עליו.':more('גדולה')}`.replace(/^מידה (\S+) צר /,'מידה $1 צרה '):tw?against(tw,c)+(ok?'':more(d>0?'קטנה':'גדולה')):ok&&c<v?'הטייץ נמדד רפוי, ולכן הוא צר מהגוף ונמתח עליו.':ok?`הבגד יהיה רחב מהגוף ב-${n0(c-v)} ס"מ, כמו שמקובל ב${TYPES[t][0]} בטעם הזה.`:d>4?`במידה הזו הבגד רחב מהגוף ב-${n0(c-v)} ס"מ, יותר ממה שמקובל ב${TYPES[t][0]} בטעם הזה.${more('קטנה')}`:`במידה הזו הבגד רחב מהגוף רק ב-${n0(c-v)} ס"מ, צמוד יותר ממה שמקובל ב${TYPES[t][0]} בטעם הזה.${more('גדולה')}`}
- return{best,txt,list,own,why,gap,got:best==='–'?0:got}}
+ return{best,txt,list,own,why,gap,at,got:best==='–'?0:got}}
 // reads labels and size tables on the device itself: nothing is uploaded
 // 54485 and 03873 are the RN and CA numbers of American Eagle: often sharper on the label than the name
 const LBL={'American Eagle':['AMERICANEAGLE','AMERICAN','EAGLE','AEO','54485','03873'],'The North Face':['THENORTHFACE','NORTHFACE','NORTH'],"Levi's":['LEVIS','LEVI','LEVISTRAUSS'],'Nike':['NIKE'],'adidas':['ADIDAS'],'Zara':['ZARA','ZARAMAN','ZARAWOMAN','ZARABASIC'],'H&M':['H&M','HM','HENNES','DIVIDED'],'ASOS':['ASOS','ASOSDESIGN'],'FOX':['FOX'],'קסטרו':['CASTRO'],'רנואר':['RENUAR'],'דלתא':['DELTA'],'Hoodies':['HOODIES'],'Shein':['SHEIN','ROMWE','MANFINITY','DAZY'],'Next':['NEXT'],'Amazon Essentials':['AMAZONESSENTIALS','ESSENTIALS'],'boohooMAN':['BOOHOOMAN','BOOHOO'],'Pull&Bear':['PULL&BEAR','PULLBEAR','PULLANDBEAR'],'Mango':['MANGO','MNG']};
@@ -451,13 +451,15 @@ function clean(o){if(!o||typeof o!=='object')return null;const r={...st,g:o.g===
  for(const m of 'cwh'){const v=+o.meas?.[m];if(v>=45&&v<=175)r.meas[m]=v}
  for(const t in TYPES)if(NET[o.taste?.[t]])r.taste[t]=o.taste[t];
  const ok=i=>i&&TYPES[i.t]&&D[i.g]&&i.cut in CUT&&(i.own?Object.entries(i.own).length&&Object.entries(i.own).every(([m,r])=>MEAS[m]&&Array.isArray(r)&&r[0]<r[1]&&r[0]>20&&r[1]<300):charted(i)||realOk(i.real));
- const base=(i,n)=>({id:'g'+n+Math.random().toString(36).slice(2,7),g:i.g,b:String(i.b).slice(0,40),t:i.t,k:i.k,z:String(i.z).slice(0,12),cut:i.cut,...(i.own?{own:i.own}:{}),...(realOk(i.real)?{real:i.real}:{})});
+ const base=(i,n)=>({id:/^[\w.]{2,40}$/.test(i.id)?i.id:'g'+n+Math.random().toString(36).slice(2,7),g:i.g,b:String(i.b).slice(0,40),t:i.t,k:i.k,z:String(i.z).slice(0,12),cut:i.cut,...(i.own?{own:i.own}:{}),...(realOk(i.real)?{real:i.real}:{})});
  if(Array.isArray(o.items))r.items=o.items.filter(i=>ok(i)&&i.sit in SIT).slice(0,80).map((i,n)=>({...base(i,n),sit:i.sit,like:i.like==='s'||i.like==='b'?i.like:i.like?1:0,...(i.fb?{fb:1}:{})}));
- if(Array.isArray(o.orders))r.orders=o.orders.filter(ok).slice(0,40).map((i,n)=>base(i,'o'+n));
+ if(Array.isArray(o.orders))r.orders=o.orders.filter(ok).slice(-40).map((i,n)=>({...base(i,'o'+n),...(typeof i.u==='string'&&i.u.length<600&&/^https:\/\/[^\s"'<>]+$/.test(i.u)?{u:i.u}:{})}));
  if(o.cut in CUT)r.cut=o.cut;r.tip=o.tip?1:0;if(TYPES[o.type])r.type=o.type;if(MEAS[o.axis])r.axis=o.axis;if(['body','circ','flat'].includes(o.omode))r.omode=o.omode;if(typeof o.otxt==='string')r.otxt=o.otxt.slice(0,2000);
  if(!typesOf(r.g).includes(r.type))r.type='tee';return r}
-try{st=clean(JSON.parse(localStorage.getItem(KEY)))||st}catch{}
-let kept=true;const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch{if(kept&&!demo()){kept=false;setTimeout(()=>toast('הדפדפן לא מאפשר לשמור, והבגדים יימחקו כשהעמוד ייסגר. כדאי לפתוח בחלון רגיל ולא פרטי'),0)}}};
+let last=null;try{last=localStorage.getItem(KEY);st=clean(JSON.parse(last))||st}catch{}
+// another open tab of the site may have saved since: take what it saved before this one writes over it
+function fresh(){try{const s=localStorage.getItem(KEY);if(!s||s===last)return false;const n=clean(JSON.parse(s));if(!n)return false;const{otxt,oname,omode,axis,type}=st;st={...n,otxt,oname,omode,axis,type:n.g===st.g?type:n.type};last=s;return true}catch{return false}}
+let kept=true;const save=()=>{try{const s=JSON.stringify(st);localStorage.setItem(KEY,s);last=s}catch{if(kept&&!demo()){kept=false;setTimeout(()=>toast('הדפדפן לא מאפשר לשמור, והבגדים יימחקו כשהעמוד ייסגר. כדאי לפתוח בחלון רגיל ולא פרטי'),0)}}};
 const seg=(id,opts,val,fn)=>{const el=$(id);el.innerHTML=opts.map(([v,l])=>`<label><input type="radio" name="${id}" id="${id}-${v}" value="${v}"${v===val?' checked':''}><span>${l}</span></label>`).join('');el.onchange=e=>fn(e.target.value)};
 const opts=(id,o,v)=>{$(id).innerHTML=o.map(([a,l])=>`<option value="${a}"${a===v?' selected':''}>${l}</option>`).join('')},types=g=>typesOf(g).map(k=>[k,TYPES[k][0]]);
 const rng=(a,b)=>n0(a)===n0(b)?`${n0(a)}`:`<bdi dir="ltr">${n0(a)}–${n0(b)}</bdi>`;
@@ -495,7 +497,7 @@ function draw(){const dm=demo(),was=document.body.classList.contains('new'),item
 function closet(items){const all=Object.values(B).flatMap(x=>x.bad),fb=new Set(items.filter(i=>i.fb).map(i=>i.id)),bad=new Set(all.filter(i=>!fb.has(i)));
  $('shelf').innerHTML=items.length?'<ul class="tray">'+items.map(i=>`<li><button class="ln" ${i.own||i.fb?'data-fb':'data-ed'}="${i.id}"><span class="n"><b>${esc(i.b)}</b>${TYPES[i.t][0]}${i.cut==='reg'?'':', '+CUTS.find(c=>c[0]===i.cut)[1]}${i.sit==='reg'?'':', יושב '+SITS.find(c=>c[0]===i.sit)[1]}${bad.has(i.id)?'<br>לא מסתדר עם השאר':''}</span><span class="k">${esc(szl(i.g,i.b,i.k,i.z))}</span></button></li>`).join('')+'</ul>':'<p>עוד אין כאן בגדים.</p>';
  $('meb').textContent=Object.keys(st.meas).length?'המדידות שלי: '+Object.entries(st.meas).map(([m,v])=>MEAS[m]+' '+v).join(', '):'למדוד עם סרט';
- $('ords').innerHTML=st.orders.length?'<h2>הזמנות בדרך</h2><ul class="tray">'+st.orders.map(i=>`<li class="ln"><span class="n"><b>${esc(nm(i.b))}</b>${TYPES[i.t][0]}, <bdi>${esc(szl(i.g,i.b,i.k,i.z))}</bdi></span><button class="b" data-or="${i.id}">הבגד הגיע</button></li>`).join('')+'</ul>':''}
+ $('ords').innerHTML=st.orders.length?'<h2>הזמנות בדרך</h2><ul class="tray">'+st.orders.map(i=>`<li class="ln"><span class="n"><b>${i.u?`<a href="${esc(i.u)}" target="_blank" rel="noopener">${esc(nm(i.b))}</a>`:esc(nm(i.b))}</b>${TYPES[i.t][0]}, <bdi>${esc(szl(i.g,i.b,i.k,i.z))}</bdi></span><button class="b" data-or="${i.id}">הבגד הגיע</button></li>`).join('')+'</ul>':''}
 // shops with a table per product: a photo of the table instead of a size
 const TSHOPS=[['AliExpress','AliExpress'],['Temu','Temu'],['','אתר אחר']];
 function table(b){if(st.oname&&st.oname!==b){tabR=null;st.otxt=$('otxt').value='';$('tmsg').textContent='';$('tcol').innerHTML=''}st.oname=$('oname').value=b;draw();$('dt').showModal()}
@@ -530,6 +532,11 @@ function other(taste){retab();const t=st.type,g=st.g,ms=need(t,g).filter(m=>B[m]
  if($('obuy'))$('obuy').onclick=()=>order({b:st.oname.trim()||'חנות אחרת',k:'L',z:best,own:{[m]:own},...(got&&!bodyM&&realOk({[m]:got})?{real:{[m]:got}}:{})})}
 const LIKE=[['1','כן'],['s','צמוד יותר'],['b','רחב יותר']];
 function order(x){const prev=[...st.orders];st.orders=[...st.orders,{id:'o'+Date.now().toString(36),g:st.g,t:st.type,cut:st.cut,...x}];$('dt').close();draw();toast('נשמר. כשהבגד מגיע, לוחצים על "הבגד הגיע"',()=>{st.orders=prev;draw()})}
+// orders made in a shop with the browser extension: sync.js hands them over here, and preventDefault tells it they were taken. was: a change of one it gave before
+document.addEventListener('mida-orders',e=>{let L;try{L=JSON.parse(e.detail)}catch{}if(!Array.isArray(L))return;fresh();
+ for(const o of L){if(o?.gone){st.orders=st.orders.filter(i=>i.id!==o.id);continue}const i=clean({orders:[o]})?.orders[0];if(!i||st.items.some(x=>x.id===i.id))continue;if(st.orders.some(x=>x.id===i.id))st.orders=st.orders.map(x=>x.id===i.id?i:x);else if(!o.was)st.orders=[...st.orders,i]}
+ e.preventDefault();$('toast').hidden=true;draw()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&fresh()){$('toast').hidden=true;draw()}});
 // feedback on a garment that arrived
 let fo=null,ford=false;
 function feed(id){ford=st.orders.some(i=>i.id===id);const i=(ford?st.orders:st.items).find(i=>i.id===id);if(!i)return;fo={sit:'',like:'',...i};if(fo.like===0)fo.like='';
@@ -539,7 +546,7 @@ function feed(id){ford=st.orders.some(i=>i.id===id);const i=(ford?st.orders:st.i
 $('bz').onchange=e=>{[fo.k,fo.z]=e.target.value.split('|')};
 $('fbk').onsubmit=e=>{e.preventDefault();if(!fo.sit||!fo.like){$('berr').textContent=!fo.sit&&!fo.like?'חסרות שתי תשובות: איך הבגד יושב, והאם אוהבים את זה ככה.':!fo.sit?'חסרה תשובה: איך הבגד יושב על הגוף.':'חסרה תשובה: האם אוהבים את זה ככה.';$('berr').hidden=false;return}
  const wd=wget('b',fo,'berr');if(wd===false)return;
- const p=st,o={...wput(fo,wd),fb:1},t0=st.taste[o.t]||learn(its(),o.t);st={...st,taste:{...st.taste}};
+ const p=st,{u:_,...o}={...wput(fo,wd),fb:1},t0=st.taste[o.t]||learn(its(),o.t);st={...st,taste:{...st.taste}};
  if(ford){st.orders=st.orders.filter(i=>i.id!==o.id);st.items=[...st.items,o]}else st.items=st.items.map(i=>i.id===o.id?o:i);
  delete st.taste[o.t];st.type=o.t;st.g=o.g;const t1=learn(st.items,o.t);
  $('db').close();draw();toast(t1!==t0?`תודה. הטעם ב${TYPES[o.t][0]} עודכן ל${TASTE.find(x=>x[0]===t1)[1]}`:'תודה. ההמלצות עודכנו',()=>{st=p;draw()})};

@@ -45,7 +45,7 @@ option{display:flex;align-items:center;gap:8px;min-height:48px;padding:0 16px;bo
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 <style>
-.new .home,body:not(.new) #hello{display:none}
+.new .home,body:not(.new) #hello{display:none!important}
 #hello{min-height:100dvh;display:flex;flex-direction:column}#hello .w{flex:1;width:100%;padding-top:56px;grid-template-rows:auto 1fr;gap:16px}#hello .foot{width:100%;position:static;background:none}
 #eg{align-self:center;display:grid;gap:16px;padding-block:24px}#hello details{justify-self:center;text-align:center}#hello summary{justify-content:center}
 </style>
@@ -79,18 +79,26 @@ option{display:flex;align-items:center;gap:8px;min-height:48px;padding:0 16px;bo
 .why{padding:0 0 16px;display:grid;gap:8px}.why .b{margin-top:8px}.why a{color:inherit}
 .steps{margin:0;padding-inline-start:24px;display:grid;gap:8px}#ords:empty,#none:empty,#read:empty,#tcol:empty,.out:empty,p:empty{display:none}
 </style>
-<main class="home"><div class="w"><h1>איזו מידה להזמין</h1>
+<style>
+/* a phone has one column with the camera button under the thumb. A computer has the choices on one side, staying in place, and the sizes on the other */
+.side,.list{display:grid;gap:24px;align-content:start}.dsk{display:none!important}
+@media(min-width:960px){.dsk{display:grid!important}p.dsk{display:block!important}.phn,.home .foot{display:none}
+.home .w{max-width:1080px;grid-template-columns:400px 1fr;gap:72px;padding:48px 32px;align-items:start}.side{position:sticky;top:48px}.list{padding-top:8px}
+#hello{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr auto auto 1fr;column-gap:72px;max-width:1080px;margin:auto;padding:48px 32px}.new .home{display:none}#hello .w{display:contents}#hello .w>.stack{grid-area:2/1}#hello #eg{grid-area:2/2/4/3;align-self:center}#hello .foot{grid-area:3/1;max-width:none;padding:32px 0 0;margin:0;align-self:start}}
+</style>
+<main class="home"><div class="w"><div class="side"><h1>איזו מידה להזמין</h1>
 <div class="stack"><fieldset><legend>בגד</legend><div class="wheel" id="type"></div></fieldset>
 <fieldset><legend>איך אוהבים ללבוש</legend><div class="seg" id="taste" role="radiogroup" aria-label="איך אוהבים ללבוש"></div></fieldset>
 <details id="fit"><summary><span><span id="fitnow"></span> <u id="fitu">לשנות</u></span></summary><div class="gap"><fieldset><legend>מחלקה</legend><div class="seg" id="dept"></div></fieldset>
 <fieldset><legend>גזרת הבגד בחנות</legend><p class="help">אם בעמוד של הבגד כתוב Slim או Oversize, בוחרים את זה כאן.</p><div class="seg" id="cut"></div></fieldset></div></details><button class="txt" id="reset" hidden>לחזור לטעם ולגזרה הרגילים</button></div>
-<div class="stack" id="none"></div>
-<div class="stack" id="pbox"><button class="b" id="paste">להדביק קישור או צילום</button><details id="phow" hidden><summary><u>לשתף ישר מהאפליקציה של החנות</u></summary><div class="gap" id="ptxt"></div></details></div>
+<div class="stack" id="pbox"><button class="b" id="paste">להדביק קישור או צילום</button><details id="phow" hidden><summary><u>לשתף ישר מהאפליקציה של החנות</u></summary><div class="gap" id="ptxt"></div></details><p class="dsk">אפשר גם ללחוץ <bdi>Ctrl+V</bdi>, או לגרור לכאן צילום.</p></div>
+<div class="stack dsk"><button class="b main" data-add>להוסיף בגד שלי</button><button class="b" data-dlg="dc">לפתוח את הבגדים שלי</button></div></div>
+<div class="list"><div class="stack" id="none"></div>
 <div class="stack"><p id="hint">לחיצה על מידה מסבירה למה היא יצאה.</p><div class="stack" id="rows"></div><button class="b" id="brands"></button></div>
 <p id="read" aria-live="polite"></p>
 <div class="stack" id="ords"></div>
-<button class="b" data-dlg="dc">לפתוח את הבגדים שלי</button>
-<p>המידות הן הערכה לפי הטבלאות של החנויות. לפני קנייה כדאי להציץ בטבלה שבעמוד המוצר.</p></div>
+<button class="b phn" data-dlg="dc">לפתוח את הבגדים שלי</button>
+<p>המידות הן הערכה לפי הטבלאות של החנויות. לפני קנייה כדאי להציץ בטבלה שבעמוד המוצר.</p></div></div>
 <div class="foot"><button class="b main" data-cam>לצלם תווית</button></div></main>
 
 <style>
@@ -750,6 +758,9 @@ async function paste(){if(early())return;try{const I=await navigator.clipboard.r
   let s='';for(const i of I)for(const t of ['text/plain','text/uri-list'])if(i.types.includes(t))s+=' '+await(await i.getType(t)).text();gotText(s)}catch{ask('הדפדפן לא נתן לקרוא את מה שהעתקתם. כשהוא שואל, מאשרים הדבקה. צילום מסך אפשר גם לבחור מהגלריה, דרך "לצלם טבלה".')}}
 $('paste').onclick=$('lgo').onclick=paste;
 addEventListener('paste',e=>{if(e.target.closest?.('input,textarea'))return;const f=[...e.clipboardData.files].filter(f=>f.type.startsWith('image/')),s=e.clipboardData.getData('text/plain');if(f.length)gotPics(f);else if(s)gotText(s);else return;e.preventDefault()});
+// on a computer: a screenshot or a link dragged from another window
+addEventListener('dragover',e=>{if([...e.dataTransfer.types].some(t=>t==='Files'||t==='text/uri-list'))e.preventDefault()});
+addEventListener('drop',e=>{const f=[...e.dataTransfer.files].filter(f=>f.type.startsWith('image/')),s=e.dataTransfer.getData('text/uri-list');if(!f.length&&!s)return;e.preventDefault();if(f.length)gotPics(f);else gotText(s)});
 // how to share straight from the shop, by the kind of phone. Gone once it is set up
 let inst=null;const PH=/iPhone|iPad|iPod/.test(navigator.userAgent)?'i':/Android/.test(navigator.userAgent)?'a':'';
 function how(){$('phow').hidden=!PH||matchMedia('(display-mode: standalone)').matches||!!st.cutin;$('ptxt').innerHTML=PH==='i'?`<p>עושים את זה פעם אחת, באפליקציה "קיצורי דרך" של אפל:</p><ol class="steps"><li>לוחצים על + ומוסיפים את הפעולה <bdi>Copy to Clipboard</bdi> (העתקה ללוח).</li><li>מוסיפים את הפעולה <bdi>Open URLs</bdi> (פתיחת כתובת) ומדביקים בה את הכתובת שלמטה.</li><li>בפרטי הקיצור מפעילים הצגה בתפריט השיתוף, ונותנים לו את השם "מה המידה שלי".</li></ol><button class="b" id="pcopy">להעתיק את הכתובת</button><p>מעכשיו לוחצים בחנות על "שיתוף", בוחרים "מה המידה שלי", וכאן לוחצים "להדביק".</p>`

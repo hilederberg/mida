@@ -2,6 +2,7 @@
 <html lang="he" dir="rtl"><head><meta charset="utf-8"><title>מה המידה שלי</title>
 <meta name="description" content="מצלמים תווית של בגד שיושב טוב, ורואים איזו מידה להזמין בכל חנות.">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f0e8da">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;700&display=swap">
 <style>
@@ -76,7 +77,7 @@ option{display:flex;align-items:center;gap:8px;min-height:48px;padding:0 16px;bo
 
 <style>
 .why{padding:0 0 16px;display:grid;gap:8px}.why .b{margin-top:8px}.why a{color:inherit}
-#ords:empty,#none:empty,#read:empty,#tcol:empty,.out:empty,p:empty{display:none}
+.steps{margin:0;padding-inline-start:24px;display:grid;gap:8px}#ords:empty,#none:empty,#read:empty,#tcol:empty,.out:empty,p:empty{display:none}
 </style>
 <main class="home"><div class="w"><h1>איזו מידה להזמין</h1>
 <div class="stack"><fieldset><legend>בגד</legend><div class="wheel" id="type"></div></fieldset>
@@ -84,6 +85,7 @@ option{display:flex;align-items:center;gap:8px;min-height:48px;padding:0 16px;bo
 <details id="fit"><summary><span><span id="fitnow"></span> <u id="fitu">לשנות</u></span></summary><div class="gap"><fieldset><legend>מחלקה</legend><div class="seg" id="dept"></div></fieldset>
 <fieldset><legend>גזרת הבגד בחנות</legend><p class="help">אם בעמוד של הבגד כתוב Slim או Oversize, בוחרים את זה כאן.</p><div class="seg" id="cut"></div></fieldset></div></details><button class="txt" id="reset" hidden>לחזור לטעם ולגזרה הרגילים</button></div>
 <div class="stack" id="none"></div>
+<div class="stack" id="pbox"><button class="b" id="paste">להדביק קישור או צילום</button><details id="phow" hidden><summary><u>לשתף ישר מהאפליקציה של החנות</u></summary><div class="gap" id="ptxt"></div></details></div>
 <div class="stack"><p id="hint">לחיצה על מידה מסבירה למה היא יצאה.</p><div class="stack" id="rows"></div><button class="b" id="brands"></button></div>
 <p id="read" aria-live="polite"></p>
 <div class="stack" id="ords"></div>
@@ -117,6 +119,12 @@ textarea{direction:ltr;text-align:left;min-height:136px}.gap{display:grid;gap:16
 <details id="ofix"><summary><u>להקליד מספרים</u></summary><div class="gap"><fieldset><legend>מה נמדד בטבלה</legend><div class="seg" id="omode" role="radiogroup" aria-label="מה נמדד בטבלה"></div></fieldset>
 <label class="field"><span id="olab"></span><textarea id="otxt" placeholder="M 96-100&#10;L 100-105&#10;XL 105-110" spellcheck="false"></textarea></label>
 <label class="field"><span>שם החנות, לא חובה</span><input id="oname" maxlength="40" autocomplete="off"></label></div></details></div>
+<div class="end"><button class="txt" data-x>סגירה</button></div></div></dialog>
+
+<dialog id="dl" aria-labelledby="lh"><div class="in"><div class="stack"><h2 id="lh">בגד מהחנות</h2><p id="lp" role="status"></p></div>
+<button class="b main" id="lgo">להדביק</button>
+<div id="lbox" class="gap"><div class="pair"><label class="field"><span>מותג</span><select id="lb"></select></label><label class="field"><span>בגד</span><select id="lt"></select></label></div><fieldset><legend>מחלקה</legend><div class="seg" id="ldept"></div></fieldset>
+<div class="out" id="lout" aria-live="polite"></div><button class="b" id="ltab">לצלם טבלה</button></div>
 <div class="end"><button class="txt" data-x>סגירה</button></div></div></dialog>
 
 <dialog id="dg" aria-labelledby="dh"><form id="fg"><h2 id="dh">בגד שיש לי</h2>
@@ -442,11 +450,43 @@ async function readTable(file,tell){const w=await engine(tell);tell('קוראי�
 function joinTables(L){const G=[];L.filter(Boolean).forEach(t=>{const g=G.find(g=>g.head.length===t.head.length&&t.rows.every(r=>{const o=g.rows.find(x=>x.z===r.z);return!o||r.n.every((v,i)=>!v||!o.n[i]||Math.abs(v[0]-o.n[i][0])<1.5)}));
   if(!g){G.push({rows:t.rows.map(r=>({...r,n:[...r.n]})),head:[...t.head],item:t.item,card:t.card,inch:t.inch});return}t.rows.forEach(r=>{const o=g.rows.find(x=>x.z===r.z);if(!o)g.rows.push(r);else o.n=o.n.map((v,i)=>v||r.n[i])});g.head=g.head.map((h,i)=>h||t.head[i])});
  if(!G.length)return null;const b=G.reduce((a,g)=>g.rows.length>a.rows.length?g:a);b.rows.sort((a,c)=>ordz(a.z)-ordz(c.z));return mend(b)}
+// shared by the extension and the site (a link that was shared or pasted)
+const clear=s=>s.replace(/\s+/g,' ').trim();
+const KINDS=[['overall',/jumpsuit|romper|overalls?\b|playsuit|אוברול/i],['leggings',/leggings?|tights|טייץ|טייצ/i],['dress',/\bdress(es)?\b(?!\s*(shirt|pants|trousers|shoes))|שמלה|שמלת/i],['skirt',/\bskirts?\b|חצאית/i],
+ ['fleece',/hoodies?|hooded sweat|sweatshirts?|קפוצ|סווטשירט|סווצ|הודי/i],['coat',/jackets?\b|\bcoats?\b|parka|puffer|blazer|windbreaker|outerwear|מעיל|[זג]\s?['׳]\s?קט/i],['jeans',/\bjeans?\b|denim (pants|trousers)|ג\s?['׳]\s?ינס/i],
+ ['pants',/\bpants?\b|trousers?|\bshorts\b|joggers?|sweatpants|slacks|מכנס/i],['knit',/sweaters?|knitwear|cardigan|\bjumper|pullover|סוודר|קרדיגן|סריג/i],['fleece',/fleece|פליז/i],
+ ['top',/tank|camisole|\bcami\b|crop top|halter|sleeveless top|גופיי?ה|\bטופ\b/i],['tee',/t-?\s?shirts?|\btees?\b|\bpolo\b|טי.?שירט|טישרט|חולצת טי|חולצת פולו/i],['shirt',/\bshirts?\b|blouses?|חולצ/i]];
+function kindOf(title){const w=/\bwom[ae]n|\blad(y|ies)|female|\bgirls?\b|נשים|לאישה/i.test(title),m=/\bm[ae]n('?s)?\b|\bmale\b|גברים|לגבר/i.test(title),g=w===m?'':w?'f':'m';
+ // "Baby Groot men's T-shirt" is for men: children and pets are left out only when no adult is named
+ if(/\b(shoes?|sneakers?|boots?|sandals?|slippers?|gloves?|socks?|hats?|beanies?|bras?|bralette)\b|נעל|מגפ|סנדל|כפפ|גרב|כובע|חזיי/i.test(title)||!w&&!m&&/\b(kids?|baby|toddlers?|child(ren)?|boys?|dogs?|cats?|pets?|puppy)\b|ילדים|תינוק|לכלב/i.test(title))return{g,t:''};
+ const t=KINDS.find(([k,r])=>r.test(title)&&!(g==='m'&&WOMEN.includes(k)))?.[0]||(g!=='f'&&/\btank\b|\bvests?\b|גופי/i.test(title)?'tee':'');return{g,t}}
+// which shop, which brand, which garment. For a brand we have a chart of, the answer comes from that chart and no table has to be opened
+const BRANDS={'American Eagle':/^(ae|american eagle( outfitters)?)$/i,'The North Face':/^(the )?north face$/i,"Levi's":/^levi[’']?s?( strauss.*)?$/i,'Nike':/^(nike|jordan)( sportswear)?$/i,'adidas':/^adidas( originals| performance| sportswear)?$/i,'Zara':/^zara$/i,'H&M':/^(h ?& ?m|hm)$/i,'ASOS':/^asos( design| edition| 4505| luxe)?$/i,'FOX':/^fox( men| women)?$/i,'קסטרו':/^(castro|קסטרו)( men| women)?$/i,'רנואר':/^(renuar|רנואר)$/i,'דלתא':/^(delta|דלתא)$/i,'Hoodies':/^(hoodies|הודיס)$/i,'Next':/^next$/i,'Amazon Essentials':/^amazon essentials$/i,'boohooMAN':/^boohoo ?man$/i,'Pull&Bear':/^pull ?(&|and) ?bear$/i,'Mango':/^mango( man)?$/i};
+// shops that sell one brand only. In the others (ASOS, Next, Amazon, Terminal X) the page says whose garment it is
+const OWN=[['American Eagle',/(^|\.)(ae\.com|americaneagle\.co\.il)$/],['The North Face',/(^|\.)thenorthface\./],["Levi's",/(^|\.)levi\./],['Nike',/(^|\.)nike\.com$/],['adidas',/(^|\.)adidas\./],['Zara',/(^|\.)zara\.com$/],['H&M',/(^|\.)hm\.com$/],['FOX',/(^|\.)fox\.co\.il$/],['קסטרו',/(^|\.)castro\.com$/],['רנואר',/(^|\.)renuar\.co\.il$/],['דלתא',/(^|\.)delta\.co\.il$/],['Hoodies',/(^|\.)hoodies\.co\.il$/],['boohooMAN',/(^|\.)boohooman\.com$/],['Pull&Bear',/(^|\.)pullandbear\.com$/],['Mango',/(^|\.)mango\.com$/]];
+const list=x=>[x??[]].flat(),kindIs=(x,r)=>list(x?.['@type']).some(t=>r.test(t));
+// what the page tells search engines about itself
+function facts(doc=document){const all=[...doc.querySelectorAll('script[type="application/ld+json"]')].flatMap(s=>{try{return list(JSON.parse(s.textContent)).flatMap(x=>x?.['@graph']?list(x['@graph']):x)}catch{return[]}}),p=all.find(x=>kindIs(x,/^Product(Group)?$/)),b=list(p?.brand)[0],meta=n=>doc.querySelector(`meta[property="${n}"]`)?.content||'';
+ const trail=all.filter(x=>kindIs(x,/^BreadcrumbList$/)).flatMap(x=>list(x.itemListElement)).map(i=>i?.name||i?.item?.name||'').join(' / ')||clear(doc.querySelector('#wayfinding-breadcrumbs_feature_div,nav[aria-label*=readcrumb],[class*=breadcrumb]')?.textContent||'');
+ return{product:!!p||/product$/.test(meta('og:type')),brand:clear(String((typeof b==='string'?b:b?.name)||meta('product:brand')||doc.querySelector('#bylineInfo')?.textContent||'')).replace(/^(visit the|brand:|מותג:|בקר בחנות( של)?|לחנות( של)?)\s*|\s*(store|shop)$/gi,''),trail:trail.slice(0,200)}}
+const isBrand=s=>Object.keys(BRANDS).find(b=>BRANDS[b].test(s.trim()))||'';
+// the shop itself, for an order from a table that is not of a brand we know
+const shopName=host=>{const n=host.split('.').at(/\.co\.\w+$/.test(host)?-3:-2)||host;return{aliexpress:'AliExpress',shein:'Shein',temu:'Temu',amazon:'Amazon',terminalx:'Terminal X'}[n]||OWN.find(o=>o[1].test(host))?.[0]||isBrand(n)||host.replace(/^www\./,'')};
+function shopBrand(host,f){return OWN.find(o=>o[1].test(host))?.[0]||isBrand(f.brand)}
+// men or women, when the title does not say: the address and the path of the page do
+function genderOf(...where){for(const s of where){const t=(()=>{try{return decodeURIComponent(s||'')}catch{return s||''}})(),w=/(^|[^a-z])(wom[ae]n|ladies|female)([^a-z]|$)|נשים|לאישה/i.test(t),m=/(^|[^a-z])(m[ae]ns?|male)([^a-z]|$)|גברים|לגבר/i.test(t);if(w!==m)return w?'f':'m'}return''}
+const KIDS=/(^|[^a-z])(kids?|boys?|girls?|baby|babies|toddlers?|child(ren)?|junior)([^a-z]|$)|ילדים|ילדות|תינוק|בייבי/i;
+const cutOf=s=>/over\s?size|אוברסייז/i.test(s)?'over':/slim|skinny|muscle fit|סלים|סקיני|גזרה צרה/i.test(s)?'slim':'reg';
+// the size by the brand's own chart
+function byBrand(b,st,{g,t,taste,cut}){const ks=D[g]?.[b]&&t?tables(g,b,t):[];if(!ks.length)return null;const B=body(st.items,st.meas),own=taste||st.taste?.[t];if(!need(t,g).some(m=>B[m]))return{no:TYPES[t][1]==='bot'?'bot':'top'};
+ const Bb=local(st.items,B,g,b),w=own||learn(st.items,t),name=(k,z)=>k!=='L'&&D[g][b].t&&g==='f'?(D[g][b].t==='W'?'W':D[g][b].t+' ')+z:z;
+ const L=ks.map(k=>pick(g,b,k,t,Bb,w,cut)).filter(Boolean).map(p=>st.taste?.[t]?p:told(p,st.items,g,b,t,cut)).map(p=>({off:p.off||'',m:p.m,k:p.k,raw:p.z,all:D[g][b][p.k].filter(r=>need(t,g).some(m=>r[m])).map(r=>({k:p.k,z:r.z,name:name(p.k,r.z)})),z:name(p.k,p.z),alt:p.alt&&!p.off?name(p.k,p.alt):'',base:name(p.k,p.base),told:!!p.told,range:D[g][b][p.k].find(r=>r.z===p.z)?.[p.m]}));
+ return L.length?{L,b,g,s:D[g][b].s,n:D[g][b].n||'',u:D[g][b].u}:null}
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const ONLINE=['Shein','ASOS','Next','Amazon Essentials','boohooMAN'];
 const DEPT=[['m','גברים'],['f','נשים']],THE={c:'החזה',w:'המותן',h:'הירכיים'},nm=b=>b==='Amazon Essentials'?'Amazon':b;
 const TASTE=[['tight','צמוד'],['reg','רגיל'],['over','אוברסייז']],CUTS=[['slim','Slim'],['reg','רגילה'],['over','Oversize']],SITS=[['tight','צמוד'],['reg','בול'],['loose','רחב']];
-const KEY='mida.v1';let st={g:'m',items:[],orders:[],oname:'',meas:{},taste:{},cut:'reg',type:'tee',axis:'w',omode:'body',otxt:'',tip:0};
+const KEY='mida.v1';let st={g:'m',items:[],orders:[],oname:'',meas:{},taste:{},cut:'reg',type:'tee',axis:'w',omode:'body',otxt:'',tip:0,cutin:0};
 function clean(o){if(!o||typeof o!=='object')return null;const r={...st,g:o.g==='f'?'f':'m',meas:{},taste:{},items:[],orders:[],oname:typeof o.oname==='string'?o.oname.slice(0,40):''};
  for(const m of 'cwh'){const v=+o.meas?.[m];if(v>=45&&v<=175)r.meas[m]=v}
  for(const t in TYPES)if(NET[o.taste?.[t]])r.taste[t]=o.taste[t];
@@ -454,7 +494,7 @@ function clean(o){if(!o||typeof o!=='object')return null;const r={...st,g:o.g===
  const base=(i,n)=>({id:/^[\w.]{2,40}$/.test(i.id)?i.id:'g'+n+Math.random().toString(36).slice(2,7),g:i.g,b:String(i.b).slice(0,40),t:i.t,k:i.k,z:String(i.z).slice(0,12),cut:i.cut,...(i.own?{own:i.own}:{}),...(realOk(i.real)?{real:i.real}:{})});
  if(Array.isArray(o.items))r.items=o.items.filter(i=>ok(i)&&i.sit in SIT).slice(0,80).map((i,n)=>({...base(i,n),sit:i.sit,like:i.like==='s'||i.like==='b'?i.like:i.like?1:0,...(i.fb?{fb:1}:{})}));
  if(Array.isArray(o.orders))r.orders=o.orders.filter(ok).slice(-40).map((i,n)=>({...base(i,'o'+n),...(typeof i.u==='string'&&i.u.length<600&&/^https:\/\/[^\s"'<>]+$/.test(i.u)?{u:i.u}:{})}));
- if(o.cut in CUT)r.cut=o.cut;r.tip=o.tip?1:0;if(TYPES[o.type])r.type=o.type;if(MEAS[o.axis])r.axis=o.axis;if(['body','circ','flat'].includes(o.omode))r.omode=o.omode;if(typeof o.otxt==='string')r.otxt=o.otxt.slice(0,2000);
+ if(o.cut in CUT)r.cut=o.cut;r.tip=o.tip?1:0;r.cutin=o.cutin?1:0;if(TYPES[o.type])r.type=o.type;if(MEAS[o.axis])r.axis=o.axis;if(['body','circ','flat'].includes(o.omode))r.omode=o.omode;if(typeof o.otxt==='string')r.otxt=o.otxt.slice(0,2000);
  if(!typesOf(r.g).includes(r.type))r.type='tee';return r}
 let last=null;try{last=localStorage.getItem(KEY);st=clean(JSON.parse(last))||st}catch{}
 // another open tab of the site may have saved since: take what it saved before this one writes over it
@@ -529,9 +569,9 @@ function other(taste){retab();const t=st.type,g=st.g,ms=need(t,g).filter(m=>B[m]
  R.sort((x,y)=>x.a-y.a);
  ({best,txt,list,own,got}=fit(R,{t,g,m,v,taste,cut:st.cut,mode:st.omode,tw}));
  o.innerHTML=`<div class="big"><span class="k">${esc(best)}</span><p>${best==='–'?'':best==='מידה אחת'?'<b>אפשר להזמין.</b> ':`<b>להזמין <bdi>${esc(best)}</bdi>.</b> `}${esc(txt)}</p></div><ul class="tray">${list.map(([z,x])=>`<li${z===best?' class="on"':''}><b dir="ltr">${esc(z)}</b><bdi>${esc(String(x).replace(/^[+-]/,'\u200e$&'))}</bdi></li>`).join('')}</ul>${best==='–'||demo()?'':`<button class="b" id="obuy">הזמנתי <bdi>${esc(best)}</bdi></button>`}${mine?`<div><p>אם מודדים פעם אחת את הבגד ${esc((/^[א-ת]/.test(mine.b)?'מ':'מ-')+mine.b)} שכבר יושב עליכם, הטבלה תושווה אליו והמידה תהיה מדויקת יותר.</p><button class="txt" data-wd="${mine.id}">למדוד את הבגד</button></div>`:''}`;
- if($('obuy'))$('obuy').onclick=()=>order({b:st.oname.trim()||'חנות אחרת',k:'L',z:best,own:{[m]:own},...(got&&!bodyM&&realOk({[m]:got})?{real:{[m]:got}}:{})})}
+ if($('obuy'))$('obuy').onclick=()=>order({...(came()?.shop===st.oname&&came().u?{u:came().u}:{}),b:st.oname.trim()||'חנות אחרת',k:'L',z:best,own:{[m]:own},...(got&&!bodyM&&realOk({[m]:got})?{real:{[m]:got}}:{})})}
 const LIKE=[['1','כן'],['s','צמוד יותר'],['b','רחב יותר']];
-function order(x){const prev=[...st.orders];st.orders=[...st.orders,{id:'o'+Date.now().toString(36),g:st.g,t:st.type,cut:st.cut,...x}];$('dt').close();draw();toast('נשמר. כשהבגד מגיע, לוחצים על "הבגד הגיע"',()=>{st.orders=prev;draw()})}
+function order(x){const prev=[...st.orders];st.orders=[...st.orders,{id:'o'+Date.now().toString(36),g:st.g,t:st.type,cut:st.cut,...x}];$('dt').close();$('dl').close();draw();toast('נשמר. כשהבגד מגיע, לוחצים על "הבגד הגיע"',()=>{st.orders=prev;draw()})}
 // orders made in a shop with the browser extension: sync.js hands them over here, and preventDefault tells it they were taken. was: a change of one it gave before
 document.addEventListener('mida-orders',e=>{let L;try{L=JSON.parse(e.detail)}catch{}if(!Array.isArray(L))return;fresh();
  for(const o of L){if(o?.gone){st.orders=st.orders.filter(i=>i.id!==o.id);continue}const i=clean({orders:[o]})?.orders[0];if(!i||st.items.some(x=>x.id===i.id))continue;if(st.orders.some(x=>x.id===i.id))st.orders=st.orders.map(x=>x.id===i.id?i:x);else if(!o.was)st.orders=[...st.orders,i]}
@@ -633,10 +673,11 @@ function told2(){if(!tabR)return;const{T,sel,ask,ax,inch}=tabR,lost=sel<0?[]:T.r
  else $('tmsg').textContent=`קראנו ${T.rows.length-lost.length===1?'מידה אחת':T.rows.length-lost.length+' מידות'}, לפי ${name} של ${st.omode==='body'?'הגוף':'הבגד'}${inch?', והמרנו מאינצ\'ים לס"מ':''}.${lost.length?` לא הצלחנו לקרוא את ${lost.join(', ')}.`:''}`}
 $('tcol').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;tabR.sel=+b.dataset.i;tabR.ask=tabR.T.rows.some(r=>r.n[tabR.sel]?.[1]>r.n[tabR.sel]?.[0])?'':'mode';fillT();draw()};
 $('ttype').onchange=e=>{st.type=e.target.value;if(TYPES[st.type][1]==='dress')st.axis='c';draw()};
-$('tcam').onchange=async e=>{const f=[...e.target.files].slice(0,6);e.target.value='';if(!f.length)return;tabR=null;st.otxt=$('otxt').value='';$('tcol').innerHTML='';draw();if(!$('dt').open)$('dt').showModal();const m=$('tmsg'),L=[];
+$('tcam').onchange=e=>{const f=[...e.target.files];e.target.value='';shots(f)};
+async function shots(f){f=f.slice(0,6);if(!f.length)return;tabR=null;st.otxt=$('otxt').value='';$('tcol').innerHTML='';draw();if(!$('dt').open)$('dt').showModal();const m=$('tmsg'),L=[];
  try{for(const[i,x]of f.entries())L.push(await readTable(x,s=>m.textContent=s+(f.length>1?` (${i+1} מתוך ${f.length})`:'')))}catch{m.textContent='הסורק לא נפתח במכשיר הזה. אפשר להקליד את המספרים.';$('ofix').open=true;return}
  const T=joinTables(L);if(!T){m.textContent='לא מצאנו טבלת מידות בתמונה. כדאי לוודא שכל הטבלה נראית בצילום, עם שמות המידות, ולצלם שוב. אפשר גם להקליד.';return}
- tabR={T};draw()};
+ tabR={T};draw()}
 // the width of the garment itself: asked lying flat, kept as the way around
 const FLAT={c:[35,85,'רוחב הבגד כשהוא מונח, בס"מ','מניחים את הבגד סגור על שולחן ומודדים מבית שחי לבית שחי.'],w:[20,70,'רוחב המותן כשהבגד מונח, בס"מ','מניחים את הבגד סגור על שולחן ומודדים את המותן מצד לצד.']},wm=i=>need(i.t,i.g)[0];
 function wset(p,i){const m=wm(i);$(p+'wl').textContent=FLAT[m][2];$(p+'wh').textContent=FLAT[m][3];$(p+'w').value=i.real?.[m]?Math.round(i.real[m]*5)/10:''}
@@ -679,8 +720,48 @@ $('cp').onclick=async()=>{const c=btoa(String.fromCharCode(...new TextEncoder().
 $('ld').onclick=()=>{let o;if(!$('code').value.trim()){$('cmsg').textContent='עוד לא הודבק קוד. מעתיקים אותו במכשיר השני ומדביקים בשדה.';$('code').focus();return}try{o=clean(JSON.parse(new TextDecoder().decode(Uint8Array.from(atob($('code').value.trim()),c=>c.charCodeAt(0)))))}catch{}
  if(!o||!(o.items.length||o.orders.length||Object.keys(o.meas).length)){$('cmsg').textContent='הקוד לא מלא או שאין בו בגדים. מעתיקים אותו שוב במכשיר השני, בלי לקצר.';return}
  const prev=st;st={...o,otxt:st.otxt};$('code').value='';$('cmsg').textContent='';draw();toast('הבגדים נטענו',()=>{st=prev;draw()});scrollTo(0,0)};
+// from the shop's app on a phone: a link or a screenshot, pasted, or shared (Android: the installed site is in the share list, sw.js keeps what came. iPhone: a shortcut copies it and opens #paste)
+const LINK='mida.link',came=()=>{try{const c=JSON.parse(localStorage.getItem(LINK));return c&&Date.now()-c.at<18e5?c:null}catch{return null}},TABLES=['AliExpress','Shein','Temu'];let lk=null;
+// what a link and the words around it say. A shop with a table per product gets no brand
+function readLink(s){const m=s.match(/https?:\/\/[^\s"'<>]+/i),words=clear(s.replace(/https?:\/\/\S+/gi,' '));let U=null;try{U=m&&new URL(m[0])}catch{}if(!U&&!kindOf(words).t)return null;
+ let path='';try{path=U?decodeURIComponent(U.pathname):''}catch{path=U.pathname}const parts=path.split('/').filter(Boolean).map(p=>clear(p.replace(/[-_+.]/g,' '))),slug=parts.join(' '),host=U?.hostname||'',shop=U?shopName(host):'',all=words+' '+slug;
+ const starts=x=>Object.keys(BRANDS).find(b=>{const r=new RegExp(BRANDS[b].source.replace(/^\^/,'^(?:').replace(/\$$/,')(?![\\p{L}\\d])'),'iu');return r.test(x)}),b=TABLES.includes(shop)?'':OWN.find(o=>o[1].test(host))?.[0]||[words.replace(/^[^:]{0,40}:\s*/,''),words,...parts].map(starts).find(Boolean)||'',id=U?.searchParams.get('goods_id');
+ return{b,shop:TABLES.includes(shop)?shop:b||shop,t:kindOf(words).t||kindOf(slug).t,g:genderOf(words,path)||st.g,cut:cutOf(all),u:U?.protocol==='https:'?U.origin+U.pathname+(id?'?goods_id='+encodeURIComponent(id):''):''}}
+const early=()=>{if(!demo())return false;toast('קודם מוסיפים בגד אחד שיושב טוב, ואז מדביקים או משתפים שוב.');return true};
+function gotText(s){if(early())return;const l=readLink(s);if(!l){ask('לא מצאנו כאן קישור לבגד. בחנות לוחצים על "שיתוף", מעתיקים את הקישור וחוזרים לכאן.');return}lk=l;try{localStorage.setItem(LINK,JSON.stringify({shop:l.shop,u:l.u,at:Date.now()}))}catch{}
+ if(TABLES.includes(l.shop)){toTable(`ב-${l.shop} לכל בגד יש טבלה משלו, והיא לא מגיעה עם הקישור. מצלמים מסך של טבלת המידות ומביאים אותו לכאן.`);return}ask('')}
+function gotPics(f){if(early())return;const c=came();if($('dl').open)$('dl').close();if(!$('dt').open){st.oname=$('oname').value=c?c.shop:''}shots(f)}
+function toTable(say){const l=lk||{};if(typesOf(l.g||st.g).includes(l.t||st.type)){st.g=l.g||st.g;if(l.t){st.type=l.t;st.cut=l.cut}}if($('dl').open)$('dl').close();tabR=null;st.otxt=$('otxt').value='';$('tcol').innerHTML='';table(l.shop||'');$('tmsg').textContent=say||''}
+// say: a message above the paste button. Without it the window answers for the link in lk
+function ask(say){const link=say==='';$('lp').textContent=say||'';$('lgo').hidden=link;$('lbox').hidden=!link;if(link)answerLink();if(!$('dl').open)$('dl').showModal()}
+function answerLink(){const l=lk;if(!typesOf(l.g).includes(l.t))l.t='';const bs=Object.keys(D[l.g]).filter(b=>!TABLES.includes(b)&&(!l.t||tables(l.g,b,l.t).length));
+ $('lb').innerHTML=`<option value="">${l.b&&!bs.includes(l.b)?esc(nm(l.b)):'לבחור'}</option>`+bs.map(b=>`<option value="${esc(b)}"${b===l.b?' selected':''}>${esc(nm(b))}</option>`).join('');$('lt').innerHTML=(l.t?'':'<option value="">לבחור</option>')+types(l.g).map(([k,n])=>`<option value="${k}"${k===l.t?' selected':''}>${n}</option>`).join('');
+ seg('ldept',DEPT,l.g,v=>{l.g=v;answerLink();$('ldept-'+v).focus()});const o=$('lout'),miss=!l.b&&!l.t?'את המותג ואת סוג הבגד':!l.b?'את המותג':!l.t?'את סוג הבגד':'';$('ltab').hidden=false;
+ if(miss){o.innerHTML=`<p>הקישור לא אומר ${miss}. בוחרים כאן, והמידה תופיע. אם המותג לא ברשימה, מצלמים את טבלת המידות.</p>`;return}
+ const a=byBrand(l.b,st,l);if(!a){o.innerHTML=`<p>אין לנו טבלה של <bdi>${esc(nm(l.b))}</bdi> לבגד הזה. מצלמים את טבלת המידות שבעמוד.</p>`;return}
+ if(a.no){o.innerHTML=`<p>כדי לדעת את המידה כאן צריך קודם ${a.no==='bot'?l.g==='f'?'מכנסיים או חצאית':'מכנסיים':'חולצה אחת'} שיושבים עליכם טוב.</p><button class="b" data-cam>לצלם תווית</button>`;$('ltab').hidden=true;return}
+ const p=a.L[0],q=a.L[1],from=`${{o:'לפי הטבלה הרשמית של',p:'לפי הטבלה החלקית של',a:'לפי טבלה ישנה של',n:'לפי טבלה לא רשמית של'}[a.s]} <bdi>${esc(nm(l.b))}</bdi> ל${l.g==='f'?'נשים':'גברים'}.`;
+ if(p.off){o.innerHTML=`<p><b>אין כאן מידה שמתאימה לכם.</b> המידות שלכם ${p.off==='big'?'גדולות':'קטנות'} מהטבלה. ${from}</p>`;return}$('ltab').hidden=true;
+ o.innerHTML=`<div class="big"><span class="k">${esc(p.z)}</span><p><b>להזמין <bdi>${esc(p.z)}</bdi>.</b>${p.alt?` גם <bdi>${esc(p.alt)}</bdi> יכולה להתאים.`:''}${q&&!q.off?` במספרים: <bdi>${esc(q.z)}</bdi>.`:''} ${from}</p></div><button class="b" id="lbuy">הזמנתי <bdi>${esc(p.z)}</bdi></button>`;
+ $('lbuy').onclick=()=>order({b:l.b,k:p.k,z:p.raw,g:l.g,t:l.t,cut:l.cut,...(l.u?{u:l.u}:{})})}
+$('lb').onchange=e=>{lk.b=e.target.value;answerLink()};$('lt').onchange=e=>{lk.t=e.target.value;answerLink()};$('ltab').onclick=()=>toTable('');
+// an iPhone gives a copied link as text/uri-list only
+async function paste(){if(early())return;try{const I=await navigator.clipboard.read(),pics=[];for(const i of I){const t=i.types.find(t=>t.startsWith('image/'));if(t)pics.push(await i.getType(t))}if(pics.length){gotPics(pics);return}
+  let s='';for(const i of I)for(const t of ['text/plain','text/uri-list'])if(i.types.includes(t))s+=' '+await(await i.getType(t)).text();gotText(s)}catch{ask('הדפדפן לא נתן לקרוא את מה שהעתקתם. כשהוא שואל, מאשרים הדבקה. צילום מסך אפשר גם לבחור מהגלריה, דרך "לצלם טבלה".')}}
+$('paste').onclick=$('lgo').onclick=paste;
+addEventListener('paste',e=>{if(e.target.closest?.('input,textarea'))return;const f=[...e.clipboardData.files].filter(f=>f.type.startsWith('image/')),s=e.clipboardData.getData('text/plain');if(f.length)gotPics(f);else if(s)gotText(s);else return;e.preventDefault()});
+// how to share straight from the shop, by the kind of phone. Gone once it is set up
+let inst=null;const PH=/iPhone|iPad|iPod/.test(navigator.userAgent)?'i':/Android/.test(navigator.userAgent)?'a':'';
+function how(){$('phow').hidden=!PH||matchMedia('(display-mode: standalone)').matches||!!st.cutin;$('ptxt').innerHTML=PH==='i'?`<p>עושים את זה פעם אחת, באפליקציה "קיצורי דרך" של אפל:</p><ol class="steps"><li>לוחצים על + ומוסיפים את הפעולה <bdi>Copy to Clipboard</bdi> (העתקה ללוח).</li><li>מוסיפים את הפעולה <bdi>Open URLs</bdi> (פתיחת כתובת) ומדביקים בה את הכתובת שלמטה.</li><li>בפרטי הקיצור מפעילים הצגה בתפריט השיתוף, ונותנים לו את השם "מה המידה שלי".</li></ol><button class="b" id="pcopy">להעתיק את הכתובת</button><p>מעכשיו לוחצים בחנות על "שיתוף", בוחרים "מה המידה שלי", וכאן לוחצים "להדביק".</p>`
+ :`<p>מוסיפים את האתר למסך הבית. מעכשיו לוחצים בחנות על "שיתוף" ובוחרים "מה המידה שלי". כך גם עם צילום מסך של טבלה.</p>${inst?'<button class="b" id="padd">להוסיף למסך הבית</button>':'<p>בתפריט של כרום בוחרים "הוספה למסך הבית".</p>'}`;
+ if($('pcopy'))$('pcopy').onclick=async()=>{const u=location.origin+location.pathname+'#paste';try{await navigator.clipboard.writeText(u);toast('הכתובת הועתקה')}catch{toast(u)}};if($('padd'))$('padd').onclick=async()=>{const p=inst;inst=null;await p.prompt();how()}}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();inst=e;how()});addEventListener('appinstalled',how);
+async function arrived(){const h=location.hash;if(h!=='#paste'&&h!=='#shared')return;history.replaceState(null,'',location.pathname);
+ if(h==='#paste'){st.cutin=1;save();how();if(!early())ask('לוחצים "להדביק", ומה ששיתפתם מהחנות ייקרא כאן.');return}
+ try{const c=await caches.open('mida-share'),K=await c.keys(),pics=[];let s='';for(const k of K){const r=await c.match(k);if(k.url.endsWith('/text'))s=await r.text();else pics.push(await r.blob())}await caches.delete('mida-share');if(pics.length)gotPics(pics);else gotText(s)}catch{ask('מה ששיתפתם לא הגיע. מעתיקים את הקישור או את הצילום ומדביקים כאן.')}}
+addEventListener('hashchange',arrived);if('serviceWorker' in navigator&&isSecureContext)navigator.serviceWorker.register('sw.js').catch(()=>{});
 function snap(){try{window.claude?.hot?.snapshot(()=>({f:$('dg').open?{fs,ed}:null}))}catch{}}
-const boot=d=>{draw();if(d?.f?.fs){form(d.f.ed?{...d.f.fs,id:d.f.ed}:null);fs={...fs,...d.f.fs};fdraw()}};
+const boot=d=>{draw();how();arrived();if(d?.f?.fs){form(d.f.ed?{...d.f.fs,id:d.f.ed}:null);fs={...fs,...d.f.fs};fdraw()}};
 if(window.claude?.hot?.ready)window.claude.hot.ready(boot);else boot(window.claude?.hot?.data);
 
 }</script></body></html>

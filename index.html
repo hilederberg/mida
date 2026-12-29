@@ -3,9 +3,12 @@
 <meta name="description" content="מצלמים תווית של בגד שיושב טוב, ורואים איזו מידה להזמין בכל חנות.">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f0e8da">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;700&display=swap">
+<meta name="apple-mobile-web-app-title" content="מה המידה שלי"><link rel="canonical" href="https://hilederberg.github.io/mida/">
+<meta property="og:type" content="website"><meta property="og:locale" content="he_IL"><meta property="og:url" content="https://hilederberg.github.io/mida/"><meta property="og:title" content="מה המידה שלי"><meta property="og:description" content="מצלמים תווית של בגד שיושב טוב, ורואים איזו מידה להזמין בכל חנות.">
+<meta property="og:image" content="https://hilederberg.github.io/mida/card.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <style>
+@font-face{font-family:Rubik;font-weight:300 900;font-display:swap;src:url(rubik-he.woff2) format("woff2");unicode-range:U+20,U+2D,U+A0,U+307-308,U+5B0-5BC,U+5BE,U+5C1-5C2,U+5C7,U+5D0-5EA,U+5F2-5F4,U+20AA,U+FB2A-FB36,U+FB38-FB3C,U+FB3E,U+FB40-FB41,U+FB43-FB44,U+FB46-FB4B}
+@font-face{font-family:Rubik;font-weight:300 900;font-display:swap;src:url(rubik-la.woff2) format("woff2");unicode-range:U+21-2C,U+2E-7E,U+A1-FF,U+131,U+152-153,U+2BC,U+2C6,U+2DA,U+2DC,U+300-301,U+303-304,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2039-203A,U+2044,U+20AC,U+2122,U+2212,U+2215}
 /* paper, ink and sand. Light always comes from the top left: raised can be pressed, sunken holds something. See DESIGN.md */
 :root{color-scheme:light;--bg:#f0e8da;--surface:#faf5ec;--sand:#e9dfcc;--ink:#161412;--light:#fffdf8;--shade:rgb(190 172 140/.75);--fill-a:#3b3631;--fill-b:#161412;--cast:rgb(120 100 70/.6);
 --raised:-4px -4px 9px var(--light),4px 4px 9px var(--shade);--raised-sm:3px 3px 7px var(--shade),-3px -3px 6px var(--light);--raised-ink:-5px -5px 12px var(--light),5px 6px 12px var(--cast),inset 1px 2px 3px rgb(255 255 255/.25);--inset:inset 3px 4px 8px var(--shade),inset -3px -3px 6px var(--light);--edge:0 0 0 1px color-mix(in srgb,var(--ink) 62%,transparent)}
@@ -50,7 +53,7 @@ option{display:flex;align-items:center;gap:8px;min-height:48px;padding:0 16px;bo
 #eg{align-self:center;display:grid;gap:16px;padding-block:24px}#hello details{justify-self:center;text-align:center}#hello summary{justify-content:center}
 </style>
 <section id="hello"><div class="w"><div class="stack"><h1>איזו מידה להזמין</h1><p>מצלמים תווית של בגד שיושב עליכם טוב, ומקבלים את המידה בכל חנות.</p><fieldset><legend>מחלקה</legend><div class="seg" id="hg"></div></fieldset></div><div id="eg"></div></div>
-<div class="foot"><p>התמונה נקראת במכשיר ולא נשלחת.</p><button class="b main" id="start">לצלם תווית</button><button class="b" data-add>לבחור מותג ומידה</button><div id="mv1"></div></div></section>
+<div class="foot"><p>התמונה נקראת במכשיר ולא נשלחת.</p><button class="b main" id="start">לצלם תווית</button><button class="b" data-add>לבחור מותג ומידה</button><details id="acd" hidden><summary><u>כבר יש לי חשבון</u></summary><div id="av1"></div></details><div id="mv1"></div></div></section>
 <input type="file" id="cam" accept="image/*" multiple hidden>
 <style>
 /* the camera: garment types scroll like the modes of a phone camera, and the shutter shows the chosen one */
@@ -77,7 +80,7 @@ option{display:flex;align-items:center;gap:8px;min-height:48px;padding:0 16px;bo
 
 <style>
 .why{padding:0 0 16px;display:grid;gap:8px}.why .b{margin-top:8px}.why a{color:inherit}
-.steps{margin:0;padding-inline-start:24px;display:grid;gap:8px}#ords:empty,#none:empty,#read:empty,#tcol:empty,.out:empty,p:empty{display:none}
+#acc .two{display:flex;justify-content:center;gap:32px}#acd[open]{justify-self:stretch!important}#acd #acc{text-align:start;padding-bottom:16px}#mv1:empty,#mv2:empty{display:none}.steps{margin:0;padding-inline-start:24px;display:grid;gap:8px}#ords:empty,#none:empty,#read:empty,#tcol:empty,.out:empty,p:empty{display:none}
 </style>
 <style>
 /* a phone has one column with the camera button under the thumb. A computer has the choices on one side, staying in place, and the sizes on the other */
@@ -86,18 +89,38 @@ option{display:flex;align-items:center;gap:8px;min-height:48px;padding:0 16px;bo
 .home .w{max-width:1080px;grid-template-columns:400px 1fr;gap:72px;padding:48px 32px;align-items:start}.side{position:sticky;top:48px}.list{padding-top:8px}
 #hello{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr auto auto 1fr;column-gap:72px;max-width:1080px;margin:auto;padding:48px 32px}.new .home{display:none}#hello .w{display:contents}#hello .w>.stack{grid-area:2/1}#hello #eg{grid-area:2/2/4/3;align-self:center}#hello .foot{grid-area:3/1;max-width:none;padding:32px 0 0;margin:0;align-self:start}}
 </style>
-<main class="home"><div class="w"><div class="side"><h1>איזו מידה להזמין</h1>
+<style>
+/* the computer: a chest of drawers fills the page behind the words. Over it lie real buttons that cannot be seen. See src/closet.js */
+body:not(.closet) #cl,.closet .home,.closet #app,#csz :is(#ords,.phn,.folk,fieldset:has(#type),fieldset:has(#dept)),.closet #shelf,.closet #dcadd,.closet #dccam{display:none!important}
+#gl{position:fixed;inset:0;width:100vw;height:100vh;opacity:0;transition:opacity .4s}#gl.on{opacity:1}
+#cl main{position:relative;pointer-events:none;max-width:1200px;min-height:100vh;margin:auto;padding:clamp(24px,4vh,56px) 32px 24px;display:grid;grid-template-columns:clamp(304px,28vw,392px) 1fr;gap:56px;align-content:start;align-items:start}
+#ccol{pointer-events:auto;padding-top:clamp(24px,4vh,40px)}#csz{display:grid;gap:24px;margin-top:24px}#csz .list{padding:0}#cside{display:grid;gap:32px;align-content:start}#cside.add{gap:24px}#cview{height:calc(100vh - 80px);max-height:820px;display:grid;place-items:center}
+#cl .txt{justify-self:start;color:inherit}#cl a.b{color:inherit;text-decoration:none}#cl h1:focus{outline:0}#cl h1:focus-visible{outline:3px solid var(--ink)}
+/* the small form of the extension, as it looks in a shop */
+#cl .pill{justify-self:start;display:flex;align-items:center;gap:16px;padding:8px 8px 8px 24px;border-radius:32px;background:var(--sand);box-shadow:var(--inset)}#cl .pill b{display:grid;place-items:center;min-width:48px;height:48px;padding:0 8px;border-radius:24px;font-size:24px;direction:ltr;background:var(--surface)}#cl .s8{gap:8px}#cl .tip{margin-top:-8px}#cl .links{display:grid;justify-items:start}#cl .b.sm{width:auto;min-height:48px;flex:none}
+#cl .order{display:flex;align-items:center;gap:16px}#cl .order p{flex:1}#cl .order b{display:block}#cl .order a{color:inherit;text-underline-offset:4px}
+#cl .brs,#cl .pick{display:grid;gap:4px;padding:4px;border-radius:28px;background:var(--sand);box-shadow:var(--inset)}#cl .brs{grid-template-columns:1fr 1fr}#cl .pick{grid-template-columns:repeat(auto-fill,minmax(48px,1fr))}#cl .names{grid-template-columns:repeat(auto-fit,minmax(96px,1fr))}
+#cl :is(.brs,.pick,.seg) button{min-height:48px;padding:4px;border:0;border-radius:24px;background:none;line-height:1.2;overflow-wrap:anywhere}#cl .brs button{padding:4px 16px;text-align:start}#cl .brs .all{grid-column:1/-1;font-weight:700}
+#cl :is(.brs,.pick) button:is(:hover,:focus-visible){background:var(--surface)}#cl :is(.pick,.seg) [aria-pressed=true]{background:var(--surface);font-weight:700;box-shadow:2px 2px 6px var(--shade),-2px -2px 5px var(--light)}
+/* on a low screen the button that ends the work stays in sight */
+#cl .fin{position:sticky;bottom:0;display:grid;gap:8px;margin:0 -16px -24px;padding:24px 16px;background:linear-gradient(transparent,var(--bg) 20px)}
+#ckeys.off{display:none}#ckeys button{position:fixed;padding:0;border:0;background:none;border-radius:8px}.closet #toast{bottom:24px;inset-inline:auto;left:32px;max-width:40vw}
+</style>
+<div id="cl"><canvas id="gl" aria-hidden="true"></canvas><main><div id="ccol"><div id="cside"></div><div id="csz" hidden></div></div><div id="cview"><p id="cwait" role="status" hidden>פותחים את הארון</p></div></main><div id="ckeys"></div></div>
+<main class="home"><div class="w"><div class="side"><fieldset id="whof" hidden><legend class="vh">למי</legend><div class="seg" id="who" role="radiogroup" aria-label="למי"></div></fieldset><h1 id="h0">איזו מידה להזמין</h1>
 <div class="stack"><fieldset><legend>בגד</legend><div class="wheel" id="type"></div></fieldset>
 <fieldset><legend>איך אוהבים ללבוש</legend><div class="seg" id="taste" role="radiogroup" aria-label="איך אוהבים ללבוש"></div></fieldset>
 <details id="fit"><summary><span><span id="fitnow"></span> <u id="fitu">לשנות</u></span></summary><div class="gap"><fieldset><legend>מחלקה</legend><div class="seg" id="dept"></div></fieldset>
 <fieldset><legend>גזרת הבגד בחנות</legend><p class="help">אם בעמוד של הבגד כתוב Slim או Oversize, בוחרים את זה כאן.</p><div class="seg" id="cut"></div></fieldset></div></details><button class="txt" id="reset" hidden>לחזור לטעם ולגזרה הרגילים</button></div>
 <div class="stack" id="pbox"><button class="b" id="paste">להדביק קישור או צילום</button><details id="phow" hidden><summary><u>לשתף ישר מהאפליקציה של החנות</u></summary><div class="gap" id="ptxt"></div></details><p class="dsk">אפשר גם ללחוץ <bdi>Ctrl+V</bdi>, או לגרור לכאן צילום.</p></div>
-<div class="stack dsk"><button class="b main" data-add>להוסיף בגד שלי</button><button class="b" data-dlg="dc">לפתוח את הבגדים שלי</button></div></div>
+<div class="stack dsk"><button class="b main" data-add id="addm">להוסיף בגד שלי</button><button class="b" data-dlg="dc">לפתוח את הבגדים שלי</button></div></div>
 <div class="list"><div class="stack" id="none"></div>
 <div class="stack"><p id="hint">לחיצה על מידה מסבירה למה היא יצאה.</p><div class="stack" id="rows"></div><button class="b" id="brands"></button></div>
 <p id="read" aria-live="polite"></p>
 <div class="stack" id="ords"></div>
 <button class="b phn" data-dlg="dc">לפתוח את הבגדים שלי</button>
+<div class="folk"><button class="txt" id="pnew">להוסיף אדם</button><button class="txt" id="ped" hidden>לשנות שם או למחוק</button></div>
+<details id="app" hidden><summary><u>להתקין כאפליקציה</u></summary><div class="gap" id="atxt"></div></details>
 <p>המידות הן הערכה לפי הטבלאות של החנויות. לפני קנייה כדאי להציץ בטבלה שבעמוד המוצר.</p></div></div>
 <div class="foot"><button class="b main" data-cam>לצלם תווית</button></div></main>
 
@@ -113,9 +136,10 @@ textarea{direction:ltr;text-align:left;min-height:136px}.gap{display:grid;gap:16
 @media(max-width:600px){dialog{margin:auto 0 0;border-radius:32px 32px 0 0}}
 </style>
 <dialog id="dc" aria-labelledby="ch"><div class="in"><h2 id="ch">הבגדים שלי</h2><div id="shelf" class="stack"></div>
-<div class="stack"><button class="b" data-add>לבחור מותג ומידה</button><button class="b" data-me id="meb"></button></div>
-<div><p>הבגדים נשמרים רק בדפדפן הזה.</p><div id="mv2"><details id="move"><summary><u>להעביר את הבגדים ממכשיר אחר</u></summary><p>במכשיר שבו הבגדים שמורים מעתיקים את הקוד, וכאן מדביקים אותו.</p><div class="mv"><button class="b" id="cp">להעתיק את הקוד שלי</button><input id="code" placeholder="הקוד מהמכשיר השני" aria-label="הקוד מהמכשיר השני" autocomplete="off"><p id="ldw">הבגדים מהקוד יחליפו את הבגדים שכאן.</p><button class="b" id="ld">לטעון את הבגדים</button><p id="cmsg" role="status"></p></div></details></div></div>
-<div class="end"><button class="b main" data-cam>לצלם תווית</button><button class="txt" data-x>סגירה</button></div></div></dialog>
+<div class="stack"><button class="b" data-add id="dcadd">לבחור מותג ומידה</button><button class="b" data-me id="meb"></button></div>
+<div id="av2"><div class="stack" id="acc"><p>הבגדים נשמרים רק בדפדפן הזה.</p></div></div>
+<div><div id="mv2"><details id="move"><summary><u>להעביר את הבגדים ממכשיר אחר</u></summary><p>במכשיר שבו הבגדים שמורים מעתיקים את הקוד, וכאן מדביקים אותו.</p><div class="mv"><button class="b" id="cp">להעתיק את הקוד שלי</button><input id="code" placeholder="הקוד מהמכשיר השני" aria-label="הקוד מהמכשיר השני" autocomplete="off"><p id="ldw">הבגדים מהקוד יחליפו את הבגדים שכאן.</p><button class="b" id="ld">לטעון את הבגדים</button><p id="cmsg" role="status"></p></div></details></div></div>
+<div class="end"><button class="b main" data-cam id="dccam">לצלם תווית</button><button class="txt" data-x>סגירה</button></div></div></dialog>
 
 <dialog id="dt" aria-labelledby="oh"><div class="in" id="oth"><div class="stack"><h2 id="oh">טבלה מאתר</h2><p>ב-Shein, ב-AliExpress וב-Temu לכל בגד יש טבלה משלו. מצלמים מסך של הטבלה, ומקבלים את המידה.</p></div>
 <label class="b main"><input type="file" id="tcam" accept="image/*" multiple>לבחור צילום מסך</label>
@@ -139,7 +163,7 @@ textarea{direction:ltr;text-align:left;min-height:136px}.gap{display:grid;gap:16
 <div id="shot" hidden><img id="simg" alt="התווית שצולמה"><div><p id="smsg" role="status"></p><div id="sug"></div></div></div>
 <fieldset><legend>בגד</legend><div class="wheel" id="ftype"></div></fieldset>
 <div class="pair"><label class="field"><span>מותג</span><select id="fb"></select></label><label class="field"><span>מידה בתווית</span><select id="fz"></select></label></div>
-<div id="foth" class="gap" hidden><div class="pair"><label class="field"><span>שם המותג</span><input id="fob" maxlength="40" autocomplete="off"></label><label class="field"><span>מידה בתווית</span><input id="foz" maxlength="12" autocomplete="off" dir="ltr"></label></div></div>
+<div id="foth" class="gap" hidden><div class="pair"><label class="field"><span>שם המותג</span><input id="fob" maxlength="40" autocomplete="off"></label><label class="field"><span id="fozl">מידה בתווית</span><input id="foz" maxlength="12" autocomplete="off" dir="ltr"></label></div></div>
 <details id="fmore"><summary><span><span id="fnow"></span> <u>לשנות</u></span></summary><div class="gap"><fieldset><legend>הגזרה</legend><div class="seg" id="fcut"></div></fieldset>
 <fieldset><legend>איך הוא יושב על הגוף</legend><div class="seg" id="fsit"></div></fieldset>
 <fieldset><legend>אוהבים את זה ככה?</legend><div class="seg" id="flike"></div></fieldset>
@@ -159,22 +183,32 @@ textarea{direction:ltr;text-align:left;min-height:136px}.gap{display:grid;gap:16
 <label class="field"><span>חזה, בס"מ</span><input id="mc" inputmode="decimal" aria-describedby="mc1"></label><p id="mc1">בחלק הרחב ביותר, מתחת לבתי השחי</p>
 <label class="field"><span>מותן, בס"מ</span><input id="mw" inputmode="decimal" aria-describedby="mw1"></label><p id="mw1">בחלק הצר ביותר, מעל הטבור</p>
 <label class="field"><span>ירכיים, בס"מ</span><input id="mh2" inputmode="decimal" aria-describedby="mh1"></label><p id="mh1">בחלק הרחב ביותר של הישבן</p>
+<div class="wide" id="mub"><label class="field"><span>מתחת לחזה, בס"מ</span><input id="mu" inputmode="decimal" aria-describedby="mu1"></label><p id="mu1">צמוד לצלעות. יחד עם החזה זה נותן מידת חזייה</p></div>
+<div class="wide" id="mfb"><label class="field"><span>אורך כף הרגל, בס"מ</span><input id="mf" inputmode="decimal" aria-describedby="mf1"></label><p id="mf1">עומדים על דף ומודדים מהעקב עד האצבע הארוכה. אם יש הבדל בין הרגליים, לפי הארוכה</p></div>
 <p class="err" id="merr" role="alert" hidden></p>
 <div class="end"><button class="b main go">לשמור את המדידה</button><button type="button" class="txt" data-x>ביטול</button></div></form></dialog>
+<dialog id="dp" aria-labelledby="ph"><form id="fp"><h2 id="ph"></h2>
+<label class="field" id="pmf"><span>השם שלך</span><input id="pm" maxlength="14" autocomplete="off"></label>
+<label class="field" id="pnf"><span id="pnl">שם</span><input id="pn" maxlength="14" autocomplete="off"></label>
+<fieldset id="pgf"><legend id="pgl">מחלקה</legend><div class="seg" id="pg"></div></fieldset>
+<p id="pp"></p><p class="err" id="perr" role="alert" hidden></p>
+<div class="end"><button class="b main go" id="pgo"></button><div class="two"><button type="button" class="txt" data-x id="pno">ביטול</button><button type="button" class="txt" id="pdel">למחוק</button></div></div></form></dialog>
+<style>.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#who{grid-auto-flow:row;grid-template-columns:repeat(auto-fit,minmax(88px,1fr))}#who span{overflow-wrap:anywhere}.folk{display:flex;flex-wrap:wrap;gap:0 32px}</style>
 <style>#fm{gap:24px}#fm .field+p{margin-top:-16px}</style>
 <div id="toast" role="status" hidden><span></span><button class="txt">לבטל</button></div>
 <script>{
 const SRC={o:'טבלה רשמית של המותג',p:'טבלה רשמית, חלקית',a:'טבלה רשמית ישנה, בלי תאריך',n:'לא רשמי, ממקור חיצוני'};
 // rows: size:chest/waist/hips in cm, _ = the brand gives no number. L letters, N numbers, J jeans
+// S shoes: EU size|US size:foot length in cm (US9 = the shop writes US sizes only). B bras: system, then band:first cup-last cup. x: source and remark of one table, where they are not the brand's
 const D={m:{
-'American Eagle':{s:'o',u:'https://www.ae.com/us/en/content/help/men-size-chart',n:'במידת XL במכנסיים יש טעות באתר שלהם, לכן היא חסרה.',L:'XXS:81-86/_ XS:89-91/66-71 S:94-99/74-79 M:102-107/81-86 L:109-114/89-97 XL:117-122/_ XXL:124-130/112-117 3XL:132-137/122',N:'28:_/71 30:_/76 32:_/81 34:_/86 36:_/91 38:_/97 40:_/102'},
+'American Eagle':{s:'o',u:'https://www.ae.com/us/en/content/help/men-size-chart',n:'במידת XL במכנסיים יש טעות באתר שלהם, לכן היא נלקחה מטבלת התחתונים שלהם.',L:'XXS:81-86/_ XS:89-91/66-71 S:94-99/74-79 M:102-107/81-86 L:109-114/89-97 XL:117-122/102-107 XXL:124-130/112-117 3XL:132-137/122',N:'28:_/71 30:_/76 32:_/81 34:_/86 36:_/91 38:_/97 40:_/102',S:'US7:24.8 US8:25.4 US9:26 US9.5:26.7 US10:27.3 US10.5:27.6 US11:27.9 US12:28.6 US13:29.2 US14:29.8'},
 'The North Face':{s:'o',u:'https://www.thenorthface.com/en-gb/help-section/product-info/size-charts',n:'הטבלה האירופית. בגד שנקנה בארה"ב יכול להיות מעט שונה.',L:'XS:85-93/69-75 S:94-100/76-83 M:100-108/84-90 L:109-117/91-99 XL:118-126/100-109 XXL:127-137/110-121',N:'28:_/71-76 30:_/77-81 32:_/82-85 34:_/85-89 36:_/89-91 38:_/92-98'},
 "Levi's":{s:'o',u:'https://www.levi.com/NL/en/info/sizechart',L:'XS:81-86/_ S:89-94/_ M:97-102/_ L:104-109/_ XL:112-117/_ XXL:119-125/_',N:'28:_/71 30:_/76 32:_/81 34:_/86.5 36:_/91.5 38:_/96.5'},
-'Nike':{s:'o',u:'https://www.nike.com/my/size-fit/mens-tops-alpha',L:'XS:80-89/65-74 S:89-95/74-81 M:95-104/81-89 L:104-112/89-97 XL:112-123/97-109 XXL:123-136/109-121'},
-'adidas':{s:'o',u:'https://www.adidas.com/us/help/size_charts',n:'המותן לקוח מטבלת החולצות.',L:'XS:83-86/71-74 S:87-92/75-80 M:93-100/81-88 L:101-108/89-96 XL:109-118/97-106 XXL:119-130/107-119'},
+'Nike':{s:'o',u:'https://www.nike.com/my/size-fit/mens-tops-alpha',L:'XS:80-89/65-74 S:89-95/74-81 M:95-104/81-89 L:104-112/89-97 XL:112-123/97-109 XXL:123-136/109-121',S:'38.5|6:23.7 39|6.5:24.1 40|7:24.6 40.5|7.5:24.9 41|8:25.4 42|8.5:25.9 42.5|9:26.2 43|9.5:26.7 44|10:27.1 44.5|10.5:27.5 45|11:27.9 45.5|11.5:28.4 46|12:28.7 47|12.5:29.2 47.5|13:29.7 48|13.5:30.0 48.5|14:30.5 49|14.5:31.0 49.5|15:31.3',x:{S:{u:'https://www.nike.com/my/size-fit/mens-footwear',n:'המידות הן של אורך כף הרגל, לא המספר בס"מ שעל הקופסה.'}}},
+'adidas':{s:'o',u:'https://www.adidas.com/us/help/size_charts',n:'המותן לקוח מטבלת החולצות.',L:'XS:83-86/71-74 S:87-92/75-80 M:93-100/81-88 L:101-108/89-96 XL:109-118/97-106 XXL:119-130/107-119',S:'38⅔|6:23.8 39⅓|6.5:24.2 40|7:24.6 40⅔|7.5:25.0 41⅓|8:25.5 42|8.5:25.9 42⅔|9:26.3 43⅓|9.5:26.7 44|10:27.1 44⅔|10.5:27.6 45⅓|11:28.0 46|11.5:28.4 46⅔|12:28.8 47⅓|12.5:29.3 48|13:29.7 48⅔|13.5:30.1 49⅓|14:30.5 50|14.5:31.0 50⅔|15:31.4',x:{S:{u:'https://support.dtb.adidas.com/static-content/size-charts/en_US/footwear/size-shoes.html',n:''}}},
 'Zara':{s:'a',u:'http://www.zara.com/webapp/wcs/stores/servlet/ProductGuideSizeAjaxView?catalogId=22051&categoryId=496501&langId=-1&productId=1984181&storeId=11710',n:'כדאי לאמת בדף המוצר.',L:'XS:_/66-72 S:91-96/72-78 M:96-101/78-84 L:101-107/84-90 XL:107-112/90-96 XXL:112-117/96-102',N:'29:_/72-73 30:_/76-77 31:_/80-81 32:_/84-85 34:_/88-89 36:_/92-93 38:_/96-97'},
-'H&M':{s:'o',u:'https://th.hm.com/en/pages/size-guide-men',L:'XS:78-86/66-74 S:86-94/74-82 M:94-102/82-90 L:102-110/90-98.5 XL:110-118/98.5-107.5 XXL:118-126/107.5-116.5'},
-'ASOS':{s:'o',u:'https://www.asos.com/discover/size-charts/men/',n:'רק למותג הבית. מותגים אחרים באתר מודדים אחרת.',L:'XS:86-91/_ S:91-96/_ M:96-101/_ L:101-106/_ XL:106-111/_ XXL:111-116/_',N:'28:_/71 30:_/76 32:_/81 34:_/86 36:_/91 38:_/96'},
+'H&M':{s:'o',u:'https://th.hm.com/en/pages/size-guide-men',L:'XS:78-86/66-74 S:86-94/74-82 M:94-102/82-90 L:102-110/90-98.5 XL:110-118/98.5-107.5 XXL:118-126/107.5-116.5',S:'38|6:24.3 39|7:25 40|7.5:25.6 41|8.5:26.3 42|9:26.9 43|10:27.6 44|10.5:28.3 45|11.5:29 46|12:29.5 47|13:30'},
+'ASOS':{s:'o',u:'https://www.asos.com/discover/size-charts/men/',n:'רק למותג הבית. מותגים אחרים באתר מודדים אחרת.',L:'XS:86-91/_ S:91-96/_ M:96-101/_ L:101-106/_ XL:106-111/_ XXL:111-116/_',N:'28:_/71 30:_/76 32:_/81 34:_/86 36:_/91 38:_/96',S:'35.5|4:22 37|5:22.9 38|6:23.7 39|7:24.6 40.5|8:25.4 41|8.5:25.8 42|9:26.2 42.5|9.5:26.6 43|10:27.1 44|10.5:27.5 44.5|11:27.9 45|11.5:28.3 46|12:28.8 47|13:29.6 48|14:30.5 49.5|15:31.4',x:{S:{u:'https://www.asos.com/discover/size-charts/men/shoes/',n:'רק למותג הבית. מותגים אחרים באתר מודדים אחרת.'}}},
 'FOX':{s:'o',u:'https://fox.co.il/pages/%D7%98%D7%91%D7%9C%D7%AA-%D7%9E%D7%99%D7%93%D7%95%D7%AA-%D7%9E%D7%9B%D7%A0%D7%A1%D7%99-%D7%92%D7%91%D7%A8%D7%99%D7%9D',n:'מספר המכנס אינו אינצ\'ים.',L:'XS:82-85/73-75 S:86-89/77-79 M:90-94/81-83 L:95-99/85-87 XL:100-105/89-92 XXL:106-111/94-97',N:'28:_/77-79 30:_/81-83 32:_/85-87 34:_/89-92 36:_/94-97 38:_/99-102'},
 'קסטרו':{s:'o',u:'https://www.castro.com/%D7%92%D7%91%D7%A8%D7%99%D7%9D/%D7%97%D7%95%D7%9C%D7%A6%D7%95%D7%AA/%D7%98%D7%99-%D7%A9%D7%99%D7%A8%D7%98-%D7%91%D7%99%D7%99%D7%A1%D7%99%D7%A7-regular-fit-%D7%A9%D7%97%D7%95%D7%A8-7170641',n:'מספר הג\'ינס אינו אינצ\'ים.',L:'XS:88-92/_ S:93-97/_ M:98-103/_ L:103-109/_ XL:110-116/_ XXL:117-124/_ 3XL:125-132/_',N:'26:_/72.5 28:_/75 29:_/77.5 30:_/80 31:_/82.5 32:_/85 33:_/87.5 34:_/90 36:_/95 38:_/100 40:_/105'},
 'רנואר':{s:'o',u:'https://www.renuar.co.il/%D7%92%D7%91%D7%A8%D7%99%D7%9D/%D7%94%D7%96%D7%93%D7%9E%D7%A0%D7%95%D7%AA-%D7%90%D7%97%D7%A8%D7%95%D7%A0%D7%94/413752803.html',n:'מספר הג\'ינס אינו אינצ\'ים.',L:'S:_/74-79 M:_/80-85 L:_/86-91 XL:_/93-97 XXL:_/98-103',N:'26:_/76-79 28:_/80-83 30:_/84-87 32:_/88-91 34:_/92-95 36:_/96-99 38:_/100-103 40:_/104-107'},
@@ -187,18 +221,18 @@ const D={m:{
 'Pull&Bear':{s:'n',u:'https://www.theiconic.com.au/index/sizeguidemain/2543/',n:'כדאי לאמת בדף המוצר.',L:'XS:78-86/58-66 S:86-94/66-74 M:94-102/74-82 L:102-110/82-90 XL:110-118/90-98 XXL:118-126/98-106',N:'28:_/68 30:_/76 32:_/84 34:_/88 36:_/92 38:_/96'},
 'Mango':{s:'o',u:'https://shop.mango.com/gb/en/size-guide',L:'XS:96/76 S:100/80 M:104/84 L:110/90 XL:116/96 XXL:120/100'}
 },f:{
-'American Eagle':{s:'o',u:'https://www.ae.com/us/en/content/help/women-size-chart',t:'US',L:'XS:81-84/62-65/86-89 S:86-89/67-70/91-94 M:91-95/72-76/97-100 L:99-103/80-84/104-108 XL:107/88-93/112-117 XXL:112/98/122',N:'00:_/60/84 0:_/62/86 2:_/65/89 4:_/67/91 6:_/70/94 8:_/72/97 10:_/75/99 12:_/79/103 14:_/83/107 16:_/86/111 18:_/91/116 20:_/97/121'},
+'American Eagle':{s:'o',u:'https://www.ae.com/us/en/content/help/women-size-chart',t:'US',L:'XS:81-84/62-65/86-89 S:86-89/67-70/91-94 M:91-95/72-76/97-100 L:99-103/80-84/104-108 XL:107/88-93/112-117 XXL:112/98/122',N:'00:_/60/84 0:_/62/86 2:_/65/89 4:_/67/91 6:_/70/94 8:_/72/97 10:_/75/99 12:_/79/103 14:_/83/107 16:_/86/111 18:_/91/116 20:_/97/121',S:'US5:22.9 US6:23.5 US7:24.1 US8:24.8 US9:25.4 US10:26',B:'US 30:A-D 32:AA-DDD 34:AA-DDD 36:A-DDD 38:B-DD 40:C-DD',x:{S:{n:''},B:{u:'https://www.ae.com/us/en/content/help/aerie-size-chart',n:'החזיות נמכרות שם בשם Aerie.'}}},
 'The North Face':{s:'o',u:'https://www.thenorthface.com/en-gb/help-section/product-info/size-charts',n:'הטבלה האירופית. בגד שנקנה בארה"ב יכול להיות מעט שונה.',L:'XS:82-86/65-69/89-94 S:87-91/70-74/95-99 M:92-98/75-79/100-107 L:99-105/80-87/108-114 XL:106-113/88-97/115-123 XXL:114-123/98-107/124-135'},
 "Levi's":{s:'o',u:'https://www.levi.com/IT/en/info/sizechart',t:'W',L:'XS:84/66/91 S:89/71/97 M:94/76/102 L:100/83/108 XL:108/90/116 XXL:115/99/123',N:'24:_/64/86 25:_/66/89 26:_/69/91.5 27:_/72/94 28:_/74/96.5 29:_/77/99 30:_/79/101 31:_/83/105 32:_/87/109 33:_/90/113 34:_/96/118'},
-'Nike':{s:'o',u:'https://www.nike.com/size-fit/womens-tops-alpha',L:'XS:75-83/60-66/84-90 S:83-90/66-74/90-98 M:90-97/74-80/98-104 L:97-104/80-88/104-112 XL:104-113/88-98/112-119 XXL:113-123/98-108/119-127'},
-'adidas':{s:'o',u:'https://www.adidas.com/us/help/size_charts/women-shirts_tops',L:'XS:77-82/61-66/86-91 S:83-88/67-72/92-97 M:89-94/73-78/98-103 L:95-101/79-85/104-110 XL:102-109/86-94/111-117 XXL:110-118/95-104/118-125'},
+'Nike':{s:'o',u:'https://www.nike.com/size-fit/womens-tops-alpha',L:'XS:75-83/60-66/84-90 S:83-90/66-74/90-98 M:90-97/74-80/98-104 L:97-104/80-88/104-112 XL:104-113/88-98/112-119 XXL:113-123/98-108/119-127',S:'35.5|5:22.1 36|5.5:22.4 36.5|6:22.9 37.5|6.5:23.3 38|7:23.7 38.5|7.5:24.1 39|8:24.6 40|8.5:24.9 40.5|9:25.4 41|9.5:25.9 42|10:26.2 42.5|10.5:26.7 43|11:27.1 44|11.5:27.5 44.5|12:27.9',x:{S:{u:'https://www.nike.com/my/size-fit/womens-footwear',n:'המידות הן של אורך כף הרגל, לא המספר בס"מ שעל הקופסה.'}}},
+'adidas':{s:'o',u:'https://www.adidas.com/us/help/size_charts/women-shirts_tops',L:'XS:77-82/61-66/86-91 S:83-88/67-72/92-97 M:89-94/73-78/98-103 L:95-101/79-85/104-110 XL:102-109/86-94/111-117 XXL:110-118/95-104/118-125',S:'36|5:22.1 36⅔|5.5:22.5 37⅓|6:22.9 38|6.5:23.3 38⅔|7:23.8 39⅓|7.5:24.2 40|8:24.6 40⅔|8.5:25.0 41⅓|9:25.5 42|9.5:25.9 42⅔|10:26.3 43⅓|10.5:26.7 44|11:27.1 44⅔|11.5:27.6 45⅓|12:28.0',x:{S:{u:'https://support.dtb.adidas.com/static-content/size-charts/en_US/footwear/size-shoes.html',n:''}}},
 'Zara':{s:'a',u:'http://www.zara.com/webapp/wcs/stores/servlet/ProductGuideSizeAjaxView?catalogId=22051&categoryId=733885&langId=-1&productId=3088519&storeId=10706',n:'כדאי לאמת בדף המוצר.',L:'XXS:80/58/86 XS:82/62/90 S:86/66/94 M:90/70/98 L:96/76/104 XL:102/82/110 XXL:108/88/116',N:'34:82/64/90 36:86/66/94 38:90/70/98 40:94/74/102 42:98/78/106 44:102/82/110 46:106/86/114'},
-'H&M':{s:'o',u:'https://th.hm.com/en/pages/size-guide-women',L:'XS:78-82/62-66/83-87 S:82-90/66-74/87-94.5 M:90-98/74-82.5/94.5-100.5 L:98-107/82.5-93/100.5-107.5 XL:107-119/93-105/107.5-117.5 XXL:119-131/105-117.5/117.5-128',N:'32:76/60/84 34:80/64/88 36:84/68/92 38:88/72/96 40:92/76/100 42:96/80/104 44:100/84/108 46:104/88/112 48:110/94/117 50:116/100/122'},
-'ASOS':{s:'o',u:'https://www.asos.com/discover/size-charts/women/',t:'UK',n:'רק למותג הבית. מותגים אחרים באתר מודדים אחרת.',L:'XS:78.5/60.5/86 S:81-86/63-68/88.5-93.5 M:91-96/73-78/98.5-103.5 L:101-108.5/83-90.5/108.5-116 XL:116/98/123.5',N:'4:76/58/83.5 6:78.5/60.5/86 8:81/63/88.5 10:86/68/93.5 12:91/73/98.5 14:96/78/103.5 16:101/83/108.5 18:108.5/90.5/116 20:116/98/123.5'},
+'H&M':{s:'o',u:'https://th.hm.com/en/pages/size-guide-women',L:'XS:78-82/62-66/83-87 S:82-90/66-74/87-94.5 M:90-98/74-82.5/94.5-100.5 L:98-107/82.5-93/100.5-107.5 XL:107-119/93-105/107.5-117.5 XXL:119-131/105-117.5/117.5-128',N:'32:76/60/84 34:80/64/88 36:84/68/92 38:88/72/96 40:92/76/100 42:96/80/104 44:100/84/108 46:104/88/112 48:110/94/117 50:116/100/122',S:'34|3:21.6 35|4.5:22.3 36|5.5:23 37|6:23.6 38|7:24.3 39|8:25 40|8.5:25.6 41|9.5:26.3 42|10:26.9',B:'EU 65:AA-F 70:AA-F 75:AA-F 80:AA-F 85:AA-F 90:AA-F 95:AA-E 100:AA-D'},
+'ASOS':{s:'o',u:'https://www.asos.com/discover/size-charts/women/',t:'UK',n:'רק למותג הבית. מותגים אחרים באתר מודדים אחרת.',L:'XS:78.5/60.5/86 S:81-86/63-68/88.5-93.5 M:91-96/73-78/98.5-103.5 L:101-108.5/83-90.5/108.5-116 XL:116/98/123.5',N:'4:76/58/83.5 6:78.5/60.5/86 8:81/63/88.5 10:86/68/93.5 12:91/73/98.5 14:96/78/103.5 16:101/83/108.5 18:108.5/90.5/116 20:116/98/123.5',S:'35|4:21.2 36|5:22 37|6:22.9 38|7:23.7 39|8:24.6 40|9:25.4 41|10:26.2 42|11:27',B:'UK 30:A-F 32:A-F 34:A-F 36:A-F 38:A-F',x:{S:{u:'https://www.asos.com/discover/size-charts/women/shoes/',n:'רק למותג הבית. מותגים אחרים באתר מודדים אחרת.'},B:{u:'https://www.asos.com/discover/size-charts/women/lingerie-nightwear-bras/',n:'לפי טבלת ההמרה שלהם בין מידות של מדינות. לא כל מידה קיימת בכל דגם.'}}},
 'FOX':{s:'o',u:'https://fox.co.il/pages/%D7%98%D7%91%D7%9C%D7%AA-%D7%9E%D7%99%D7%93%D7%95%D7%AA-%D7%9E%D7%9B%D7%A0%D7%A1%D7%99-%D7%A0%D7%A9%D7%99%D7%9D',L:'XS:78-82/62-64/82-86 S:84-88/66-68/88-92 M:90-94/70-72/94-98 L:96-100/74-76/100-104 XL:102-106/78-81/106-110 XXL:108-112/82-85/112-116',N:'32:_/60-62/78-80 34:_/62-64/82-86 36:_/66-68/88-92 38:_/70-72/94-98 40:_/74-76/100-104 42:_/78-81/106-110 44:_/82-85/112-116'},
 'קסטרו':{s:'o',u:'https://www.castro.com/%D7%A0%D7%A9%D7%99%D7%9D/%D7%92%D7%99%D7%A0%D7%A1',n:'לג\'ינס יש אצלם טבלה נפרדת.',L:'XXS:80-83/61-64/84-87 XS:84-88/65-69/88-92 S:89-93/70-74/93-97 M:94-98/75-79/98-102 L:99-105/80-86/103-109 XL:106-112/87-93/110-116',N:'32:76/58/86 34:80/62/90 36:84/66/94 38:88/70/98 40:92/74/102 42:96/78/106 44:101/83/111 46:106/88/116',J:'32:_/56/84 34:_/60/88 35:_/62/90 36:_/64/92 37:_/66/94 38:_/68/96 40:_/72/100 42:_/76/104 44:_/81/109 46:_/86/114'},
 'רנואר':{s:'o',u:'https://www.renuar.co.il/women/clothing/dresses/115503802.html',L:'XXS:79-81/59-61/89-91 XS:83-85/63-65/93-95 S:87-89/67-69/97-99 M:91-93/71-73/101-103 L:95-97/75-77/105-107 XL:99-101/79-81/109-111 XXL:104-106/83-85/114-116',N:'32:79-81/59-61/89-91 34:83-85/63-65/93-95 36:87-89/67-69/97-99 38:91-93/71-73/101-103 40:95-97/75-77/105-107 42:99-101/79-81/109-111 44:104-106/83-85/114-116'},
-'דלתא':{s:'o',u:'https://www.delta.co.il/size-guide-women',L:'XS:83/63/89 S:88/68/94 M:94/74/100 L:100/80/106 XL:108/88/114 XXL:116/96/122'},
+'דלתא':{s:'o',u:'https://www.delta.co.il/size-guide-women',L:'XS:83/63/89 S:88/68/94 M:94/74/100 L:100/80/106 XL:108/88/114 XXL:116/96/122',B:'EU 70:A-E 75:A-E 80:A-E 85:A-E 90:A-E 95:A-E',x:{B:{u:'https://www.delta.co.il/size-guide-women-bras',n:''}}},
 'Hoodies':{s:'o',u:'https://www.hoodies.co.il/w_size',L:'XS:80-83/64-65/87-89 S:84-87/66-69/90-93 M:88-91/70-73/94-97 L:92-95/74-77/98-101 XL:96-99/78-81/102-105'},
 'Shein':{s:'n',u:'https://www.quicksize.fr/en/marques/shein/',n:'לכל מוצר יש טבלה משלו, והיא הקובעת.',L:'XS:82-86/62-66/87-91 S:86-90/66-70/91-95 M:90-94/70-74/95-99 L:94-100/74-80/99-105 XL:100-106/80-86/105-111 XXL:106-112/86-92/111-117'},
 'Next':{s:'p',u:'https://nextapps.zendesk.com/hc/en-gb/articles/28405676395921-Women-s-Sizing-Guides',n:'יש נתונים רק עד M.',L:'XS:80/65/87.5 S:84-86.5/67.5-71/91.5-95 M:90-94/74-79/99-105.5'},
@@ -207,16 +241,38 @@ const D={m:{
 'Mango':{s:'o',u:'https://shop.mango.com/gb/en/size-guide',L:'XXS:78/59/86 XS:82/62/90 S:86/66/94 M:92/72/100 L:98/78/106 XL:104/85/112 XXL:110/92/118'}
 }};
 for(const g in D)for(const b in D[g])for(const k of 'LNJ'){const t=D[g][b][k];if(t)D[g][b][k]=t.split(' ').map(r=>{const[z,v]=r.split(':');const o={z};v.split('/').forEach((x,i)=>{if(x!=='_'){const p=x.split('-').map(Number);o['cwh'[i]]=[p[0],p[1]??p[0]]}});return o})}
-const MEAS={c:'חזה',w:'מותן',h:'ירכיים'};
-const TYPES={tee:['חולצת טי','top'],shirt:['חולצה מכופתרת','top'],knit:['סוודר','top'],fleece:['פליז וקפוצ\'ון','top'],coat:['מעיל','top'],pants:['מכנסיים','bot'],jeans:['ג\'ינס','bot'],dress:['שמלה','dress'],skirt:['חצאית','bot'],top:['גופייה וטופ','top'],leggings:['טייץ','bot'],overall:['אוברול','dress']};
+// shoes by the length of the foot. Bras by the band (u, around the body under the bust) and the cup (d, how much wider the bust is than that).
+// Delta and Aerie agree on the cups: A is 12.5 cm and each cup adds 2.5. The letters part after D: EU E = UK DD = US DD, EU F = UK E = US DDD
+const CUPS={EU:['AA','A','B','C','D','E','F','G'],UK:['AA','A','B','C','D','DD','E','F'],US:['AA','A','B','C','D','DD','DDD','G']};
+const bra=(sys,band,cup)=>{const i=CUPS[sys].indexOf(cup),e=sys==='EU'?band:65+(band-30)/2*5;return i<0?null:{z:band+cup,e,i,u:[e-2.5,e+2.5],d:[8.75+i*2.5,11.25+i*2.5]}};
+for(const g in D)for(const b in D[g]){const s=D[g][b];if(s.S)s.S=s.S.split(' ').map(r=>{const[a,v]=r.split(':'),[z,us]=a.split('|');return{z,us,f:[+v,+v]}});
+ if(s.B){const[sys,...L]=s.B.split(' ');s.B=L.flatMap(x=>{const[n,c]=x.split(':'),[p,q]=c.split('-').map(y=>CUPS[sys].indexOf(y));return CUPS[sys].slice(p,q+1).map(y=>bra(sys,+n,y))})}}
+// where a table comes from: some brands keep the shoes or the bras on another page
+const srcOf=(g,b,k)=>({s:D[g][b].s,u:D[g][b].u,n:D[g][b].n||'',...D[g][b].x?.[k]});
+const MEAS={c:'חזה',w:'מותן',h:'ירכיים',f:'כף רגל',u:'מתחת לחזה',d:'קאפ'};
+// per measure: the range to look in, the step, how far a garment may be off (tol), the least width of an answer, a tape measurement give or take, and what counts as a store that runs small
+const M9={c:{a:45,z:175,step:.25,tol:3.5,min:2,me:1.5,loc:1},f:{a:15,z:38,step:.05,tol:.4,min:.2,me:.2,loc:.15},d:{a:4,z:45,step:.25,tol:2,min:1,me:1.5,loc:1}};M9.w=M9.h=M9.c;M9.u={...M9.c};
+// what a person can measure: the cup comes out of the bust and the band
+const TAPE='cwhuf',tapeOk=(m,v)=>TAPE.includes(m)&&v>=M9[m].a&&v<=M9[m].z;
+const TYPES={tee:['חולצת טי','top'],shirt:['חולצה מכופתרת','top'],knit:['סוודר','top'],fleece:['פליז וקפוצ\'ון','top'],coat:['מעיל','top'],pants:['מכנסיים','bot'],jeans:['ג\'ינס','bot'],shorts:['מכנסיים קצרים','bot'],sweats:['טרנינג','bot'],trunks:['בגד ים','bot'],dress:['שמלה','dress'],skirt:['חצאית','bot'],top:['גופייה וטופ','top'],leggings:['טייץ','bot'],overall:['אוברול','dress'],swim:['בגד ים','dress'],bra:['חזייה','bra'],shoe:['נעליים','shoe']};
 // garments that only the women's department has
-const WOMEN=['dress','skirt','top','leggings','overall'],typesOf=g=>Object.keys(TYPES).filter(t=>g==='f'||!WOMEN.includes(t));
+const WOMEN=['dress','skirt','top','leggings','overall','swim','bra'],MEN=['trunks'],WAIT=['trunks','swim','shoe'],typesOf=g=>Object.keys(TYPES).filter(t=>!(g==='f'?MEN:WOMEN).includes(t)&&!WAIT.includes(t));
+// swimwear is by the waist for men and by the whole body for women, so it is two types under one name
+const sea=(t,g)=>t==='swim'&&g==='m'?'trunks':t==='trunks'&&g==='f'?'swim':t,typeIn=(t,g)=>typesOf(g).includes(sea(t,g))?sea(t,g):'tee';
+// no cut, no taste and no table of a product: only the brand's own chart
+const FIXED={bra:1,shoe:1};
+// made to stretch, or held by elastic, and measured relaxed: may come out smaller than the body
+const ELAS={leggings:'הטייץ',swim:'בגד הים',trunks:'הגומי במותן',sweats:'הגומי במותן'};
 // how many cm wider than the body each garment is: chest for tops and dresses, waist for trousers. Sources in tests/ease_notes.md
-const EASE={m:{tee:10,shirt:15,knit:9,fleece:16,coat:20,pants:4,jeans:5},f:{tee:2,shirt:12,knit:7,fleece:10,coat:20,pants:4,jeans:10,dress:9,skirt:2,top:0,leggings:-8,overall:9}};
+const EASE={m:{tee:10,shirt:15,knit:9,fleece:16,coat:20,pants:4,jeans:5,shorts:4,sweats:-5,trunks:-5},f:{tee:2,shirt:12,knit:7,fleece:10,coat:20,pants:4,jeans:10,dress:9,skirt:2,top:0,leggings:-8,overall:9,shorts:4,sweats:0,swim:-10}};
 // leggings are measured relaxed, so they come out smaller than the body
-const ease=(t,g,m,taste)=>Math.max(t==='leggings'?-99:0,(m==='h'?t==='leggings'?-14:6:m==='w'&&TYPES[t][1]!=='bot'?4:EASE[g][t])+(taste==='tight'?-4:taste==='over'?10:0));
-const need=(t,g)=>TYPES[t][1]==='top'?['c']:TYPES[t][1]==='dress'?['c','w','h']:g==='f'?['w','h']:['w'];
-const kinds=(t,g)=>TYPES[t][1]==='top'?['L']:t==='jeans'?['J','N','L']:['L','N'];
+const ease=(t,g,m,taste)=>Math.max(ELAS[t]?-99:0,(m==='h'?t==='leggings'||t==='swim'?-14:6:m==='w'&&TYPES[t][1]!=='bot'?t==='swim'?-8:4:EASE[g][t])+(taste==='tight'?-4:taste==='over'?10:0));
+const need=(t,g)=>t==='bra'?['u','d']:t==='shoe'?['f']:TYPES[t][1]==='top'?['c']:TYPES[t][1]==='dress'?['c','w','h']:g==='f'?['w','h']:['w'];
+// what is known of the body for this type. A bra needs both the band and the cup
+const known=(t,g,B)=>{const L=need(t,g).filter(m=>B[m]);return t==='bra'&&L.length<2?[]:L};
+// the garment that would teach what is missing
+const lacks=t=>({bot:'bot',bra:'bra',shoe:'shoe'})[TYPES[t][1]]||'top';
+const kinds=(t,g)=>t==='bra'?['B']:t==='shoe'?['S']:g==='m'&&(t==='sweats'||t==='trunks')?['L']:TYPES[t][1]==='top'?['L']:t==='jeans'?['J','N','L']:['L','N'];
 function tables(g,b,t){const s=D[g]?.[b];if(!s)return[];let k=kinds(t,g).filter(x=>s[x]);if(k.includes('J'))k=k.filter(x=>x!=='N');
  return k.filter(x=>s[x].some(r=>need(t,g).some(m=>r[m])))}
 // edges between neighbouring sizes sit halfway across the gap the chart leaves
@@ -236,22 +292,30 @@ function twin(items,t,m,taste,cut){let L=items.filter(i=>i.t===t&&i.real?.[m]);c
  const avg=f=>L.reduce((a,i)=>a+f(i),0)/L.length;return{w:avg(i=>i.real[m]+MORE[taste]-MORE[AS[i.sit]]),real:avg(i=>i.real[m]),b:L.length===1?L[0].b:''}}
 let YOU='שלכם';const from=b=>b?`הבגד ${YOU} ${/^[א-ת]/.test(b)?'מ':'מ-'}${b}`:'הבגדים '+YOU;
 const against=(tw,c)=>{const d=c-tw.real;return Math.abs(d)<1.5?`הבגד יהיה ברוחב של ${from(tw.b)}.`:`הבגד יהיה ${d>0?'רחב':'צר'} ב-${n0(Math.abs(d))} ס"מ בהיקף מ${from(tw.b)}.`};
-function clue(it,m){if(!it.own&&!charted(it)&&it.real){const r=it.real[m];if(!r)return null;const b=r-ease(it.t,it.g,m,AS[it.sit]);return[b-4,b+4]}
+// a bra or a shoe of a brand without a chart: the European size says nearly as much. Shoes: the middle of the four charts we have
+function std(t,z){z=String(z).toUpperCase().replace(/\s/g,'').replace(',','.');if(t==='bra'){const p=z.match(/^(\d{2,3})([A-G]+)$/);if(!p)return null;const n=+p[1];return n>=60&&n<=110&&n%5===0?bra('EU',n,p[2]):n>=28&&n<=46&&n%2===0&&/^(A|B|C|D|DD|DDD|AA)$/.test(p[2])?bra('US',n,p[2]):null}
+ if(t==='shoe'){const v=+z;return v>=34&&v<=51?{z,f:[26+(v-42)*.65-.3,26+(v-42)*.65+.3]}:null}return null}
+function clue(it,m){if(it.t==='bra'){const r=(charted(it)?D[it.g][it.b][it.k].find(r=>r.z===it.z):std('bra',it.z))?.[m];if(!r)return null;const d=m==='u'&&it.like!==1?-SIT[it.sit]*5:0;return[r[0]+d,r[1]+d]}
+ if(it.t==='shoe'&&!charted(it)){const r=std('shoe',it.z)?.[m],d=r&&-SIT[it.sit]*.4;return r?[r[0]+d,r[1]+d]:null}
+ if(!it.own&&!charted(it)&&it.real){const r=it.real[m];if(!r)return null;const b=r-ease(it.t,it.g,m,AS[it.sit]);return[b-4,b+4]}
  if(it.own){const r=it.own[m];if(!r)return null;const w=r[1]-r[0],d=(CUT[it.cut]-SIT[it.sit])*w;return[r[0]+d,r[1]+d]}
  const s=D[it.g]?.[it.b]?.[it.k];if(!s)return null;const E=edges(s,m);if(!E)return null;const i=E.z.indexOf(it.z);if(i<0)return null;
  const d=CUT[it.cut]-SIT[it.sit];return[at(E,i+d),at(E,i+1+d)]}
-function body(items,meas){const out={};for(const m of 'cwh'){const ev=[];
+function body(items,meas){const out={};for(const m of 'cwhfud'){const ev=[],q=M9[m];
   items.forEach(it=>{if(need(it.t,it.g).includes(m)){const r=clue(it,m);if(r)ev.push({id:it.id,r,w:it.fb?1.5:it.own||charted(it)?1:.7})}});
-  const mv=+meas?.[m];if(mv>0)ev.push({id:'me',r:[mv-1.5,mv+1.5],w:4});
+  const mv=m==='d'?meas?.c>0&&meas.u>0?meas.c-meas.u:0:+meas?.[m];if(mv>0)ev.push({id:'me',r:[mv-q.me,mv+q.me],w:4});
   if(!ev.length)continue;
-  const fit=(r,v)=>v<r[0]?Math.exp(-(((r[0]-v)/3.5)**2)):v>r[1]?Math.exp(-(((v-r[1])/3.5)**2)):1;
-  const S=v=>ev.reduce((a,x)=>a+x.w*fit(x.r,v),0);let best=0;const g=[];for(let v=45;v<=175;v+=.25){const s=S(v);g.push([v,s]);if(s>best)best=s}
+  const fit=(r,v)=>v<r[0]?Math.exp(-(((r[0]-v)/q.tol)**2)):v>r[1]?Math.exp(-(((v-r[1])/q.tol)**2)):1;
+  const S=v=>ev.reduce((a,x)=>a+x.w*fit(x.r,v),0);let best=0;const g=[];for(let v=q.a;v<=q.z;v+=q.step){const s=S(v);g.push([v,s]);if(s>best)best=s}
   const T=best*.96,i=g.findIndex(x=>x[1]===best);let a=i,b=i;while(a>0&&g[a-1][1]>=T)a--;while(b<g.length-1&&g[b+1][1]>=T)b++;
-  let lo=g[a][0],hi=g[b][0];if(hi-lo<2){const c=(lo+hi)/2;lo=c-1;hi=c+1}
+  let lo=g[a][0],hi=g[b][0];if(hi-lo<q.min){const c=(lo+hi)/2;lo=c-q.min/2;hi=c+q.min/2}
   const v=(lo+hi)/2;out[m]={lo,hi,v,n:ev.length,me:mv>0,bad:ev.filter(x=>x.id!=='me'&&fit(x.r,v)<.4).map(x=>x.id)}}
  return out}
 const NET={tight:{slim:0,reg:-.35,over:-1},reg:{slim:.4,reg:0,over:-.4},over:{slim:1,reg:1,over:0}};
-function pick(g,b,k,t,B,taste,cut){const rows=D[g][b][k],net=NET[taste][cut],ms=need(t,g).map(m=>{const E=B[m]&&edges(rows,m);return E?{m,E,p:pos(E,B[m].v)}:null}).filter(Boolean);
+// a bra: the nearest band, then the nearest cup in it. sis: the same cup on the next band down and up
+function pickBra(rows,B,k){if(!B.u||!B.d)return null;const near=(L,f,v)=>L.reduce((a,x)=>Math.abs(f(x)-v)<Math.abs(f(a)-v)?x:a),e=near(rows,r=>r.e,B.u.v).e,L=rows.filter(r=>r.e===e),p=near(L,r=>r.d[0]+1.25,B.d.v),r={k,m:'u',E:{z:rows.map(r=>r.z)},z:p.z,base:p.z,ms:[],alt:null};
+ if(B.u.v<e-5||B.d.v<p.d[0]-1.5)r.off='small';if(B.u.v>e+5||B.d.v>p.d[1]+1.5)r.off='big';r.sis=[-1,1].map(n=>rows.find(x=>x.e===e+n*5&&x.i===p.i-n)?.z).filter(Boolean);return r}
+function pick(g,b,k,t,B,taste,cut){if(t==='bra')return pickBra(D[g][b][k],B,k);if(FIXED[t])cut='reg';const rows=D[g][b][k],net=NET[taste][cut],ms=need(t,g).map(m=>{const E=B[m]&&edges(rows,m);return E?{m,E,p:pos(E,B[m].v)}:null}).filter(Boolean);
  if(!ms.length)return null;const zs=rows.map(r=>r.z),gi=(E,p)=>{const i=Math.max(0,Math.min(E.z.length-1,Math.floor(p)));return zs.indexOf(E.z[i])};
  let top=ms[0];for(const x of ms)if(gi(x.E,x.p)+x.p%1>gi(top.E,top.p)+top.p%1)top=x;
  const E=top.E,n=E.z.length,raw=top.p+net,i=Math.max(0,Math.min(n-1,Math.floor(raw))),r={k,m:top.m,E,z:E.z[i],base:E.z[Math.max(0,Math.min(n-1,Math.floor(top.p)))],ms};
@@ -265,20 +329,21 @@ const want=i=>{const o=['tight','reg','over'],n=i.sit==='loose'?2:i.sit==='tight
 function learn(items,t){const grp=TYPES[t][1],f=a=>{const c={tight:0,reg:0,over:0};a.forEach((i,n)=>{const w=want(i);if(w)c[w]+=(i.fb?1.5:1)+n*.01});const b=Object.entries(c).sort((x,y)=>y[1]-x[1])[0];return b[1]?b[0]:null};
  return f(items.filter(i=>i.t===t))||f(items.filter(i=>TYPES[i.t][1]===grp))||'reg'}
 // a store that fitted smaller or larger than its own chart moves the body used for that store only
-function local(items,B,g,b){const out={...B};for(const m in B){const d=items.filter(i=>i.fb&&i.b===b&&i.g===g&&!i.own).map(i=>clue(i,m)).filter(Boolean).map(r=>B[m].v<r[0]?r[0]-B[m].v+.5:B[m].v>r[1]?r[1]-B[m].v-.5:0);
- if(d.length){const s=d.reduce((x,y)=>x+y)/d.length;if(Math.abs(s)>1)out[m]={...B[m],lo:B[m].lo+s,hi:B[m].hi+s,v:B[m].v+s,sh:s}}}return out}
+function local(items,B,g,b){const out={...B};for(const m in B){const d=items.filter(i=>i.fb&&i.b===b&&i.g===g&&!i.own).map(i=>clue(i,m)).filter(Boolean).map(r=>B[m].v<r[0]?r[0]-B[m].v+M9[m].loc/2:B[m].v>r[1]?r[1]-B[m].v-M9[m].loc/2:0);
+ if(d.length){const s=d.reduce((x,y)=>x+y)/d.length;if(Math.abs(s)>M9[m].loc)out[m]={...B[m],lo:B[m].lo+s,hi:B[m].hi+s,v:B[m].v+s,sh:s}}}return out}
 // what the person reported about this very store and garment type beats the estimate
-function told(p,items,g,b,t,cut){const i=items.filter(i=>i.fb&&!i.own&&i.g===g&&i.b===b&&i.t===t&&i.k===p.k&&i.cut===cut).at(-1);if(!i||!i.like)return p;
+function told(p,items,g,b,t,cut){const i=items.filter(i=>i.fb&&!i.own&&i.g===g&&i.b===b&&i.t===t&&i.k===p.k&&(FIXED[t]||i.cut===cut)).at(-1);if(!i||!i.like)return p;
+ if(t==='bra'){const R=D[g][b][p.k],a=R.findIndex(r=>r.z===i.z),z=i.like===1?a:a+(i.like==='b'?1:-1);return a>=0&&R[z]?.e===R[a].e?{...p,z:R[z].z,off:null,told:i,sis:[]}:p}
  const Z=p.E.z,a=Z.indexOf(i.z),n=Z.indexOf(p.z);if(a<0)return p;const w=i.like===1?a:i.like==='b'?Math.max(n,a+1):Math.min(n,a-1);
  if(w<0||w>=Z.length)return{...p,off:w<0?'small':'big',alt:null,told:i};const z=Z[w];return{...p,z,off:null,alt:i.like===1||p.alt===i.z||p.alt===z?null:p.alt,told:i}}
 const n0=v=>String(Math.round(v));
 // the size to order from a table of one product. R: rows {z,a,b}, smallest first, in cm around (a flat width already doubled). mode: body, circ or flat
-function fit(R,{t,g,m,v,taste,cut,mode,tw}){const flat=mode==='flat',bodyM=mode==='body';let best,txt,list,own,why,gap,got,at;const goal=tw?tw.w:v+ease(t,g,m,taste),low=t==='leggings'?goal-4:tw?Math.min(v,goal-4):v;
+function fit(R,{t,g,m,v,taste,cut,mode,tw}){const flat=mode==='flat',bodyM=mode==='body';let best,txt,list,own,why,gap,got,at;const goal=tw?tw.w:v+ease(t,g,m,taste),low=ELAS[t]?goal-4:tw?Math.min(v,goal-4):v;
  if(bodyM){const rr=R.map(r=>({z:r.z,[m]:[r.a,r.b]})),E=edges(rr,m),p=pos(E,v)+NET[taste][cut],i=Math.max(0,Math.min(E.z.length-1,Math.floor(p)));best=p<-.6||p>E.z.length+.6?'–':E.z[i];own=[E.e[i],E.e[i+1]];at=z=>{const j=E.z.indexOf(z);return j<0?null:{own:[E.e[j],E.e[j+1]]}};why=p<-.6?'small':p>E.z.length+.6?'big':'body';txt=p<-.6?'המידות שלכם קטנות מהטבלה.':p>E.z.length+.6?'המידות שלכם גדולות מהטבלה.':`לפי ${MEAS[m]} ${n0(v)} ס"מ, הטבלה מתאימה לגוף שלכם במידה הזו.`;list=R.map(r=>[r.z,r.a===r.b?r.a:r.a+'–'+r.b])}
  else{const w=goal,lo=low,near=R.map(r=>({z:r.z,c:(r.a+r.b)/2})).sort((x,y)=>Math.abs(x.c-w)-Math.abs(y.c-w)),s=near.find(x=>x.c>=lo)||near[0];const off=s.z===R[0].z&&s.c-w>(g==='f'&&m==='c'?20:12);best=flat&&s.c>v*1.35||s.c<lo||off?'–':s.z;{const n=v+s.c-w;own=[n-3.5,n+3.5]}at=z=>{const r=R.find(r=>r.z===z),c=r&&(r.a+r.b)/2;return r?{own:[v+c-w-3.5,v+c-w+3.5],got:c}:null};why=flat&&s.c>v*1.35?'flat':off?'loose':s.c<lo?'narrow':'item';gap=s.c-v;got=s.c;
-  txt=flat&&s.c>v*1.35?'המספרים נראים כמו היקף ולא כמו רוחב. כדאי לעבור ל"היקף הבגד".':off?`גם המידה הקטנה ביותר רחבה מהגוף ב-${n0(s.c-v)} ס"מ. כדאי לבדוק שסוג הבגד שנבחר למעלה נכון.`:s.c<lo?'גם המידה הקרובה ביותר קטנה מהגוף. כדאי לוותר על הבגד.':tw?against(tw,s.c)+(s.z===R.at(-1).z&&w-s.c>3?' זו המידה הגדולה ביותר בטבלה שקראנו. אם יש בעמוד גדולה ממנה, כדאי לצלם גם אותה.':''):t==='leggings'?'הטייץ נמדד רפוי, ולכן הוא צר מהגוף ונמתח עליו.':`${s.c-v<1?'הבגד יהיה ברוחב של הגוף, צמוד':`הבגד יהיה רחב מהגוף ב-${n0(s.c-v)} ס"מ`}. חיפשנו ${w-v<1?'בגד צמוד':`בערך ${n0(w-v)}`}, כמו שמקובל ב${TYPES[t][0]} בטעם הזה.${s.z===R.at(-1).z&&w-s.c>3?' זו המידה הגדולה ביותר בטבלה שקראנו. אם יש בעמוד גדולה ממנה, כדאי לצלם גם אותה.':''}${(t==='pants'||t==='skirt')&&m==='w'&&s.z!==R[0].z?' אם יש גומי במותן, בדרך כלל תתאים מידה אחת פחות, כי הגומי נמדד רפוי.':''}`;list=R.map(r=>{const d=n0((r.a+r.b)/2-(tw?tw.real:v)).replace(/^-0$/,'0');return[r.z,tw&&d==='0'?'כמו הבגד '+YOU:(+d>0?'+':'')+d+(tw?' ס"מ מהבגד '+YOU:' ס"מ מהגוף')]})}
+  txt=flat&&s.c>v*1.35?'המספרים נראים כמו היקף ולא כמו רוחב. כדאי לעבור ל"היקף הבגד".':off?`גם המידה הקטנה ביותר רחבה מהגוף ב-${n0(s.c-v)} ס"מ. כדאי לבדוק שסוג הבגד שנבחר למעלה נכון.`:s.c<lo?'גם המידה הקרובה ביותר קטנה מהגוף. כדאי לוותר על הבגד.':tw?against(tw,s.c)+(s.z===R.at(-1).z&&w-s.c>3?' זו המידה הגדולה ביותר בטבלה שקראנו. אם יש בעמוד גדולה ממנה, כדאי לצלם גם אותה.':''):t==='leggings'||ELAS[t]&&s.c<v?`${ELAS[t]} נמדד רפוי, ולכן הוא צר מהגוף ונמתח עליו.`:`${s.c-v<1?'הבגד יהיה ברוחב של הגוף, צמוד':`הבגד יהיה רחב מהגוף ב-${n0(s.c-v)} ס"מ`}. חיפשנו ${w-v<1?'בגד צמוד':`בערך ${n0(w-v)}`}, כמו שמקובל ב${TYPES[t][0]} בטעם הזה.${s.z===R.at(-1).z&&w-s.c>3?' זו המידה הגדולה ביותר בטבלה שקראנו. אם יש בעמוד גדולה ממנה, כדאי לצלם גם אותה.':''}${(t==='pants'||t==='skirt'||t==='shorts')&&m==='w'&&s.z!==R[0].z?' אם יש גומי במותן, בדרך כלל תתאים מידה אחת פחות, כי הגומי נמדד רפוי.':''}`;list=R.map(r=>{const d=n0((r.a+r.b)/2-(tw?tw.real:v)).replace(/^-0$/,'0');return[r.z,tw&&d==='0'?'כמו הבגד '+YOU:(+d>0?'+':'')+d+(tw?' ס"מ מהבגד '+YOU:' ס"מ מהגוף')]})}
  if(R.length===1&&!bodyM){const c=(R[0].a+R[0].b)/2,d=c-goal,all=R[0].z==='מידה אחת',lo=low,ok=d<=4&&d>=-4&&c>=lo;best=ok?R[0].z:'–';why=ok?'item':c<lo||d<-4?'narrow':'loose';gap=c-v;const name=all?'הבגד':'מידה '+R[0].z,more=w=>all?'':` כדאי לבדוק באתר מידה ${w} יותר, ולצלם גם אותה.`;
-  txt=c<lo?`${name} צר מהגוף ב-${n0(v-c)} ס"מ.${all?' כדאי לוותר עליו.':more('גדולה')}`.replace(/^מידה (\S+) צר /,'מידה $1 צרה '):tw?against(tw,c)+(ok?'':more(d>0?'קטנה':'גדולה')):ok&&c<v?'הטייץ נמדד רפוי, ולכן הוא צר מהגוף ונמתח עליו.':ok?`הבגד יהיה רחב מהגוף ב-${n0(c-v)} ס"מ, כמו שמקובל ב${TYPES[t][0]} בטעם הזה.`:d>4?`במידה הזו הבגד רחב מהגוף ב-${n0(c-v)} ס"מ, יותר ממה שמקובל ב${TYPES[t][0]} בטעם הזה.${more('קטנה')}`:`במידה הזו הבגד רחב מהגוף רק ב-${n0(c-v)} ס"מ, צמוד יותר ממה שמקובל ב${TYPES[t][0]} בטעם הזה.${more('גדולה')}`}
+  txt=c<lo?`${name} צר מהגוף ב-${n0(v-c)} ס"מ.${all?' כדאי לוותר עליו.':more('גדולה')}`.replace(/^מידה (\S+) צר /,'מידה $1 צרה '):tw?against(tw,c)+(ok?'':more(d>0?'קטנה':'גדולה')):ok&&c<v?`${ELAS[t]||'הבגד'} נמדד רפוי, ולכן הוא צר מהגוף ונמתח עליו.`:ok?`הבגד יהיה רחב מהגוף ב-${n0(c-v)} ס"מ, כמו שמקובל ב${TYPES[t][0]} בטעם הזה.`:d>4?`במידה הזו הבגד רחב מהגוף ב-${n0(c-v)} ס"מ, יותר ממה שמקובל ב${TYPES[t][0]} בטעם הזה.${more('קטנה')}`:`במידה הזו הבגד רחב מהגוף רק ב-${n0(c-v)} ס"מ, צמוד יותר ממה שמקובל ב${TYPES[t][0]} בטעם הזה.${more('גדולה')}`}
  return{best,txt,list,own,why,gap,at,got:best==='–'?0:got}}
 // reads labels and size tables on the device itself: nothing is uploaded
 // 54485 and 03873 are the RN and CA numbers of American Eagle: often sharper on the label than the name
@@ -460,16 +525,16 @@ function joinTables(L){const G=[];L.filter(Boolean).forEach(t=>{const g=G.find(g
  if(!G.length)return null;const b=G.reduce((a,g)=>g.rows.length>a.rows.length?g:a);b.rows.sort((a,c)=>ordz(a.z)-ordz(c.z));return mend(b)}
 // shared by the extension and the site (a link that was shared or pasted)
 const clear=s=>s.replace(/\s+/g,' ').trim();
-const KINDS=[['overall',/jumpsuit|romper|overalls?\b|playsuit|אוברול/i],['leggings',/leggings?|tights|טייץ|טייצ/i],['dress',/\bdress(es)?\b(?!\s*(shirt|pants|trousers|shoes))|שמלה|שמלת/i],['skirt',/\bskirts?\b|חצאית/i],
- ['fleece',/hoodies?|hooded sweat|sweatshirts?|קפוצ|סווטשירט|סווצ|הודי/i],['coat',/jackets?\b|\bcoats?\b|parka|puffer|blazer|windbreaker|outerwear|מעיל|[זג]\s?['׳]\s?קט/i],['jeans',/\bjeans?\b|denim (pants|trousers)|ג\s?['׳]\s?ינס/i],
- ['pants',/\bpants?\b|trousers?|\bshorts\b|joggers?|sweatpants|slacks|מכנס/i],['knit',/sweaters?|knitwear|cardigan|\bjumper|pullover|סוודר|קרדיגן|סריג/i],['fleece',/fleece|פליז/i],
- ['top',/tank|camisole|\bcami\b|crop top|halter|sleeveless top|גופיי?ה|\bטופ\b/i],['tee',/t-?\s?shirts?|\btees?\b|\bpolo\b|טי.?שירט|טישרט|חולצת טי|חולצת פולו/i],['shirt',/\bshirts?\b|blouses?|חולצ/i]];
+const KINDS=[['shoe',/\b(shoes|sneakers?|trainers|boots?|sandals?|loafers)\b|נעלי|נעל ספורט|סניקרס|מגפ|סנדל/i],['trunks',/swim\s?(shorts|trunks)|board\s?shorts|מכנסי?י? ים/i],['swim',/swimsuits?|swimwear|swimdress|\bbikinis?\b(?!\s*(briefs?|pant|under))|tankini|bathing suit|בגדי? ים|ביקיני/i],['overall',/jumpsuit|romper|overalls?\b|playsuit|אוברול/i],['leggings',/leggings?|tights|טייץ|טייצ/i],['dress',/\bdress(es)?\b(?!\s*(shirt|pants|trousers|shoes))|שמלה|שמלת/i],['skirt',/\bskirts?\b|חצאית/i],
+ ['fleece',/hoodies?|hooded sweat|sweatshirts?|קפוצ|סווטשירט|סווצ|הודי/i],['coat',/jackets?\b|\bcoats?\b|parka|puffer|blazer|windbreaker|outerwear|מעיל|[זג]\s?['׳]\s?קט/i],['shorts',/\bshorts\b|מכנס\S*\s+קצר/i],['jeans',/\bjeans?\b|denim (pants|trousers)|ג\s?['׳]\s?ינס/i],
+ ['sweats',/joggers?|sweatpants|track\s?(suit|pants)|טרנינג/i],['pants',/\bpants?\b|trousers?|slacks|מכנס/i],['knit',/sweaters?|knitwear|cardigan|\bjumper|pullover|סוודר|קרדיגן|סריג/i],['fleece',/fleece|פליז/i],
+ ['top',/tank|camisole|\bcami\b|crop top|halter|sleeveless top|גופיי?ה|\bטופ\b/i],['bra',/\bbras?\b|bralettes?|חזיי|חזיות|גוזיי/i],['tee',/t-?\s?shirts?|\btees?\b|\bpolo\b|טי.?שירט|טישרט|חולצת טי|חולצת פולו/i],['shirt',/\bshirts?\b|blouses?|חולצ/i]];
 function kindOf(title){const w=/\bwom[ae]n|\blad(y|ies)|female|\bgirls?\b|נשים|לאישה/i.test(title),m=/\bm[ae]n('?s)?\b|\bmale\b|גברים|לגבר/i.test(title),g=w===m?'':w?'f':'m';
  // "Baby Groot men's T-shirt" is for men: children and pets are left out only when no adult is named
- if(/\b(shoes?|sneakers?|boots?|sandals?|slippers?|gloves?|socks?|hats?|beanies?|bras?|bralette)\b|נעל|מגפ|סנדל|כפפ|גרב|כובע|חזיי/i.test(title)||!w&&!m&&/\b(kids?|baby|toddlers?|child(ren)?|boys?|dogs?|cats?|pets?|puppy)\b|ילדים|תינוק|לכלב/i.test(title))return{g,t:''};
- const t=KINDS.find(([k,r])=>r.test(title)&&!(g==='m'&&WOMEN.includes(k)))?.[0]||(g!=='f'&&/\btank\b|\bvests?\b|גופי/i.test(title)?'tee':'');return{g,t}}
+ if(/\b(slippers?|gloves?|socks?|hats?|beanies?|insoles?|(shoe|boot|bra)\s?(racks?|laces?|bags?|box(es)?|cleaners?|covers?|straps?|extenders?)|panties|underwear)\b|כפפ|גרב|כובע/i.test(title)||!w&&!m&&/\b(kids?|baby|toddlers?|child(ren)?|boys?|dogs?|cats?|pets?|puppy)\b|ילדים|תינוק|לכלב/i.test(title))return{g,t:''};
+ const t=KINDS.map(([k,r])=>[g?sea(k,g):k,r]).find(([k,r])=>r.test(title)&&!(g==='m'&&WOMEN.includes(k)))?.[0]||(g!=='f'&&/\btank\b|\bvests?\b|גופי/i.test(title)?'tee':'');return{g:!g&&(t==='swim'||t==='bra')?'f':g,t}}
 // which shop, which brand, which garment. For a brand we have a chart of, the answer comes from that chart and no table has to be opened
-const BRANDS={'American Eagle':/^(ae|american eagle( outfitters)?)$/i,'The North Face':/^(the )?north face$/i,"Levi's":/^levi[’']?s?( strauss.*)?$/i,'Nike':/^(nike|jordan)( sportswear)?$/i,'adidas':/^adidas( originals| performance| sportswear)?$/i,'Zara':/^zara$/i,'H&M':/^(h ?& ?m|hm)$/i,'ASOS':/^asos( design| edition| 4505| luxe)?$/i,'FOX':/^fox( men| women)?$/i,'קסטרו':/^(castro|קסטרו)( men| women)?$/i,'רנואר':/^(renuar|רנואר)$/i,'דלתא':/^(delta|דלתא)$/i,'Hoodies':/^(hoodies|הודיס)$/i,'Next':/^next$/i,'Amazon Essentials':/^amazon essentials$/i,'boohooMAN':/^boohoo ?man$/i,'Pull&Bear':/^pull ?(&|and) ?bear$/i,'Mango':/^mango( man)?$/i};
+const BRANDS={'American Eagle':/^(ae|aerie|american eagle( outfitters)?)$/i,'The North Face':/^(the )?north face$/i,"Levi's":/^levi[’']?s?( strauss.*)?$/i,'Nike':/^(nike|jordan)( sportswear)?$/i,'adidas':/^adidas( originals| performance| sportswear)?$/i,'Zara':/^zara$/i,'H&M':/^(h ?& ?m|hm)$/i,'ASOS':/^asos( design| edition| 4505| luxe)?$/i,'FOX':/^fox( men| women)?$/i,'קסטרו':/^(castro|קסטרו)( men| women)?$/i,'רנואר':/^(renuar|רנואר)$/i,'דלתא':/^(delta|דלתא)$/i,'Hoodies':/^(hoodies|הודיס)$/i,'Next':/^next$/i,'Amazon Essentials':/^amazon essentials$/i,'boohooMAN':/^boohoo ?man$/i,'Pull&Bear':/^pull ?(&|and) ?bear$/i,'Mango':/^mango( man)?$/i};
 // shops that sell one brand only. In the others (ASOS, Next, Amazon, Terminal X) the page says whose garment it is
 const OWN=[['American Eagle',/(^|\.)(ae\.com|americaneagle\.co\.il)$/],['The North Face',/(^|\.)thenorthface\./],["Levi's",/(^|\.)levi\./],['Nike',/(^|\.)nike\.com$/],['adidas',/(^|\.)adidas\./],['Zara',/(^|\.)zara\.com$/],['H&M',/(^|\.)hm\.com$/],['FOX',/(^|\.)fox\.co\.il$/],['קסטרו',/(^|\.)castro\.com$/],['רנואר',/(^|\.)renuar\.co\.il$/],['דלתא',/(^|\.)delta\.co\.il$/],['Hoodies',/(^|\.)hoodies\.co\.il$/],['boohooMAN',/(^|\.)boohooman\.com$/],['Pull&Bear',/(^|\.)pullandbear\.com$/],['Mango',/(^|\.)mango\.com$/]];
 const list=x=>[x??[]].flat(),kindIs=(x,r)=>list(x?.['@type']).some(t=>r.test(t));
@@ -486,86 +551,318 @@ function genderOf(...where){for(const s of where){const t=(()=>{try{return decod
 const KIDS=/(^|[^a-z])(kids?|boys?|girls?|baby|babies|toddlers?|child(ren)?|junior)([^a-z]|$)|ילדים|ילדות|תינוק|בייבי/i;
 const cutOf=s=>/over\s?size|אוברסייז/i.test(s)?'over':/slim|skinny|muscle fit|סלים|סקיני|גזרה צרה/i.test(s)?'slim':'reg';
 // the size by the brand's own chart
-function byBrand(b,st,{g,t,taste,cut}){const ks=D[g]?.[b]&&t?tables(g,b,t):[];if(!ks.length)return null;const B=body(st.items,st.meas),own=taste||st.taste?.[t];if(!need(t,g).some(m=>B[m]))return{no:TYPES[t][1]==='bot'?'bot':'top'};
- const Bb=local(st.items,B,g,b),w=own||learn(st.items,t),name=(k,z)=>k!=='L'&&D[g][b].t&&g==='f'?(D[g][b].t==='W'?'W':D[g][b].t+' ')+z:z;
- const L=ks.map(k=>pick(g,b,k,t,Bb,w,cut)).filter(Boolean).map(p=>st.taste?.[t]?p:told(p,st.items,g,b,t,cut)).map(p=>({off:p.off||'',m:p.m,k:p.k,raw:p.z,all:D[g][b][p.k].filter(r=>need(t,g).some(m=>r[m])).map(r=>({k:p.k,z:r.z,name:name(p.k,r.z)})),z:name(p.k,p.z),alt:p.alt&&!p.off?name(p.k,p.alt):'',base:name(p.k,p.base),told:!!p.told,range:D[g][b][p.k].find(r=>r.z===p.z)?.[p.m]}));
- return L.length?{L,b,g,s:D[g][b].s,n:D[g][b].n||'',u:D[g][b].u}:null}
+function byBrand(b,st,{g,t,taste,cut}){const ks=D[g]?.[b]&&t?tables(g,b,t):[];if(!ks.length)return null;const B=body(st.items,st.meas),own=taste||st.taste?.[t];if(!known(t,g,B).length)return{no:lacks(t)};
+ const Bb=local(st.items,B,g,b),w=own||learn(st.items,t),name=(k,z)=>k==='S'?z.replace(/^US/,'US '):(k==='N'||k==='J')&&D[g][b].t&&g==='f'?(D[g][b].t==='W'?'W':D[g][b].t+' ')+z:z;
+ const L=ks.map(k=>pick(g,b,k,t,Bb,w,cut)).filter(Boolean).map(p=>st.taste?.[t]?p:told(p,st.items,g,b,t,cut)).map(p=>({off:p.off||'',m:p.m,k:p.k,raw:p.z,all:D[g][b][p.k].filter(r=>need(t,g).some(m=>r[m])).map(r=>({k:p.k,z:r.z,name:name(p.k,r.z)})),z:name(p.k,p.z),alt:p.alt&&!p.off?name(p.k,p.alt):'',base:name(p.k,p.base),told:!!p.told,sis:p.sis||[],us:p.k==='S'&&D[g][b].S.find(r=>r.z===p.z)?.us||'',range:D[g][b][p.k].find(r=>r.z===p.z)?.[p.m]}));
+ return L.length?{L,b,g,...srcOf(g,b,L[0].k)}:null}
+const FIRE=null;
+// the account: what is saved here and what is saved there are compared with what both had at the last meeting (base), so garments added on two devices both stay,
+// and a garment deleted on one goes away on the other. Signed out, nothing here runs. ui.js holds st, clean, fresh, draw, toast
+const SYNC='mida.sync';let usr=null,F=null,busy=0,again=false,sent='',when=0,accSay='',accAsk='',later=0,quiet=false;
+const rec=()=>{try{const r=JSON.parse(localStorage.getItem(SYNC));return r?.uid?r:null}catch{return null}},keepRec=r=>localStorage.setItem(SYNC,JSON.stringify(r));
+// the garments of this browser are gone or cannot be read: forget the last meeting, or their absence would look like a deletion
+function unbase(){try{const r=rec();if(r)keepRec({uid:r.uid,email:r.email})}catch{}}
+// one garment, order, measurement or taste per line. An order that arrived keeps its id and becomes a garment, so both share one line
+// every line begins with whose it is. all: everybody, each {id,n,g,items,orders,meas,taste}
+function flat(all){const M=new Map();for(const p of(Array.isArray(all)?all:[]).filter(p=>p?.id).sort((a,b)=>a.id<b.id?-1:1)){const{id,g,items,orders,meas,taste,...r}=p,q=id+'/';M.set(q+'p',r);for(const i of items||[])if(i?.id)M.set(q+'i:'+i.id,{...i,o:0});for(const i of orders||[])if(i?.id&&!M.has(q+'i:'+i.id))M.set(q+'i:'+i.id,{...i,o:1});for(const k in meas||{})M.set(q+'m:'+k,meas[k]);for(const k in taste||{})M.set(q+'t:'+k,taste[k]);if(g)M.set(q+'g',g)}return M}
+const cut2=k=>{const n=k.indexOf('/');return[k.slice(0,n),k.slice(n+1)]};
+function unflat(M){const A=new Map();for(const[key,v]of M){const[id,k]=cut2(key);if(!A.has(id))A.set(id,{id,n:'',g:'m',items:[],orders:[],meas:{},taste:{}});const r=A.get(id);if(k==='p')Object.assign(r,v);else if(k==='g')r.g=v;else if(k.startsWith('i:')){const{o,...i}=v;(o?r.orders:r.items).push(i)}else if(k.startsWith('m:'))r.meas[k.slice(2)]=v;else if(k.startsWith('t:'))r.taste[k.slice(2)]=v}return[...A.values()]}
+const read=s=>flat(JSON.parse(s)?.all),persons=M=>unflat(M).map(cleanP).filter(Boolean);
+const sorted=v=>v&&typeof v==='object'?Array.isArray(v)?v.map(sorted):Object.fromEntries(Object.keys(v).sort().map(k=>[k,sorted(v[k])])):v;
+// a line as this version of the page understands it. '' = not there, null = there, but from a newer version: never touched
+function line3(k,M){if(!M.has(k))return'';const w=flat(persons(new Map([[k,M.get(k)]]))).get(k);return w===undefined||w===null?null:JSON.stringify(sorted(w))}
+const twinOf=(key,v,M)=>{const q=cut2(key)[0]+'/i:';const f=x=>{const{id,u,...r}=x;return JSON.stringify(sorted(r))},s=f(v);return[...M].some(([k,x])=>k.startsWith(q)&&f(x)===s)};
+function merge3(B,L,R,first){const M=new Map(),put=(k,S)=>{if(S.has(k))M.set(k,S.get(k))};for(const k of new Set([...R.keys(),...L.keys()])){const b=line3(k,B),l=line3(k,L),r=line3(k,R);
+  if(r===null||l===r||l===b)put(k,R);else if(r===b){if(!(first&&cut2(k)[1].startsWith('i:')&&twinOf(k,L.get(k),R)))put(k,L)}else put(k,!l||first&&r&&!(k.endsWith('/p')&&!R.get(k).n)?R:L)}
+ // somebody taken away on one device while a garment was added to them on the other: the garment stays, with its name and department
+ for(const id of new Set([...M.keys()].map(k=>cut2(k)[0])))for(const x of['/p','/g'])if(!M.has(id+x)){const S=[L,R,B].find(S=>S.has(id+x));if(S)M.set(id+x,S.get(id+x))}return M}
+// the first meeting: who here is who there. The same name is the same person, two different names never are, and somebody without a name joins the only one there
+function match(L,R){const to={};if(!R.size)return{L,to};if(demo())return{L:new Map(),to};const lp=unflat(L),rp=unflat(R);for(const p of lp){const same=p.n&&rp.find(q=>q.n===p.n),q=rp.find(q=>q.id===p.id);to[p.id]=same?same.id:lp.length===1&&!p.n&&rp.length===1?rp[0].id:q&&(p.n&&q.n&&p.n!==q.n||!p.n&&rp.length>1)?'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,5):p.id}
+ return{L:new Map([...L].map(([k,v])=>{const[id,r]=cut2(k);return[to[id]+'/'+r,v]})),to}}
+const pack=M=>JSON.stringify({v:1,all:unflat(M)}),mine2=()=>pack(flat(people()));
+function apply(N,to){const A=persons(N),id=to[st.me]||st.me;if(!A.length||pack(flat(A))===mine2())return;const p=A.find(p=>p.id===id)||A[0];if(p.id!==id&&many())shutAll();const{id:me,...r}=p;st={...st,...r,me,folk:A.filter(x=>x!==p)};st.type=typeIn(st.type,st.g);$('toast').hidden=true;quiet=true;draw();quiet=false}
+// called after every save. Moving the wheel is saved too, but it is not worth a trip
+function moved(){if(!usr||quiet||mine2()===sent)return;clearTimeout(later);later=setTimeout(syncNow,1200)}
+async function load(){if(!F)F=(await import('./fire.js')).open(FIRE);return F}
+function drop(say){usr=null;F?.out().catch(()=>{});accSay=say||'';accDraw()}
+const OFF='אין חיבור לאינטרנט. השינויים יישמרו בחשבון כשהחיבור יחזור.';
+// a connection that hangs must not hold the page. When the late answer does arrive nothing is harmed: the next meeting finds both sides equal
+const soon=p=>Promise.race([p,new Promise((_,no)=>setTimeout(no,2e4,{code:'timeout'}))]);
+async function syncNow(){if(!usr)return false;if(navigator.onLine===false){accSay=OFF;accDraw();return false}if(busy){again=true;return false}busy=1;clearTimeout(later);let ok=false;try{if(fresh())draw();const r=rec();if(r?.uid!==usr.uid){drop();return false}
+  const L=flat(people()),B=r.base?read(r.base):null;let M,gone,to={};
+  await soon(F.tx(s=>{gone=false;if(s==null&&B){gone=true;return null}const R=s==null?new Map():read(s),m=B?{L,to:{}}:match(L,R);to=m.to;M=merge3(B||new Map(),m.L,R,!B);const o=pack(M);return o===s?null:o}));
+  if(rec()?.uid!==usr?.uid){drop();return false}if(gone){localStorage.removeItem(SYNC);drop('החשבון נמחק ממכשיר אחר. הבגדים נשארו בדפדפן הזה.');return false}
+  if(fresh())draw();keepRec({uid:usr.uid,email:usr.email,base:pack(M)});sent=pack(flat(persons(M)));apply(merge3(L,flat(people()),M),to);when=Date.now();accSay='';ok=true}
+ catch(e){accSay=navigator.onLine===false?OFF:`לא הצלחנו לשמור בחשבון. ננסה שוב בפעם הבאה שתפתחו את האתר. (${why(e)})`}
+ finally{busy=0;accDraw();if(again){again=false;later=setTimeout(syncNow,300)}else if(ok)moved()}return ok}
+const why=e=>String(e?.code||e?.message||e).slice(0,60);
+const quietly=e=>/popup-closed|cancelled-popup|user-cancelled/.test(e?.code||'');
+async function signIn(){accSay='';let u;try{u=await F.in()}catch(e){accSay=quietly(e)?'':/popup-blocked/.test(e?.code)?'הדפדפן חסם את חלון הכניסה. מאשרים לאתר הזה לפתוח חלונות, ומנסים שוב.':/network/.test(e?.code)?'אין חיבור לאינטרנט. מתחברים לרשת ומנסים שוב.':`הכניסה לא הצליחה, ולא נשמר כלום בחשבון. אפשר לנסות שוב. (${why(e)})`;accDraw();return}
+ const r=rec();if(r?.uid!==u.uid)keepRec(u);usr=u;accDraw();if(await syncNow())toast('מחוברים. הבגדים שמורים בחשבון')}
+async function leave(){const say=s=>{accAsk='';accSay=s;accDraw()};while(busy)await new Promise(r=>setTimeout(r,100));if(!await syncNow()){if(usr)say('לא התנתקתם, כי השינויים האחרונים עוד לא נשמרו בחשבון. מתחברים לאינטרנט ומנסים שוב.');return}
+ localStorage.removeItem(SYNC);accAsk='';drop();st={...st,me:ONE,n:'',folk:[],items:[],orders:[],meas:{},taste:{}};draw();toast('התנתקתם. הבגדים שמורים בחשבון')}
+async function erase(){try{busy=1;await F.remove();localStorage.removeItem(SYNC);usr=null;accAsk='';toast('החשבון נמחק. הבגדים נשארו בדפדפן הזה')}catch(e){accSay=quietly(e)?'':`החשבון לא נמחק. מנסים שוב. (${why(e)})`}finally{busy=0;accDraw()}}
+function accDraw(dm=demo()&&!CL.on){const on=!!FIRE;$('acd').hidden=!on;$(dm&&on?'av1':'av2').append($('acc'));$('move').hidden=!!usr;$('acd').firstElementChild.firstElementChild.textContent=usr?'החשבון שלי':'כבר יש לי חשבון';if(!on)return;
+ const say=accSay?`<p><b>${esc(accSay)}</b></p>`:'',two=(a,b)=>`<div class="two">${a}${b}</div>`,t=(id,s)=>`<button class="txt" id="${id}">${s}</button>`;
+ $('acc').innerHTML=(!usr?`<p>${dm?'מתחברים, והבגדים ששמרתם במכשיר אחר יופיעו גם כאן.':'הבגדים נשמרים רק בדפדפן הזה. אם מתחברים, הם יופיעו גם במחשב וגם בטלפון.'}</p><p>בחשבון נשמרים הבגדים, ההזמנות והמדידות, בלי תמונות. מי שמנהל את האתר יכול לגשת אליהם.</p>${say}<button class="b" id="ain">להתחבר עם Google</button>`
+  :accAsk==='out'?`<p>הבגדים יישארו בחשבון ויימחקו מהדפדפן הזה.</p>${two(t('aout2','להתנתק'),t('ano','ביטול'))}`:accAsk==='del'?`<p>הבגדים, ההזמנות והמדידות יימחקו מהחשבון, ואי אפשר להחזיר אותם. הם יישארו רק בדפדפן הזה.</p>${two(t('adel2','למחוק את החשבון'),t('ano','ביטול'))}`
+  :`${say||(mine2()!==sent?'<p>הבגדים נשמרים עכשיו בחשבון.</p>':'<p><b>הבגדים שמורים בחשבון.</b> הם יופיעו בכל מכשיר שמתחברים בו עם <bdi>'+esc(usr.email)+'</bdi>.</p>')}${two(t('aout','להתנתק'),t('adel','למחוק את החשבון'))}`)}
+// the window of Google opens only straight from a press, so the code for it is brought before the press
+const early2=()=>{if(FIRE&&!F)load().catch(()=>{})};
+function accStart(){if(!FIRE)return;$('acd').addEventListener('toggle',early2);document.addEventListener('click',e=>{const i=e.target.closest('button')?.id;if(e.target.closest('[data-dlg=dc]'))early2();
+  if(i==='ain'){if(F)signIn();else load().then(()=>{accSay='לוחצים שוב, והחלון של Google ייפתח.';accDraw()},()=>{accSay='אין חיבור לאינטרנט. מתחברים לרשת ומנסים שוב.';accDraw()})}
+  else if(i==='aout'||i==='adel'||i==='ano'){accAsk={aout:'out',adel:'del',ano:''}[i];accDraw();$({aout:'ano',adel:'ano',ano:'aout'}[i])?.focus()}else if(i==='aout2')leave();else if(i==='adel2')erase()});
+ const r=rec();if(r){usr={uid:r.uid,email:r.email};accDraw();load().then(f=>f.ready()).then(u=>{if(u?.uid===r.uid)syncNow();else{localStorage.removeItem(SYNC);drop('צריך להתחבר שוב. הבגדים נשארו בדפדפן הזה.')}}).catch(()=>{accSay=OFF;accDraw()})}
+ addEventListener('online',()=>{if(usr)load().then(syncNow).catch(()=>{})});document.addEventListener('visibilitychange',()=>{if(!document.hidden&&usr&&F&&Date.now()-when>15e3)syncNow()})}
+// the screen of a computer: my closet, a wooden chest with a drawer per garment type. The model is in chest/ (built into chest.js) and is loaded only here.
+// A phone, a tablet, and a computer that cannot draw it, keep the page as it is. Everything is read from st and written to st, so the two screens are one site
+const CL=(()=>{
+ const WIDE=matchMedia('(min-width:960px) and (hover:hover) and (pointer:fine)'),TOP=['Slim','רגילה','Oversize'],BOT=['סלים','ישרה','באגי'],DRS=['צמודה','ישרה','מתרחבת'],C3=['slim','reg','over'],S3=['tight','reg','loose'],L3=[1,'s','b'],SIT=['צמוד','בול','רחב'],LIK=['כן','צמוד יותר','רחב יותר'];
+ // the name on the drawer, the button that adds to it, and the cuts it has
+ const TY={tee:['חולצות טי','להוסיף חולצת טי',TOP],shirt:['מכופתרות','להוסיף מכופתרת',TOP],knit:['סוודרים','להוסיף סוודר',TOP],bra:['חזיות','להוסיף חזייה',null],top:['גופיות וטופים','להוסיף גופייה או טופ',TOP],fleece:['פליז וקפוצ\'ונים','להוסיף פליז או קפוצ\'ון',TOP],coat:['מעילים','להוסיף מעיל',TOP],
+  dress:['שמלות','להוסיף שמלה',DRS],skirt:['חצאיות','להוסיף חצאית',DRS],overall:['אוברולים','להוסיף אוברול',BOT],sweats:['טרנינג','להוסיף טרנינג',BOT],pants:['מכנסיים','להוסיף מכנסיים',BOT],jeans:['ג\'ינס','להוסיף ג\'ינס',BOT],leggings:['טייצים','להוסיף טייץ',null],shorts:['מכנסיים קצרים','להוסיף מכנסיים קצרים',BOT],trunks:['בגדי ים','להוסיף בגד ים',null],swim:['בגדי ים','להוסיף בגד ים',null],shoe:['נעליים','להוסיף נעליים',null]};
+ // how each is counted and spoken of. Everything else is "בגד"
+ const SAY={bra:['חזייה אחת','שתי חזיות','חזיות','יושבת','איך היא יושבת על הגוף'],shoe:['זוג אחד','שני זוגות','זוגות','יושבות','איך הן יושבות על הרגל']},say=t=>SAY[t]||['בגד אחד','שני בגדים','בגדים','יושב','איך הוא יושב על הגוף'],count=(k,t)=>k===0?'ריקה':k<3?say(t)[k-1]:k+' '+say(t)[2];
+ const SPELL={FOX:'פוקס','American Eagle':'אמריקן איגל aerie אירי ae','The North Face':'נורת פייס tnf',"Levi's":'ליוויס לוי levis',Nike:'נייק',adidas:'אדידס',Zara:'זארה זרה','H&M':'אייץ אנד אם hm',ASOS:'אסוס','קסטרו':'castro','רנואר':'renuar','דלתא':'delta',Hoodies:'הודיס',Shein:'שיין',Next:'נקסט','Amazon Essentials':'אמזון',boohooMAN:'בוהו','Pull&Bear':'פול אנד בר pull and bear',Mango:'מנגו'};
+ // on: this computer shows the chest. at: the open drawer. sel: the id of the chosen garment. mode: pick, add, out, ask, came. N: the garment being added, or the order that arrived
+ // sizes: the sizes at all the shops, for the drawer in st.type. tour: the step of the explanation, ex: the drawer it uses
+ let on=false,broken=false,sizes=false,at='',sel=null,mode='',N=null,M=null,keys=[],me=null,sig={},shown=null,ticket=0,busy=false,lost=0,begun=false,tour=0,ex='tee';
+ const inn=t=>st.items.filter(i=>i.t===t&&!i.out),gone=t=>st.items.filter(i=>i.t===t&&i.out),title=()=>'הארון '+whose(),dep=g=>DEPT.find(d=>d[0]===g)[1],
+  cutName=(t,c)=>{const L=TY[t][2],l=L?.[C3.indexOf(c)];return!L?'':L===TOP&&c!=='reg'?l:'גזרה '+l},sits=(t,s)=>say(t)[3]+' '+SIT[S3.indexOf(s)],name=i=>aer(i.b,i.t),size=i=>szl(i.g,i.b,i.k,i.z);
+ // a type of the other department gets a drawer when there is a garment of it
+ const now=()=>{const T=typesOf(st.g),L=Object.keys(TY).filter(t=>T.includes(t));return[...L,...Object.keys(TY).filter(t=>!L.includes(t)&&st.items.some(i=>i.t===t))]},rows=k=>Array.from({length:Math.ceil(k.length/3)},(_,i)=>Math.min(3,k.length-i*3));
+ const odd=()=>{const s=new Set(Object.values(B).flatMap(x=>x.bad).filter(i=>!i.fb).map(i=>i.id));return st.items.filter(i=>s.has(i.id)&&!i.out)};
+ const btn=(c,v,t,k='b',x='')=>`<button class="${k}" data-c="${c}" data-v="${esc(v)}" ${x}>${t}</button>`,seg=(t,o,v,k)=>`<fieldset><legend>${t}</legend><div class="seg">${o.map((l,j)=>btn('set',k+'|'+j,l,'',`aria-pressed="${j===v}"`)).join('')}</div></fieldset>`,
+  tray=(t,L,on,c)=>`<fieldset><legend>${t}</legend><div class="stack s8">${L.map(l=>`<div class="pick">${l.map(([v,z])=>btn(c,v,esc(z),'',`dir="ltr" aria-pressed="${v===on}"`)).join('')}</div>`).join('')}</div></fieldset>`,
+  field=(i,t,v,h='',x='')=>`<label class="field"><span>${t}</span><input id="${i}" value="${esc(v||'')}" autocomplete="off" ${x}></label>${h?`<p class="tip">${h}</p>`:''}`;
+ // adding: the brand, then the size, then how it sits. Brands and sizes come from data.js
+ const other=()=>N.g==='m'?'f':'m',brs=()=>{const mine=new Set(st.items.map(i=>i.b));return Object.keys(D[N.g]).filter(b=>tables(N.g,b,at).length).sort((a,b)=>mine.has(b)-mine.has(a))},
+  zs=()=>tables(N.g,N.b,at).map(k=>D[N.g][N.b][k].filter(r=>need(at,N.g).some(m=>r[m])).map(r=>[k+'|'+r.z,szl(N.g,N.b,k,r.z)])),flat=()=>FLAT[need(at,N.g)[0]],fresh=o=>N={g:st.g,b:null,k:'',z:'',cut:'reg',sit:'reg',like:1,w:'',q:'',band:'',...o};
+ const traits=(t,i,ask)=>(TY[t][2]?seg('גזרה',TY[t][2],C3.indexOf(i.cut),'cut'):'')+seg(say(t)[4],SIT,S3.indexOf(i.sit),'sit')+(ask?seg('אוהבים את זה ככה?',LIK,L3.indexOf(i.like),'like'):'');
+ function adding(){const top=`<div>${btn('stop','','ביטול','txt')}<h1>${TY[at][1]}</h1></div>`,fix=FIXED[at];
+  if(N.b===null)return top+`<div class="stack">${N.g!==st.g?`<p>מותגים ממחלקת ${dep(N.g)}.</p>`:''}${field('cq','מותג',N.q,'','role="searchbox" aria-controls="cbl"')}<div class="brs" id="cbl">${brs().map(b=>btn('nb',b,`<bdi>${esc(aer(b,at))}</bdi>`,'')).join('')}${btn('nb','','מותג אחר','all')}</div></div><div class="links">${fix?'':btn('shoot','','לצלם תווית','txt')}${typesOf(other()).includes(at)?btn('dep','','לבחור ממחלקת '+dep(other()),'txt'):''}</div>`;
+  const z=N.oth?`<div class="stack">${field('cob','שם המותג',N.b,'','maxlength="40"')}${field('coz',fix?'מידה אירופית':'מידה בתווית',N.z,'','dir="ltr" maxlength="12"')}${fix?'':field('cow',flat()[2],N.w,flat()[3],'inputmode="decimal" maxlength="5" dir="ltr"')}</div>`
+   :at==='bra'?(()=>{const P=zs()[0].map(([v,z])=>[v,...z.match(/^(\d+)(.+)$/).slice(1)]),H=[...new Set(P.map(p=>p[1]))];return tray('היקף',[H.map(h=>[h,h])],N.band,'band')+(N.band?tray('קאפ',[P.filter(p=>p[1]===N.band).map(p=>[p[0],p[2]])],N.k+'|'+N.z,'nz'):'')})()
+   :tray('מידה בתווית',zs(),N.k+'|'+N.z,'nz');
+  return top+(N.oth?'':`<div class="order"><p><b>מותג</b><bdi>${esc(aer(N.b,at))}</bdi></p>${btn('swap','','להחליף','txt')}</div>`)+z+(N.oth||N.z?traits(at,N,N.sit!=='reg')+`<div class="fin"><p class="err" id="cerr" role="alert" hidden></p>${btn('put','','להכניס למגירה','b main')}</div>`:'')}
+ // the first visit, and the explanation: four steps that move the chest itself. The label in it is an example and is saved nowhere
+ const here=()=>!!document.documentElement.dataset.mida,offer=()=>!!STORE&&!here()&&/Chrome\//.test(navigator.userAgent),get=()=>`<a class="b" href="${esc(STORE)}" target="_blank" rel="noopener">להתקין את התוסף</a>`,sizesName=()=>`המידות ${esc(whose())} בכל החנויות`;
+ const sample=t=>{const g=st.g,b=['FOX','דלתא',...Object.keys(D[g])].find(b=>D[g][b]&&tables(g,b,t).length),k=tables(g,b,t)[0],R=D[g][b][k].filter(r=>need(t,g).some(m=>r[m])),r=R.find(r=>r.z==='L')||R[R.length>>1];return{g,b,t,k,z:r.z,cut:'reg',sit:'reg',like:1}};
+ const shops=i=>{const E=body([{...i,id:'x'}],{});return[...new Set([...ONLINE,...Object.keys(D[i.g])])].filter(b=>b!==i.b&&D[i.g][b]).map(b=>{const k=tables(i.g,b,i.t)[0],p=k&&pick(i.g,b,k,i.t,E,'reg','reg');return p&&!p.off&&[nm(b,i.t),szl(i.g,b,k,p.z)]}).filter(Boolean).slice(0,3)};
+ // the first page: what this is for, with an example from the real charts, and how to use it. Nothing here waits behind a button
+ function hi(){const i=sample(keys.includes('tee')?'tee':keys[0]),L=shops(i),[a]=L,c=a&&L.find(x=>x[1]!==a[1]),at2=x=>`<bdi>${esc(x[1])}</bdi> ב-<bdi>${esc(x[0])}</bdi>`;
+  return`<div class="stack"><h1>איזו מידה להזמין</h1><p>כל חנות מודדת אחרת.${a?` מי שלובש ${at2([nm(i.b,i.t),size(i)])} צריך ${at2(a)}${c?' ו-'+at2(c):''}.`:''}</p><p>מכניסים לארון בגדים שכבר יושבים עליכם טוב, ולפיהם רואים איזו מידה להזמין בכל חנות באינטרנט.</p></div><div class="stack"><h2>איך משתמשים</h2><ol class="steps"><li>לוחצים על המגירה של סוג הבגד.</li><li>מעתיקים מהתווית את המותג והמידה.</li><li>רואים איזו מידה להזמין בכל חנות.</li><li>כשההזמנה מגיעה, מסמנים איך הבגד יושב, והמידה הבאה מדויקת יותר.</li></ol>${btn('tour','1','לראות דוגמה')}</div><fieldset><legend>מחלקה</legend><div class="seg">${DEPT.map(([v,l])=>btn('sex',v,l,'',`aria-pressed="${v===st.g}"`)).join('')}</div></fieldset><p>הבגדים נשמרים בדפדפן הזה.</p><div class="fin">${btn('pick','','להוסיף בגד ראשון','b main')}</div><div class="links">${btn('more','','מדידות והעברה ממכשיר אחר','txt')}</div>`}
+ function guide(){const i=sample(ex),b=esc(name(i)),z=esc(size(i)),L=shops(i),/* at Shein the table has to be opened first */eg=L.find(x=>x[0]!=='Shein')||L[0],ext=!!STORE||here(),[h,x]=[,['בוחרים מגירה','<p>לכל סוג בגד יש מגירה. לחיצה עליה פותחת אותה, ולחיצה במקום ריק סוגרת.</p>'],
+   ['מעתיקים מהתווית',`<p>בתווית שתפורה בבגד כתובים המותג והמידה. לוחצים "להוסיף בגד", בוחרים אותם מהרשימה, ומסמנים איך הבגד יושב.</p><p>במגירה מונחת דוגמה: <bdi>${b}</bdi>, מידה <bdi>${z}</bdi>.</p>`],
+   ext?['המידה מופיעה בחנות',`<p>נכנסים לעמוד של בגד בחנות, ובפינת המסך מופיעה המידה להזמין. כך זה נראה ב-<bdi>${esc(eg[0])}</bdi>:</p><p class="pill"><b>${esc(eg[1])}</b>${TYPES[ex][0]}</p><p>זה עובד עם התוסף לכרום.${here()?' הוא כבר מותקן כאן.':' מתקינים אותו פעם אחת.'}</p>${offer()?get():''}`]
+   :['רואים איזו מידה להזמין',`<p>כל חנות מודדת אחרת, ולכן המידה משתנה. לדוגמה, מי שלובש <bdi>${z}</bdi> ב-<bdi>${b}</bdi>:</p><ul class="tray">${L.map(([n,s])=>`<li class="ln"><span class="n">${esc(n)}</span><span class="k flat">${esc(s)}</span></li>`).join('')}</ul><p>הרשימה המלאה נמצאת בארון, תחת "${sizesName()}".</p>`],
+   ['מספרים איך הבגד יושב',`<p>${ext?'אחרי שמזמינים, לוחצים על המידה שבפינת החנות ואז על "הזמנתי".':'אחרי שמזמינים, לוחצים ברשימה על המידה של החנות ואז על "הזמנתי".'}</p><p>כשהבגד מגיע, לוחצים כאן בארון "הבגד הגיע" ומסמנים אם הוא צמוד, בול או רחב. כך המידה הבאה מדויקת יותר.</p>`]][tour];
+  return`<div class="stack"><p>צעד ${tour} מתוך 4</p><h1 tabindex="-1">${h}</h1>${x}</div><div class="stack">${tour<4?btn('tour',tour+1,'הבא','b main'):demo()?btn('pick','','להוסיף את הבגד הראשון','b main'):btn('tour','0','סיימתי','b main')}<div class="links">${tour>1?btn('tour',tour-1,'הקודם','txt'):''}${tour<4?btn('tour','0',demo()?'לדלג על ההסבר':'לסגור את ההסבר','txt'):''}</div></div>`}
+ function step(n){const was=tour;if(!was&&n)ex=keys.includes('tee')&&!inn('tee').length?'tee':keys.find(t=>!inn(t).length&&typesOf(st.g).includes(t))||'tee';tour=n;mode='';N=null;$('toast').hidden=true;tags(ex);paint();pose();scrollTo(0,0);($('cside').querySelector('h1[tabindex]')||$('cside').querySelector('.main'))?.focus({preventScroll:true})}
+ // the chest stands as the words beside it say
+ function pose(){if(!M)return;M.open(keys.indexOf(tour===2?ex:at));M.invite(tour===1||mode==='pick');M.mark(sizes?keys.indexOf(st.type):-1)}
+ // an order arrived: its label lies in the drawer while the person says how it sits
+ // the questions come first. The size and the cut are known from the order, and wait behind "לשנות"
+ const came=()=>{const S=!N.own&&tables(N.g,N.b,at).length?tray('המידה שהגיעה',zs(),N.k+'|'+N.z,'nz'):'',C=TY[at][2]?seg('גזרה',TY[at][2],C3.indexOf(N.cut),'cut'):'',now=`מידה <bdi>${esc(size(N))}</bdi>${C?', '+(cutName(at,N.cut)||'גזרה רגילה'):''}`;
+  return`<div>${btn('stop','','לא עכשיו','txt')}<h1>איך הוא יושב?</h1><p><bdi>${esc(nm(N.b,at))}</bdi>, ${TYPES[at][0]}</p></div>${seg(say(at)[4],SIT,S3.indexOf(N.sit),'sit')}${seg('אוהבים את זה ככה?',LIK,L3.indexOf(N.like),'like')}${S||C?N.more?S+C:`<p>${now} ${btn('cmore','','לשנות','txt')}</p>`:`<p>${now}</p>`}<div class="fin"><p class="err" id="cerr" role="alert" hidden></p>${btn('arr','','לשמור איך הוא יושב','b main')}</div>${btn('norder','','ביטלתי את ההזמנה','txt')}`};
+ // what is still missing, said by name
+ function lacking(){if(!N.oth)return'';if(!N.b.trim())return'חסר שם המותג.';if(!N.z.trim())return'חסרה המידה שכתובה בתווית.';if(FIXED[at])return std(at,N.z.trim())?'':at==='bra'?'צריך מידה כמו 75B, עם מספר ואות.':'צריך מידה אירופית, בין 34 ל-51.';
+  const[a,b,l]=flat(),s=String(N.w).trim().replace(',','.'),v=+s,n=l.split(' כש')[0];return!s?`חסר ${n}. למותג הזה אין לנו טבלה, ולכן צריך למדוד את הבגד עצמו.`:v>=a&&v<=b?'':v>b&&v<=b*2?`${n0(v)} ס"מ נראה כמו היקף. צריך את הרוחב כשהבגד מונח, מצד לצד.`:`${n}: צריך מספר בסנטימטרים, בין ${a} ל-${b}.`}
+ // the button that was pressed keeps the keyboard's place when the column is written again
+ function side(){const box=$('cside'),a=document.activeElement,was=box.contains(a)&&a,c=was&&was.dataset.c,v=was&&was.dataset.v,id=was&&was.id;box.classList.toggle('add',mode==='add'||mode==='came');$('ckeys').classList.toggle('off',mode==='add'||mode==='came'||tour>1);box.innerHTML=write();if(mode==='add'&&N.b===null&&N.q)narrow();
+  if(was){const f=id?$(id):[...box.querySelectorAll('button')].find(b=>b.dataset.c===c&&b.dataset.v===v)||box.querySelector('input,.pick button,.b');f?.focus({preventScroll:true})}}
+ function write(){const bad=odd(),many2=many();if(tour)return guide();if(sizes)return`<div>${btn('home','','חזרה ל'+esc(title().slice(1)),'txt')}<h1>איזו מידה להזמין${many2?' '+esc(to()):''}</h1></div><p><b>${TY[st.type][0]}.</b> לחיצה על מגירה אחרת מחליפה את סוג הבגד.</p>`;if(mode==='came')return came();if(!at&&!mode&&demo())return hi();if(mode==='pick')return`<div class="stack"><h1>לאיזו מגירה?</h1><p>לוחצים על המגירה של הבגד.</p></div>${btn('stop','','ביטול','txt')}`;
+  if(!at){const all=st.items.filter(i=>!i.out).length,of=many2?`של ${esc(who())} `:'';
+   return`${many2?`<div class="pick names" role="group" aria-label="של מי הארון">${people().map(p=>btn('who',p.id,esc(who(p.n)),'',`aria-pressed="${p.id===st.me}"`)).join('')}</div>`:''}<div class="stack"><h1>${esc(title())}</h1><p>${all?`${all===1?'פריט אחד. לפיו':all===2?'שני פריטים. לפיהם':all+' פריטים. לפיהם'} נקבעת המידה ${of}בחנות.`:Object.keys(st.meas).length?'הארון ריק. בינתיים המידה נקבעת לפי המדידה עם הסרט.':'הארון ריק. בגד אחד שיושב טוב מספיק כדי להתחיל.'}</p></div>${btn('pick','','להוסיף בגד','b main')}
+   ${bad.length?`<div class="stack"><h2>כדאי לבדוק</h2>${bad.slice(0,3).map(i=>`<div class="order"><p><b><bdi>${esc(name(i))}</bdi>, <bdi>${esc(size(i))}</bdi></b>לא מסתדר עם שאר הבגדים</p>${btn('see',i.id,'לבדוק','b sm')}</div>`).join('')}</div>`:''}
+   ${st.orders.length?`<div class="stack"><h2>הזמנות בדרך</h2>${st.orders.map(i=>`<div class="order"><p><b>${i.u?`<a href="${esc(i.u)}" target="_blank" rel="noopener">${esc(nm(i.b,i.t))}</a>`:esc(nm(i.b,i.t))}</b>${TYPES[i.t][0]}, <bdi>${esc(size(i))}</bdi></p>${btn('came',i.id,'הבגד הגיע','b sm')}</div>`).join('')}</div>`:''}
+   ${offer()?`<div class="stack"><h2>המידה בתוך החנות</h2><p>תוסף לכרום מראה בעמוד של הבגד איזו מידה להזמין.</p>${get()}</div>`:''}
+   <div class="links">${btn('sizes','',sizesName(),'txt')}${btn('tour','1','איך זה עובד','txt')}${btn('new','','להוסיף אדם','txt')}${btn('edit','',many2?'לשנות שם או מחלקה':'לשנות מחלקה','txt')}${btn('more','','מדידות והעברה ממכשיר אחר','txt')}${inst&&!APP?btn('inst','','להתקין כאפליקציה','txt'):''}</div>`}
+  if(mode==='add')return adding();const L=inn(at),i=L.find(i=>i.id===sel),G=gone(at);
+  if(mode==='ask')return`<div class="stack"><h2>מה שנשאר במגירה עדיין יושב טוב?</h2><p>אם הגוף השתנה, כדאי לעדכן גם את השאר. אחרת המידה בחנות תצא לפי הגוף הקודם.</p></div><div class="stack">${btn('m','','לעבור עליהם','b main')}${btn('home','','כן, הכול יושב טוב')}</div>`;
+  if(i&&mode==='out')return`<div class="stack"><h2>למה מוציאים?</h2><p><bdi>${esc(name(i))}</bdi>, <bdi>${esc(size(i))}</bdi></p><p>קטן או גדול: הבגד יימחק ולא ישפיע יותר על המידה. סיבה אחרת, למשל נקרע או נמסר: המידה עדיין נכונה, ונמשיך ללמוד ממנה.</p></div><div class="stack">${btn('out','1','קטן עליי')}${btn('out','2','גדול עליי')}${btn('out','','סיבה אחרת')}</div>${btn('m','','ביטול','txt')}`;
+  if(i)return`<div><h1><bdi>${esc(name(i))}</bdi>, <bdi>${esc(size(i))}</bdi></h1><p>${TYPES[i.t][0]}${i.g===st.g?'':', ממחלקת '+dep(i.g)}</p>${bad.includes(i)?'<p><b>לא מסתדר עם שאר הבגדים.</b> כדאי לבדוק את המידה ואיך הוא יושב.</p>':''}</div>${traits(at,i,true)}<div class="stack">${btn('m','out','להוציא מהמגירה')}<div class="links"><button class="txt" ${i.own||i.fb?'data-fb':'data-ed'}="${i.id}">לתקן מידה או למדוד את הבגד</button>${btn('g',i.id,'חזרה למגירה','txt')}</div></div>`;
+  return`<div>${btn('home','','חזרה ל'+esc(title().slice(1)),'txt')}<h1>${TY[at][0]}</h1></div><p>${L.length?'לחיצה על תווית פותחת את הפרטים שלה.':`המגירה ריקה. ${say(at)[0]} ש${say(at)[3]} טוב ${at==='bra'?'מספיקה':'מספיק'} כדי להתחיל.`}</p>${btn('add','',TY[at][1],'b main')}${typesOf(st.g).includes(at)&&!demo()?btn('sizes',at,'לראות איזו מידה להזמין','txt'):''}${G.length?`<div class="stack"><h2>הוצאו ועדיין נחשבים</h2>${G.map(i=>`<div class="order"><p><b><bdi>${esc(name(i))}</bdi></b><bdi>${esc(size(i))}</bdi></p>${btn('ret',i.id,'להחזיר','txt')}${btn('del',i.id,'למחוק','txt')}</div>`).join('')}</div>`:''}`}
+ // the labels in a drawer are painted again only when something on them changed. The new garment is written on its own label while the person chooses
+ function tags(t){if(!M)return;const j=keys.indexOf(t);if(j<0)return;const line=i=>({b:name(i),z:size(i),l1:cutName(t,i.cut)||sits(t,i.sit),l2:TY[t][2]?sits(t,i.sit):''}),L=inn(t).map(i=>({...line(i),on:t===at&&i.id===sel}));
+  if(tour&&t===ex){const i=sample(t);L.splice(0,L.length,{...line(i),on:tour===2})}
+  if(t===at&&mode==='came')L.push({b:nm(N.b,t),z:size(N),l1:cutName(t,N.cut)||(N.sit?sits(t,N.sit):''),l2:TY[t][2]&&N.sit?sits(t,N.sit):'',on:true,fresh:true});
+  if(t===at&&mode==='add'){const o=N.b!==null;L.push({b:o&&aer(N.b,t)||'מותג',z:N.z?N.oth?N.z:szl(N.g,N.b,N.k,N.z):'מידה',nob:!o||!N.b,noz:!N.z,...(N.z?{l1:cutName(t,N.cut)||sits(t,N.sit),l2:TY[t][2]?sits(t,N.sit):''}:{l1:'',l2:''}),on:true,fresh:true})}
+  const s=JSON.stringify(L);if(sig[t]===s)return;sig[t]=s;M.setTags(j,L);M.setName(j,TY[t][0],count(inn(t).length,t))}
+ // real buttons over the picture: the mouse, the keyboard and a screen reader all work as on any page
+ function btns(){const L=at?inn(at):[],k=JSON.stringify([st.me,at,sizes,at?L.map(i=>[i.id,name(i),size(i),i.sit]):keys.map(t=>[t,inn(t).length])]);if(k!==shown){shown=k;$('ckeys').innerHTML=at?L.map(i=>btn('g',i.id,'','',`aria-label="${esc(`${name(i)}, ${size(i)}, ${sits(at,i.sit)}`)}"`)).join(''):keys.map(t=>btn('open',t,'','',`aria-label="${esc(sizes?TY[t][0]:TY[t][0]+', '+count(inn(t).length,t))}"${sizes&&!typesOf(st.g).includes(t)?' hidden':''}`)).join('');if(M)lay()}
+  if(at||sizes)for(const b of $('ckeys').children)b.setAttribute('aria-pressed',b.dataset.v===(at?sel:st.type))}
+ function lay(){const i=keys.indexOf(at);[...$('ckeys').children].forEach((b,j)=>{const r=at?M.tagBox(i,j):M.drawerBox(j);b.style.cssText=`left:${r.x}px;top:${r.y}px;width:${r.w}px;height:${r.h}px`})}
+ function fit(){if(!M||!on)return;const r=$('cview').getBoundingClientRect();M.size(innerWidth,innerHeight,{x:r.x,y:$('cview').offsetTop,w:r.width,h:r.height});$('gl').style.maskImage=`linear-gradient(90deg,#000 ${r.right+4}px,transparent ${r.right+52}px)`}
+ function paint(){keys.forEach(tags);side();btns()}
+ // another department has another chest
+ const LATE=15000;
+ async function make(){const my=++ticket;busy=true;M?.dispose();M=null;sig={};shown=null;const old=$('gl'),c=old.cloneNode();c.classList.remove('on');c.style.maskImage='';old.replaceWith(c);$('cwait').hidden=false;
+  // a busy or an old graphics card: nobody is left waiting. A page that is not looked at does not count
+  const late=()=>{if(my!==ticket||!busy)return;document.hidden?setTimeout(late,LATE):fall()};setTimeout(late,LATE);
+  try{const[{scene}]=await Promise.all([import('./chest.js'),...['700 40px Rubik','500 40px Rubik'].flatMap(f=>['שלום','Label'].map(t=>document.fonts.load(f,t)))]);if(my!==ticket)return;
+   const m=await scene(c,rows(keys),()=>M&&lay());if(my!==ticket){m.dispose();return}M=m;busy=false;c.addEventListener('webglcontextlost',()=>{if(my!==ticket)return;if(++lost<4)make();else fall()});
+   $('cwait').hidden=true;keys.forEach(tags);pose();fit();btns();lay();c.classList.add('on')}
+  catch(e){console.warn(e);if(my===ticket)fall()}}
+ // no 3D here: the page with the two columns does everything the chest does
+ function fall(){broken=true;ticket++;busy=false;M=null;sizes=false;clear();view();turn()}
+ function can(){try{const c=document.createElement('canvas'),x=c.getContext('webgl2',{failIfMajorPerformanceCaveat:true});x?.getExtension('WEBGL_lose_context')?.loseContext();return!!x}catch{return false}}
+ function turn(){const v=!broken&&WIDE.matches&&(M||can());on=!!v;document.body.classList.toggle('closet',on);seat();redraw()}
+ // the sizes of the page, with everything that works in them, sit beside the chest while it is shown
+ let homes=null;function seat(){homes??=['.home .side>.stack','.home .list'].map(q=>{const e=document.querySelector(q),m=document.createComment('');e.after(m);return[e,m]});for(const[e,m]of homes)on?$('csz').append(e):m.before(e)}
+ const redraw=()=>{if(!begun)return;draw();typeW.set(st.type)};
+ function clear(){at='';sel=null;mode='';N=null;tour=0;pose();if(!sizes&&location.hash)history.replaceState(null,'',location.pathname+location.search)}
+ // called at the end of every draw of the page
+ function show(){if(!on)return;if(st.me!==me){if(me!==null)clear();me=st.me}
+  const k=now(),same=k.join()===keys.join();keys=k;if(at&&!k.includes(at))clear();if(sel&&!inn(at).some(i=>i.id===sel)){sel=null;if(mode==='out')mode=''}if(mode==='came'&&!st.orders.some(o=>o.id===N.id)){mode='';N=null}view();if(!same){ticket++;busy=false;M?.dispose();M=null}if(!M&&!busy)make();paint();if(sizes)M?.mark(keys.indexOf(st.type))}
+ function view(){$('csz').hidden=!sizes}
+ // the address says where we are, so the browser's own way back works
+ function go(h,push=true){const was=at||tour&&ex;stop(true);tour=0;sizes=h==='sizes';at=keys.includes(h)?h:'';sel=null;if(push&&location.hash.slice(1)!==h)history.pushState(null,'',h?'#'+h:location.pathname+location.search);view();if(sizes)redraw();if(!M){show();return}if(was)tags(was);paint();pose();fit();if(!at)scrollTo(0,0)}
+ function stop(quiet){const add=mode==='add'||mode==='came';mode='';N=null;M?.invite(false);if(add&&!quiet)tags(at)}
+ function change(items,msg,x={}){const p=st;st={...st,items,...x};draw();toast(msg,()=>{st=p;if(mode==='ask')mode='';draw()})}
+ // a click where there is nothing goes one step back. Between the labels it does nothing: that is a near miss, not a wish to leave
+ function away(e){if(!on||!M||document.querySelector('dialog[open]')||e.target.closest('button,a,input,label,dialog,#toast,#ccol')||!getSelection().isCollapsed)return;if(tour){step(tour-1);return}if(sizes){go('');return}if(mode==='pick'){stop();side();return}if(mode==='add'&&N.b!==null||mode==='came'||!at)return;
+  const i=keys.indexOf(at),R=inn(at).map((_,j)=>M.tagBox(i,j)),P=24,x=e.clientX,y=e.clientY;if(R.length&&x>Math.min(...R.map(r=>r.x))-P&&x<Math.max(...R.map(r=>r.x+r.w))+P&&y>Math.min(...R.map(r=>r.y))-P&&y<Math.max(...R.map(r=>r.y+r.h))+P)return;
+  if(mode==='add')stop();else if(mode)mode='';else if(sel)sel=null;else{go('');return}paint()}
+ // typing narrows the list, in Hebrew or in English. Enter takes the first one
+ const bare=t=>t.toLowerCase().replace(/[^a-zא-ת0-9]/g,'');
+ function narrow(){const w=bare(N.q),L=[...$('cbl').children],o=L.pop();for(const b of L){const v=b.dataset.v,s=SPELL[v]||'';b.hidden=!!w&&![b.textContent,s,...s.split(' ')].some(x=>bare(x).includes(w))}o.textContent=w&&L.every(b=>b.hidden)?`להוסיף את "${N.q.trim()}" כמותג אחר`:'מותג אחר'}
+ const err=t=>{$('cerr').textContent=t;$('cerr').hidden=false};
+ function act(c,v){const i=st.items.find(i=>i.id===(c==='ret'||c==='del'||c==='see'?v:sel)),put=o=>st.items.map(x=>x.id===i.id?{...x,...o}:x);
+  if(c==='tour'){step(+v);return}if(c==='sex'){st.g=v;st.type=typeIn(st.type,v);draw();return}
+  if(c==='open'&&tour){tour=0;tags(ex);ex=v;step(2);return}if(c==='open'&&sizes){st.type=v;draw();return}
+  if(c==='open'){const add=mode==='pick';go(v);if(add){mode='add';fresh();tags(at);side()}($('cq')||$('ckeys').firstElementChild||$('cside').querySelector('button'))?.focus({preventScroll:true});return}
+  if(c==='home'){const b=at||sizes&&st.type;go('');[...$('ckeys').children].find(x=>x.dataset.v===b)?.focus({preventScroll:true});return}
+  if(c==='sizes'){if(v)st.type=v;go('sizes');$('cside').querySelector('button').focus({preventScroll:true});return}
+  if(c==='came'){const o=st.orders.find(o=>o.id===v);if(!keys.includes(o.t)){feed(v);return}$('toast').hidden=true;go(o.t);mode='came';N={...o,sit:'',like:''};tags(at);side();btns();$('cside').querySelector('.seg button')?.focus({preventScroll:true});return}
+  if(c==='arr'){if(!N.sit||!N.like)return err(!N.sit&&!N.like?'חסרות שתי תשובות: איך הבגד יושב, והאם אוהבים את זה ככה.':!N.sit?'חסרה תשובה: איך הבגד יושב על הגוף.':'חסרה תשובה: האם אוהבים את זה ככה.');const{more:_,...x}=N;stop(true);sat(x,true);return}
+  if(c==='cmore'){N.more=1;side();return}
+  if(c==='norder'){const id=N.id;stop();change(st.items,'ההזמנה הוסרה',{orders:st.orders.filter(o=>o.id!==id)});return}
+  if(c==='see'){go(i.t);sel=v;paint();return}
+  if(c==='who'){show2(v);return}if(c==='new'||c==='edit'){person(c);return}if(c==='more'){$('dc').showModal();return}if(c==='inst'){const p=inst;inst=null;p.prompt();app();return}if(c==='shoot'){const t=at;stop();paint();shoot(t);return}
+  if(c==='pick'||c==='add')$('toast').hidden=true;if(c==='pick'){if(tour)step(0);mode='pick';pose()}else if(c==='add'){mode='add';sel=null;fresh()}else if(c==='stop')stop();else if(c==='g'){sel=sel===v?null:v;mode=''}else if(c==='m')mode=v;
+  else if(c==='dep')fresh({g:other(),q:N.q});
+  else if(c==='nb'){const q=N.q.trim(),hit=!v&&brs().some(b=>bare(aer(b,at))===bare(q));fresh({g:N.g,b:v||(hit?'':q.slice(0,40)),oth:!v});paint();$(v?'':N.b?'coz':'cob')?.focus({preventScroll:true});if(v)$('cside').querySelector('.pick button')?.focus({preventScroll:true});return}
+  else if(c==='swap')fresh({g:N.g});else if(c==='band'){const cup=N.z.slice(N.band.length),n=zs()[0].find(x=>x[1]===v+cup);N.band=v;if(cup&&n)[N.k,N.z]=n[0].split('|');else N.z=''}else if(c==='nz')[N.k,N.z]=v.split('|');
+  else if(c==='set'){const[k,j]=v.split('|'),x={cut:C3,sit:S3,like:L3}[k][+j];if(N){N[k]=x;if($('cerr'))$('cerr').hidden=true}else{change(put({[k]:x}),'נשמר');return}}
+  else if(c==='put'){const m=lacking();if(m)return err(m);const x=N,t=at,w=need(t,x.g)[0],o={id:'g'+Date.now().toString(36),g:x.g,b:x.b.trim(),t,k:x.oth?'L':x.k,z:x.z.trim(),cut:TY[t][2]?x.cut:'reg',sit:x.sit,like:x.sit==='reg'?1:x.like,...(x.oth&&!FIXED[t]?{real:{[w]:2*String(x.w).trim().replace(',','.')}}:{})};stop();change([...st.items,o],'נוסף למגירה',typesOf(st.g).includes(t)?{type:t}:{});return}
+  else if(c==='out'){sel=null;mode=v&&inn(at).length>1?'ask':'';change(v?st.items.filter(x=>x!==i):put({out:1}),v?'הבגד נמחק מהארון':'הוצא מהמגירה');return}
+  else if(c==='ret'){change(st.items.map(x=>{if(x!==i)return x;const{out:_,...o}=x;return o}),'חזר למגירה');return}else if(c==='del'){change(st.items.filter(x=>x!==i),'הבגד נמחק');return}
+  paint()}
+ function start(){const box=$('cl');box.addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b)act(b.dataset.c,b.dataset.v)});document.addEventListener('click',away);
+  $('cside').addEventListener('input',e=>{const{id,value:v}=e.target;if($('cerr'))$('cerr').hidden=true;if(id==='cq'){N.q=v;narrow()}else if(id==='cow')N.w=v;else{if(id==='cob')N.b=v;else N.z=v;tags(at)}});
+  $('cside').addEventListener('keydown',e=>{if(e.key!=='Enter'||e.target.tagName!=='INPUT')return;e.preventDefault();if(e.target.id==='cq'){if(N.q.trim())[...$('cbl').children].find(b=>!b.hidden)?.click()}else act('put','')});
+  addEventListener('keydown',e=>{if(e.key!=='Escape'||!on||document.querySelector('dialog[open]'))return;if(tour)step(0);else if(sizes)act('home','');else if(mode){mode==='out'||mode==='ask'?mode='':stop();paint()}else if(sel){sel=null;paint()}else if(at)act('home','')});
+  for(const[a,b]of[['pointerover','pointerout'],['focusin','focusout']]){$('ckeys').addEventListener(a,e=>{const{c,v}=e.target.dataset;if(c==='open'&&(a!=='focusin'||e.target.matches(':focus-visible')))M?.hover(keys.indexOf(v))});$('ckeys').addEventListener(b,()=>M?.hover(-1))}
+  addEventListener('pointermove',e=>{if(on)M?.look(e.clientX/innerWidth*2-1,e.clientY/innerHeight*2-1)});addEventListener('resize',fit);
+  addEventListener('popstate',()=>{const h=location.hash.slice(1);if(on&&(!h||h==='sizes'||keys.includes(h)))go(h,false)});
+  const h=location.hash.slice(1);keys=[];sizes=h==='sizes';if(TY[h])at=h;WIDE.addEventListener('change',turn);turn();begun=true}
+ // a garment is added from a window or from the list of sizes: into the drawer of the type that is shown there
+ function add(){shutAll();const t=at||st.type;if(!keys.includes(t)){go('');act('pick','')}else{go(t);act('add','')}$('cq')?.focus({preventScroll:true})}
+ return{start,draw:show,add,get on(){return on}}})();
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+// the extension's page in the Chrome Web Store. Empty until it is there, and then nothing on the site speaks of the extension
+let STORE='';
 const ONLINE=['Shein','ASOS','Next','Amazon Essentials','boohooMAN'];
-const DEPT=[['m','גברים'],['f','נשים']],THE={c:'החזה',w:'המותן',h:'הירכיים'},nm=b=>b==='Amazon Essentials'?'Amazon':b;
+const DEPT=[['m','גברים'],['f','נשים']],THE={c:'החזה',w:'המותן',h:'הירכיים',f:'כף הרגל',u:'ההיקף מתחת לחזה'},aer=(b,t)=>t==='bra'&&b==='American Eagle'?'Aerie':b,nm=(b,t)=>b==='Amazon Essentials'?'Amazon':aer(b,t);
 const TASTE=[['tight','צמוד'],['reg','רגיל'],['over','אוברסייז']],CUTS=[['slim','Slim'],['reg','רגילה'],['over','Oversize']],SITS=[['tight','צמוד'],['reg','בול'],['loose','רחב']];
-const KEY='mida.v1';let st={g:'m',items:[],orders:[],oname:'',meas:{},taste:{},cut:'reg',type:'tee',axis:'w',omode:'body',otxt:'',tip:0,cutin:0};
+// each person at this computer has garments, orders, measurements and taste of their own. The one on the screen lies in st itself, the others in st.folk.
+// mida.v1 holds the one on the screen, as it was before there were people, so the extension and an old open tab go on working. mida.folk holds everybody, only when there is more than one
+const KEY='mida.v1',FOLK='mida.folk',ONE='me';let st={me:ONE,n:'',folk:[],g:'m',items:[],orders:[],oname:'',meas:{},taste:{},cut:'reg',type:'tee',axis:'w',omode:'body',otxt:'',tip:0,cutin:0};
 function clean(o){if(!o||typeof o!=='object')return null;const r={...st,g:o.g==='f'?'f':'m',meas:{},taste:{},items:[],orders:[],oname:typeof o.oname==='string'?o.oname.slice(0,40):''};
- for(const m of 'cwh'){const v=+o.meas?.[m];if(v>=45&&v<=175)r.meas[m]=v}
+ for(const m of TAPE){const v=+o.meas?.[m];if(tapeOk(m,v))r.meas[m]=v}
  for(const t in TYPES)if(NET[o.taste?.[t]])r.taste[t]=o.taste[t];
- const ok=i=>i&&TYPES[i.t]&&D[i.g]&&i.cut in CUT&&(i.own?Object.entries(i.own).length&&Object.entries(i.own).every(([m,r])=>MEAS[m]&&Array.isArray(r)&&r[0]<r[1]&&r[0]>20&&r[1]<300):charted(i)||realOk(i.real));
+ const ok=i=>i&&TYPES[i.t]&&D[i.g]&&i.cut in CUT&&(i.own?Object.entries(i.own).length&&Object.entries(i.own).every(([m,r])=>MEAS[m]&&Array.isArray(r)&&r[0]<r[1]&&r[0]>20&&r[1]<300):charted(i)||realOk(i.real)||!!std(i.t,i.z));
  const base=(i,n)=>({id:/^[\w.]{2,40}$/.test(i.id)?i.id:'g'+n+Math.random().toString(36).slice(2,7),g:i.g,b:String(i.b).slice(0,40),t:i.t,k:i.k,z:String(i.z).slice(0,12),cut:i.cut,...(i.own?{own:i.own}:{}),...(realOk(i.real)?{real:i.real}:{})});
- if(Array.isArray(o.items))r.items=o.items.filter(i=>ok(i)&&i.sit in SIT).slice(0,80).map((i,n)=>({...base(i,n),sit:i.sit,like:i.like==='s'||i.like==='b'?i.like:i.like?1:0,...(i.fb?{fb:1}:{})}));
+ if(Array.isArray(o.items))r.items=o.items.filter(i=>ok(i)&&i.sit in SIT).slice(0,80).map((i,n)=>({...base(i,n),sit:i.sit,like:i.like==='s'||i.like==='b'?i.like:i.like?1:0,...(i.fb?{fb:1}:{}),...(i.out?{out:1}:{})}));
  if(Array.isArray(o.orders))r.orders=o.orders.filter(ok).slice(-40).map((i,n)=>({...base(i,'o'+n),...(typeof i.u==='string'&&i.u.length<600&&/^https:\/\/[^\s"'<>]+$/.test(i.u)?{u:i.u}:{})}));
  if(o.cut in CUT)r.cut=o.cut;r.tip=o.tip?1:0;r.cutin=o.cutin?1:0;if(TYPES[o.type])r.type=o.type;if(MEAS[o.axis])r.axis=o.axis;if(['body','circ','flat'].includes(o.omode))r.omode=o.omode;if(typeof o.otxt==='string')r.otxt=o.otxt.slice(0,2000);
  if(!typesOf(r.g).includes(r.type))r.type='tee';return r}
-let last=null;try{last=localStorage.getItem(KEY);st=clean(JSON.parse(last))||st}catch{}
+const pidOk=i=>typeof i==='string'&&/^\w{2,40}$/.test(i),nameOf=n=>typeof n==='string'?n.replace(/\s+/g,' ').trim().slice(0,14).trim():'';
+function cleanP(o){const c=pidOk(o?.id)&&clean(o);return c?{id:o.id,n:nameOf(o.n),g:c.g,items:c.items,orders:c.orders,meas:c.meas,taste:c.taste}:null}
+const oneOf=s=>({id:s.me,n:s.n,g:s.g,items:s.items,orders:s.orders,meas:s.meas,taste:s.taste}),people=(s=st)=>[oneOf(s),...s.folk].sort((a,b)=>a.id<b.id?-1:1),many=()=>st.folk.length>0;
+// the same page with another person on the screen
+const swap=(s,p)=>{const{id,...r}=p,o={...s,...r,me:id,folk:[...s.folk.filter(x=>x.id!==id),oneOf(s)]};o.type=typeIn(o.type,o.g);return o};
+// what is saved, as a state. An old tab saves without saying who it is: then it is the one that was on the screen
+function pull(s,f){let v=null,F=null;try{v=JSON.parse(s)}catch{}try{F=JSON.parse(f)}catch{}const A=new Map();for(const o of Array.isArray(F?.all)?F.all:[]){const p=cleanP(o);if(p)A.set(p.id,p)}
+ const id=[v?.me,F?.me].find(pidOk)||ONE,c=clean(v);if(!c){const p=A.get(id)||[...A.values()][0];if(!p)return null;A.delete(p.id);const{id:me,...r}=p,o={...st,...r,me,folk:[...A.values()]};o.type=typeIn(o.type,o.g);return o}
+ const n='n'in v?nameOf(v.n):A.get(id)?.n||'';A.delete(id);return{...c,me:id,n,folk:[...A.values()]}}
+let last=null,lastF=null;try{last=localStorage.getItem(KEY);lastF=localStorage.getItem(FOLK);const o=pull(last,lastF);if(o)st=o;else unbase()}catch{unbase()}
+const shutAll=()=>document.querySelectorAll('dialog[open]').forEach(d=>d.close());
 // another open tab of the site may have saved since: take what it saved before this one writes over it
-function fresh(){try{const s=localStorage.getItem(KEY);if(!s||s===last)return false;const n=clean(JSON.parse(s));if(!n)return false;const{otxt,oname,omode,axis,type}=st;st={...n,otxt,oname,omode,axis,type:n.g===st.g?type:n.type};last=s;return true}catch{return false}}
-let kept=true;const save=()=>{try{const s=JSON.stringify(st);localStorage.setItem(KEY,s);last=s}catch{if(kept&&!demo()){kept=false;setTimeout(()=>toast('הדפדפן לא מאפשר לשמור, והבגדים יימחקו כשהעמוד ייסגר. כדאי לפתוח בחלון רגיל ולא פרטי'),0)}}};
+// each tab stays with the person it shows, so what is typed here is not saved to somebody else
+function fresh(){try{const s=localStorage.getItem(KEY),f=localStorage.getItem(FOLK);if(!s||s===last&&f===lastF)return false;let n=pull(s,f);if(!n)return false;const p=n.folk.find(x=>x.id===st.me);if(p)n=swap(n,p);else if(n.me!==st.me)shutAll();
+ const{otxt,oname,omode,axis,type}=st;st={...n,otxt,oname,omode,axis,type:n.g===st.g?type:n.type};last=s;lastF=f;return true}catch{return false}}
+let kept=true,mute=false;const save=()=>{if(mute)return;try{const{folk,...v}=st,s=JSON.stringify(v),f=folk.length?JSON.stringify({me:st.me,all:people()}):null;if(f){localStorage.setItem(FOLK,f);lastF=f}localStorage.setItem(KEY,s);last=s;if(!f){localStorage.removeItem(FOLK);lastF=null}moved()}catch{if(kept&&!demo()){kept=false;setTimeout(()=>toast('הדפדפן לא מאפשר לשמור, והבגדים יימחקו כשהעמוד ייסגר. כדאי לפתוח בחלון רגיל ולא פרטי'),0)}}};
 const seg=(id,opts,val,fn)=>{const el=$(id);el.innerHTML=opts.map(([v,l])=>`<label><input type="radio" name="${id}" id="${id}-${v}" value="${v}"${v===val?' checked':''}><span>${l}</span></label>`).join('');el.onchange=e=>fn(e.target.value)};
 const opts=(id,o,v)=>{$(id).innerHTML=o.map(([a,l])=>`<option value="${a}"${a===v?' selected':''}>${l}</option>`).join('')},types=g=>typesOf(g).map(k=>[k,TYPES[k][0]]);
 const rng=(a,b)=>n0(a)===n0(b)?`${n0(a)}`:`<bdi dir="ltr">${n0(a)}–${n0(b)}</bdi>`;
 const val=id=>document.querySelector(`input[name=${id}]:checked`)?.value;
-const demo=()=>!st.items.length&&!st.orders.length&&!Object.keys(st.meas).length;
+const demo=()=>!many()&&!st.items.length&&!st.orders.length&&!Object.keys(st.meas).length;
 const its=()=>st.items;
-const szl=(g,b,k,z)=>k!=='L'&&D[g][b]?.t&&g==='f'?(D[g][b].t==='W'?'W'+z:D[g][b].t+' '+z):z;
+const who=(n=st.n)=>n||'בלי שם',to=(n=st.n)=>(/^[א-ת]/.test(who(n))?'ל':'ל-')+who(n),whose=()=>many()?'של '+who():'שלי';
+const szl=(g,b,k,z)=>k==='S'?String(z).replace(/^US/,'US '):(k==='N'||k==='J')&&D[g][b]?.t&&g==='f'?(D[g][b].t==='W'?'W'+z:D[g][b].t+' '+z):z;
 let B={};
 // first visit: one worked example from the real charts, then one thing to do
 function hello(){const g=st.g,z='L',B1=body([{id:'x',g,b:'FOX',t:'tee',k:'L',z,cut:'reg',sit:'reg',like:1}],{});
  $('eg').innerHTML=`<p>לדוגמה, מי שלובש ${z} ב-FOX:</p><ul class="tray">`+['Shein','ASOS','Next'].map(b=>{const k=tables(g,b,'tee')[0],p=k&&pick(g,b,k,'tee',B1,'reg','reg');return p&&!p.off?`<li class="ln"><span class="n">${b}</span><span class="k flat">${esc(p.z)}</span></li>`:''}).join('')+'</ul><p>כל חנות מודדת אחרת, ולכן המידה משתנה.</p>';
- $('shelf').innerHTML=$('rows').innerHTML='';seg('hg',DEPT,g,v=>{st.g=v;if(!typesOf(v).includes(st.type))st.type='tee';draw()})}
+ $('shelf').innerHTML=$('rows').innerHTML='';seg('hg',DEPT,g,v=>{st.g=v;st.type=typeIn(st.type,v);draw()})}
 // the other brands stay closed until asked for
 let brands=false;$('brands').onclick=()=>{brands=true;draw();$('rows').querySelector('.tray:last-child summary')?.focus({preventScroll:true})};
 $('reset').onclick=()=>{const p=st;st={...st,taste:{...st.taste},cut:'reg'};delete st.taste[st.type];draw();toast('הטעם והגזרה חזרו לרגיל',()=>{st=p;draw()})};
 $('fit').ontoggle=()=>{$('fitu').textContent=$('fit').open?'לסגור':'לשנות'};
 // the line about pressing a size goes away once a size was pressed
 $('rows').addEventListener('toggle',e=>{if(e.target.open&&!st.tip){st.tip=1;$('hint').hidden=true;save()}},true);
-function draw(){const dm=demo(),was=document.body.classList.contains('new'),items=its(),t=st.type,g=st.g;B=body(items,st.meas);save();
- document.body.classList.toggle('new',dm);$('cp').hidden=$('ldw').hidden=dm;$(dm?'mv1':'mv2').append($('move'));
- if(dm){$('dc').close();$('dt').close();hello();return}
- typeW.fill(types(g),t);if(was)typeW.set(t);seg('dept',DEPT,g,v=>{st.g=v;if(!typesOf(v).includes(st.type))st.type='tee';draw();$('dept-'+v).focus({preventScroll:true})});closet(items);
+function names(){const m=many();$('whof').hidden=!m;$('h0').textContent='איזו מידה להזמין'+(m?' '+to():'');$('ch').textContent=CL.on?'מדידות והעברה ממכשיר אחר':'הבגדים '+whose();for(const b of document.querySelectorAll('.home [data-dlg=dc]'))b.textContent='לפתוח את הבגדים '+whose();$('addm').textContent=m?'להוסיף בגד '+to():'להוסיף בגד שלי';
+ $('cp').textContent=m?'להעתיק את הקוד של '+who():'להעתיק את הקוד שלי';$('ldw').textContent=m?`הבגדים מהקוד יחליפו את הבגדים של ${who()}. אצל האחרים לא ישתנה כלום.`:'הבגדים מהקוד יחליפו את הבגדים שכאן.';$('ped').hidden=!m;
+ if(m)seg('who',people().map(p=>[p.id,esc(who(p.n))]),st.me,v=>{show2(v);$('who-'+v).focus({preventScroll:true})})}
+function show2(id){const p=st.folk.find(x=>x.id===id);if(!p)return;st=swap(st,p);$('toast').hidden=true;draw();typeW.set(st.type)}
+// a computer with the chest has a first visit of its own (closet.js)
+function draw(){const dm=demo()&&!CL.on,was=document.body.classList.contains('new'),items=its(),t=st.type,g=st.g;B=body(items,st.meas);save();
+ document.body.classList.toggle('new',dm);$('cp').hidden=$('ldw').hidden=demo();$(dm?'mv1':'mv2').append($('move'));accDraw(dm);
+ if(dm){$('dc').close();$('dt').close();hello();CL.draw();return}
+ names();typeW.fill(types(g),t);if(was)typeW.set(t);seg('dept',DEPT,g,v=>{st.g=v;st.type=typeIn(st.type,v);draw();$('dept-'+v).focus({preventScroll:true})});closet(items);CL.draw();
  const taste=st.taste[t]||learn(items,t);
  seg('taste',TASTE,taste,v=>{st.taste[t]=v;draw()});seg('cut',CUTS,st.cut,v=>{st.cut=v;draw()});
- $('fitnow').textContent=`${DEPT.find(d=>d[0]===g)[1]}, גזרה ${CUTS.find(c=>c[0]===st.cut)[1]}`;
+ for(const x of ['taste','cut'])$(x).closest('fieldset').hidden=!!FIXED[t];$('fitnow').textContent=DEPT.find(d=>d[0]===g)[1]+(FIXED[t]?'':`, גזרה ${CUTS.find(c=>c[0]===st.cut)[1]}`);
  const ms=need(t,g);if(!ms.includes(st.axis))st.axis=ms[0];let ax=st.axis;
- const ham=ms.filter(m=>B[m]);if(ham.length&&!B[ax])ax=ham[0];
- $('axis').hidden=ham.length<2;if(ham.length>1)seg('axis',ham.map(m=>[m,'לפי '+THE[m]]),ax,v=>{st.axis=v;draw()});
- $('reset').hidden=!st.taste[t]&&st.cut==='reg';$('hint').hidden=!ham.length||!!st.tip;$('none').innerHTML='';$('brands').hidden=!ham.length||brands;
- if(!ham.length){$('read').innerHTML=$('rows').innerHTML='';$('none').innerHTML=`<p>${TYPES[t][1]==='bot'?`כדי לדעת את המידה כאן צריך קודם מכנסיים${g==='f'?' או חצאית':''}. חולצות לא מלמדות על המותן.`:'עוד אין בגד שמלמד על החזה. חולצה אחת מספיקה כדי להתחיל.'}</p><button class="b" data-add>לבחור מותג ומידה</button><button class="b" data-me>למדוד עם סרט</button>`;other(taste);return}
+ const ham=known(t,g,B);if(ham.length&&!B[ax])ax=ham[0];
+ $('axis').hidden=ham.length<2||!!FIXED[t];if(ham.length>1&&!FIXED[t])seg('axis',ham.map(m=>[m,'לפי '+THE[m]]),ax,v=>{st.axis=v;draw()});
+ $('reset').hidden=!!FIXED[t]||!st.taste[t]&&st.cut==='reg';$('hint').hidden=!ham.length||!!st.tip;$('none').innerHTML='';$('brands').hidden=!ham.length||brands||!!FIXED[t];
+ if(!ham.length){$('read').innerHTML=$('rows').innerHTML='';$('none').innerHTML=`<p>${{bot:`כדי לדעת את המידה כאן צריך קודם מכנסיים${g==='f'?' או חצאית':''}. חולצות לא מלמדות על המותן.`,bra:'כדי לדעת מידת חזייה צריך חזייה אחת שיושבת טוב. אפשר גם למדוד עם סרט: חזה, ומתחת לחזה.',shoe:'כדי לדעת מידת נעליים צריך זוג אחד שיושב טוב. אפשר גם למדוד את אורך כף הרגל.',top:'עוד אין בגד שמלמד על החזה. חולצה אחת מספיקה כדי להתחיל.'}[lacks(t)]}</p><button class="b" data-add>לבחור מותג ומידה</button><button class="b" data-me>למדוד עם סרט</button>`;other(taste);return}
  const mi=ham.reduce((a,m)=>B[m].me?a:Math.min(a,B[m].n),9),bd=ham.some(m=>B[m].bad.length);
- $('read').textContent=mi===9?'המידות יצאו לפי המדידה שלכם.':bd?'יש בגד שלא מסתדר עם השאר. כדאי לבדוק אותו בבגדים שלי.':mi>=3?`המידות יצאו לפי ${mi} בגדים, והדיוק טוב.`:mi===2?'המידות יצאו לפי שני בגדים. עוד בגד ישפר את הדיוק.':'המידות יצאו לפי בגד אחד. עוד בגד ישפר את הדיוק.';
+ $('read').textContent=mi===9?'המידות יצאו לפי המדידה שלכם.':bd?'יש בגד שלא מסתדר עם השאר. כדאי לבדוק אותו ב'+(CL.on?'ארון':'בגדים')+' '+whose()+'.':mi>=3?`המידות יצאו לפי ${mi} בגדים, והדיוק טוב.`:mi===2?'המידות יצאו לפי שני בגדים. עוד בגד ישפר את הדיוק.':'המידות יצאו לפי בגד אחד. עוד בגד ישפר את הדיוק.';
  rows(taste);other(taste)}
 // my garments, in their own window, and the orders on the way, on the main screen
 function closet(items){const all=Object.values(B).flatMap(x=>x.bad),fb=new Set(items.filter(i=>i.fb).map(i=>i.id)),bad=new Set(all.filter(i=>!fb.has(i)));
- $('shelf').innerHTML=items.length?'<ul class="tray">'+items.map(i=>`<li><button class="ln" ${i.own||i.fb?'data-fb':'data-ed'}="${i.id}"><span class="n"><b>${esc(i.b)}</b>${TYPES[i.t][0]}${i.cut==='reg'?'':', '+CUTS.find(c=>c[0]===i.cut)[1]}${i.sit==='reg'?'':', יושב '+SITS.find(c=>c[0]===i.sit)[1]}${bad.has(i.id)?'<br>לא מסתדר עם השאר':''}</span><span class="k">${esc(szl(i.g,i.b,i.k,i.z))}</span></button></li>`).join('')+'</ul>':'<p>עוד אין כאן בגדים.</p>';
- $('meb').textContent=Object.keys(st.meas).length?'המדידות שלי: '+Object.entries(st.meas).map(([m,v])=>MEAS[m]+' '+v).join(', '):'למדוד עם סרט';
- $('ords').innerHTML=st.orders.length?'<h2>הזמנות בדרך</h2><ul class="tray">'+st.orders.map(i=>`<li class="ln"><span class="n"><b>${i.u?`<a href="${esc(i.u)}" target="_blank" rel="noopener">${esc(nm(i.b))}</a>`:esc(nm(i.b))}</b>${TYPES[i.t][0]}, <bdi>${esc(szl(i.g,i.b,i.k,i.z))}</bdi></span><button class="b" data-or="${i.id}">הבגד הגיע</button></li>`).join('')+'</ul>':''}
+ $('shelf').innerHTML=items.length?'<ul class="tray">'+items.map(i=>`<li><button class="ln" ${i.own||i.fb?'data-fb':'data-ed'}="${i.id}"><span class="n"><b>${esc(aer(i.b,i.t))}</b>${TYPES[i.t][0]}${i.cut==='reg'?'':', '+CUTS.find(c=>c[0]===i.cut)[1]}${i.sit==='reg'?'':', יושב '+SITS.find(c=>c[0]===i.sit)[1]}${i.out?'<br>כבר לא בארון, עדיין נחשב':bad.has(i.id)?'<br>לא מסתדר עם השאר':''}</span><span class="k">${esc(szl(i.g,i.b,i.k,i.z))}</span></button></li>`).join('')+'</ul>':'<p>עוד אין כאן בגדים.</p>';
+ $('meb').textContent=Object.keys(st.meas).length?'המדידות '+whose()+': '+Object.entries(st.meas).map(([m,v])=>MEAS[m]+' '+v).join(', '):'למדוד עם סרט';
+ $('ords').innerHTML=st.orders.length?'<h2>הזמנות בדרך</h2><ul class="tray">'+st.orders.map(i=>`<li class="ln"><span class="n"><b>${i.u?`<a href="${esc(i.u)}" target="_blank" rel="noopener">${esc(nm(i.b,i.t))}</a>`:esc(nm(i.b,i.t))}</b>${TYPES[i.t][0]}, <bdi>${esc(szl(i.g,i.b,i.k,i.z))}</bdi></span><button class="b" data-or="${i.id}">הבגד הגיע</button></li>`).join('')+'</ul>':''}
 // shops with a table per product: a photo of the table instead of a size
 const TSHOPS=[['AliExpress','AliExpress'],['Temu','Temu'],['','אתר אחר']];
-function table(b){if(st.oname&&st.oname!==b){tabR=null;st.otxt=$('otxt').value='';$('tmsg').textContent='';$('tcol').innerHTML=''}st.oname=$('oname').value=b;draw();$('dt').showModal()}
-function rows(taste){const t=st.type,g=st.g,open=new Set([...document.querySelectorAll('.row[open]')].map(r=>r.dataset.b));
- const one=b=>{const Bb=local(its(),B,g,b),P=tables(g,b,t).map(k=>pick(g,b,k,t,Bb,taste,st.cut)).filter(Boolean).map(p=>st.taste[t]?p:told(p,its(),g,b,t,st.cut));if(!P.length)return'';
-  const s=D[g][b],p=P[0],lab=x=>szl(g,b,x.k,x.z),al=x=>x.alt?szl(g,b,x.k,x.alt):'',r=s[p.k].find(x=>x.z===p.z),q=r?.[p.m],why=[],E=esc;
+// a table of one product says nothing yet about shoes and bras
+const plain=()=>{if(FIXED[st.type])st.type='tee'};
+function table(b){plain();if(st.oname&&st.oname!==b){tabR=null;st.otxt=$('otxt').value='';$('tmsg').textContent='';$('tcol').innerHTML=''}st.oname=$('oname').value=b;draw();$('dt').showModal()}
+function rows(taste){const t=st.type,g=st.g,fix=!!FIXED[t],open=new Set([...document.querySelectorAll('.row[open]')].map(r=>r.dataset.b));
+ const one=b=>{const Bb=local(its(),B,g,b),P=tables(g,b,t).map(k=>pick(g,b,k,t,Bb,taste,st.cut)).filter(Boolean).map(p=>st.taste[t]&&!fix?p:told(p,its(),g,b,t,st.cut));if(!P.length)return'';
+  const s=D[g][b],p=P[0],from=srcOf(g,b,p.k),lab=x=>szl(g,b,x.k,x.z),al=x=>x.alt?szl(g,b,x.k,x.alt):'',r=s[p.k].find(x=>x.z===p.z),q=r?.[p.m],why=[],E=esc;
   if(p.off)why.push(p.off==='big'?(s.s==='p'?'המידות שלכם מעל המידות שיש לנו מהחנות הזו.':'המידות שלכם גדולות מהטבלה של החנות.'):'המידות שלכם קטנות מהטבלה של החנות.','כדאי לבחור חנות אחרת מהרשימה.');
+  else if(t==='bra')why.push(`${THE.u} שלכם ${rng(Bb.u.lo,Bb.u.hi)} ס"מ, והחזה רחב ממנו בערך ב-${Math.round(Bb.d.v*2)/2} ס"מ.`);
+  else if(t==='shoe'&&q)why.push(`כף הרגל שלכם באורך ${(Math.round(Bb.f.v*10)/10)} ס"מ. ${E(lab(p))} מתאימה ל-${q[0]}.${r.us?` בארה"ב זו מידה ${r.us}.`:''}`);
   else if(q&&Bb[p.m])why.push(`${THE[p.m]} שלכם ${rng(Bb[p.m].lo,Bb[p.m].hi)} ס"מ. ${E(lab(p))} מתאימה ל-${rng(q[0],q[1])}.`);
   if(p.told)why.push(E(`סימנתם שמידה ${szl(g,b,p.k,p.told.z)} מכאן ${p.told.like===1?'יושבת כמו שאתם אוהבים.':p.told.like==='b'?'צמודה מדי, אז הולכים על גדולה יותר.':'רחבה מדי, אז הולכים על קטנה יותר.'}`));
-  if(p.z!==p.base&&!p.told&&!p.off)why.push(E(`לפי הגוף יוצא ${szl(g,b,p.k,p.base)}. ${taste==='over'?'עלינו מידה כי בחרתם אוברסייז.':p.E.z.indexOf(p.z)<p.E.z.indexOf(p.base)?'ירדנו מידה לפי הטעם והגזרה.':'עלינו מידה כי הגזרה צרה.'}`));
+  if(p.sis?.length&&!p.off)why.push(E(`אם ${lab(p)} אזלה, ${p.sis.join(' או ')} קרובה לה: אותו קאפ, והיקף אחר.`));
+  if(p.z!==p.base&&!p.told&&!p.off)why.push(E(fix?p.E.z.indexOf(p.z)<p.E.z.indexOf(p.base)?'ירדנו מידה, כי סימנתם שאתם אוהבים נעל צמודה.':'עלינו מידה, כי סימנתם שאתם אוהבים נעל מרווחת.':`לפי הגוף יוצא ${szl(g,b,p.k,p.base)}. ${taste==='over'?'עלינו מידה כי בחרתם אוברסייז.':p.E.z.indexOf(p.z)<p.E.z.indexOf(p.base)?'ירדנו מידה לפי הטעם והגזרה.':'עלינו מידה כי הגזרה צרה.'}`));
   if(p.split&&new Set(p.split.map(x=>x.z)).size>1)why.push(E(`${p.split.map(x=>`לפי ${THE[x.m]} יוצא ${szl(g,b,p.k,x.z)}`).join(', ')}. בחרנו לפי ${THE[p.m]}, כי קל יותר להצר בגד מאשר להרחיב.`));
   if(p.alt&&!p.off)why.push(E(`גם ${al(p)} יכולה להתאים.${B[p.m].me?'':' עוד בגד או מדידה יכריעו.'}`));
   if(Bb[p.m].sh&&!p.told)why.push(`לפי הבגד שסימנתם מכאן, החנות יוצאת ${Bb[p.m].sh>0?'קטנה':'גדולה'} מהטבלה שלה, והתחשבנו בזה.`);
   if(P[1]&&!P[1].off)why.push(`${P[1].k==='L'?'באותיות':'במספרים'}: <bdi>${E(lab(P[1]))}</bdi>.`);
-  why.push(`${SRC[s.s]}. ${s.n?E(s.n)+' ':''}<a href="${E(s.u)}" target="_blank" rel="noopener">לטבלה של החנות</a>`);
-  return`<li><details class="row" data-b="${E(b)}"${open.has(b)?' open':''}><summary class="ln"><span class="n">${E(nm(b))}</span>${p.off?'<span>אין מידה מתאימה</span>':`${p.alt?`<span>או <bdi>${E(al(p))}</bdi></span>`:''}<span class="k">${E(lab(p))}</span>`}</summary><div class="why">${why.map(x=>`<p>${x}</p>`).join('')}${p.off?'':P.filter(x=>!x.off).flatMap(x=>[x.z,x.alt].filter(Boolean).map(z=>`<button class="b" data-buy="${E(b)}|${x.k}|${E(z)}">הזמנתי <bdi>${E(szl(g,b,x.k,z))}</bdi></button>`)).join('')}${b==='Shein'?'<button class="b" data-tb="Shein">לצלם טבלה</button>':''}</div></details></li>`},all=Object.keys(D[g]),part=(bs,more='')=>{const x=bs.map(one).join('')+more;return x&&`<ul class="tray">${x}</ul>`},rest=all.filter(b=>!ONLINE.includes(b)&&tables(g,b,t).length);
- $('brands').textContent=`להציג עוד ${rest.length} מותגים`;$('brands').hidden=brands||!rest.length;
- $('rows').innerHTML=part(ONLINE.filter(b=>all.includes(b)),TSHOPS.map(([b,l])=>`<li class="ln"><span class="n">${l}</span><button class="b" data-tb="${b}">לצלם טבלה</button></li>`).join(''))+(brands?part(rest):'')}
-function other(taste){retab();const t=st.type,g=st.g,ms=need(t,g).filter(m=>B[m]),m=ms.includes(st.axis)?st.axis:ms[0],o=$('oout'),flat=st.omode==='flat',bodyM=st.omode==='body';
- opts('ttype',types(g),t);
+  why.push(`${SRC[from.s]}. ${from.n?E(from.n)+' ':''}<a href="${E(from.u)}" target="_blank" rel="noopener">לטבלה של החנות</a>`);
+  return`<li><details class="row" data-b="${E(b)}"${open.has(b)?' open':''}><summary class="ln"><span class="n">${E(nm(b,t))}</span>${p.off?'<span>אין מידה מתאימה</span>':`${p.alt?`<span>או <bdi>${E(al(p))}</bdi></span>`:''}<span class="k">${E(lab(p))}</span>`}</summary><div class="why">${why.map(x=>`<p>${x}</p>`).join('')}${p.off?'':P.filter(x=>!x.off).flatMap(x=>[x.z,x.alt].filter(Boolean).map(z=>`<button class="b" data-buy="${E(b)}|${x.k}|${E(z)}">הזמנתי <bdi>${E(szl(g,b,x.k,z))}</bdi></button>`)).join('')}${b==='Shein'?'<button class="b" data-tb="Shein">לצלם טבלה</button>':''}</div></details></li>`},all=Object.keys(D[g]),part=(bs,more='')=>{const x=bs.map(one).join('')+more;return x&&`<ul class="tray">${x}</ul>`},rest=all.filter(b=>!ONLINE.includes(b)&&tables(g,b,t).length);
+ $('brands').textContent=`להציג עוד ${rest.length} מותגים`;$('brands').hidden=brands||fix||!rest.length;
+ $('rows').innerHTML=part(ONLINE.filter(b=>all.includes(b)),(fix?[]:TSHOPS).map(([b,l])=>`<li class="ln"><span class="n">${l}</span><button class="b" data-tb="${b}">לצלם טבלה</button></li>`).join(''))+(brands||fix?part(rest):'')}
+function other(taste){if(FIXED[st.type]){$('oout').innerHTML='';return}retab();const t=st.type,g=st.g,ms=need(t,g).filter(m=>B[m]),m=ms.includes(st.axis)?st.axis:ms[0],o=$('oout'),flat=st.omode==='flat',bodyM=st.omode==='body';
+ opts('ttype',types(g).filter(x=>!FIXED[x[0]]),t);
  seg('omode',[['body','מידות גוף'],['circ','היקף הבגד'],['flat','רוחב הבגד']],tabR?.ask?'':st.omode,v=>{st.omode=v;if(tabR){tabR.ask='';tabR.mode=v}told2();draw()});
  $('olab').textContent=`${TYPES[t][0]}: מידה ואחריה ${flat?'רוחב':'היקף'} ה${m==='h'?'ירכיים':MEAS[m||need(t,g)[0]]} בס"מ`;
  const least=tabR?1:2,R=st.otxt.split('\n').map(l=>{const x=l.trim().replace(/[–—~]/g,'-').match(/^(\S+?)[\s:,\t]+(\d+(?:\.\d+)?)(?:\s*-\s*(\d+(?:\.\d+)?))?/);return x?{z:x[1]==='OneSize'?'מידה אחת':x[1],a:+x[2]*(flat?2:1),b:+(x[3]||x[2])*(flat?2:1)}:null}).filter(Boolean);
@@ -573,18 +870,23 @@ function other(taste){retab();const t=st.type,g=st.g,ms=need(t,g).filter(m=>B[m]
  if(R.length>=least&&(!m||demo())){o.innerHTML=`<p><b>כדי לדעת מה המידה שלכם צריך קודם ${TYPES[t][1]==='bot'?g==='f'?'מכנסיים או חצאית':'מכנסיים':'בגד'} שיושב עליכם טוב.</b> מוסיפים אותו פעם אחת, והטבלה תחושב מיד.</p><button class="b" data-cam>לצלם תווית</button><button class="b" data-add>לבחור מותג ומידה</button>`;return}
  if(!m){o.innerHTML='';return}
  if(R.length<least){o.innerHTML='';return}
- const v=B[m].v;let best,txt,list,own,got;const tw=bodyM?null:twin(its(),t,m,taste,st.cut),mine=!tw&&!bodyM&&its().find(i=>i.t===t&&need(i.t,i.g)[0]===m);
+ const v=B[m].v;let best,txt,list,own,got;const tw=bodyM?null:twin(its(),t,m,taste,st.cut),mine=!tw&&!bodyM&&its().find(i=>!i.out&&i.t===t&&need(i.t,i.g)[0]===m);
  R.sort((x,y)=>x.a-y.a);
  ({best,txt,list,own,got}=fit(R,{t,g,m,v,taste,cut:st.cut,mode:st.omode,tw}));
  o.innerHTML=`<div class="big"><span class="k">${esc(best)}</span><p>${best==='–'?'':best==='מידה אחת'?'<b>אפשר להזמין.</b> ':`<b>להזמין <bdi>${esc(best)}</bdi>.</b> `}${esc(txt)}</p></div><ul class="tray">${list.map(([z,x])=>`<li${z===best?' class="on"':''}><b dir="ltr">${esc(z)}</b><bdi>${esc(String(x).replace(/^[+-]/,'\u200e$&'))}</bdi></li>`).join('')}</ul>${best==='–'||demo()?'':`<button class="b" id="obuy">הזמנתי <bdi>${esc(best)}</bdi></button>`}${mine?`<div><p>אם מודדים פעם אחת את הבגד ${esc((/^[א-ת]/.test(mine.b)?'מ':'מ-')+mine.b)} שכבר יושב עליכם, הטבלה תושווה אליו והמידה תהיה מדויקת יותר.</p><button class="txt" data-wd="${mine.id}">למדוד את הבגד</button></div>`:''}`;
  if($('obuy'))$('obuy').onclick=()=>order({...(came()?.shop===st.oname&&came().u?{u:came().u}:{}),b:st.oname.trim()||'חנות אחרת',k:'L',z:best,own:{[m]:own},...(got&&!bodyM&&realOk({[m]:got})?{real:{[m]:got}}:{})})}
 const LIKE=[['1','כן'],['s','צמוד יותר'],['b','רחב יותר']];
-function order(x){const prev=[...st.orders];st.orders=[...st.orders,{id:'o'+Date.now().toString(36),g:st.g,t:st.type,cut:st.cut,...x}];$('dt').close();$('dl').close();draw();toast('נשמר. כשהבגד מגיע, לוחצים על "הבגד הגיע"',()=>{st.orders=prev;draw()})}
-// orders made in a shop with the browser extension: sync.js hands them over here, and preventDefault tells it they were taken. was: a change of one it gave before
+function order(x){const prev=[...st.orders];st.orders=[...st.orders,{id:'o'+Date.now().toString(36),g:st.g,t:st.type,cut:st.cut,...x,...(FIXED[x.t||st.type]?{cut:'reg'}:{})}];$('dt').close();$('dl').close();draw();toast('נשמר. כשהבגד מגיע, לוחצים על "הבגד הגיע"',()=>{st.orders=prev;draw()})}
+// orders made in a shop with the browser extension: sync.js hands them over here, and preventDefault tells it they were taken. was: a change of one it gave before. p, pn: the person it was ordered for; somebody who was deleted meanwhile gets nothing
 document.addEventListener('mida-orders',e=>{let L;try{L=JSON.parse(e.detail)}catch{}if(!Array.isArray(L))return;fresh();
- for(const o of L){if(o?.gone){st.orders=st.orders.filter(i=>i.id!==o.id);continue}const i=clean({orders:[o]})?.orders[0];if(!i||st.items.some(x=>x.id===i.id))continue;if(st.orders.some(x=>x.id===i.id))st.orders=st.orders.map(x=>x.id===i.id?i:x);else if(!o.was)st.orders=[...st.orders,i]}
+ const all=f=>{st.orders=f(st.orders);st.folk=st.folk.map(p=>({...p,orders:f(p.orders)}))},P=()=>[st,...st.folk];
+ for(const o of L){if(o?.gone){all(Q=>Q.filter(i=>i.id!==o.id));continue}const i=clean({orders:[o]})?.orders[0];if(!i||P().some(p=>p.items.some(x=>x.id===i.id)))continue;if(P().some(p=>p.orders.some(x=>x.id===i.id)))all(Q=>Q.map(x=>x.id===i.id?i:x));else if(!o.was){const L=people(),id=o.pn?(L.find(p=>p.id===o.p)||L.find(p=>p.n===o.pn))?.id:L.some(p=>p.id===o.p)?o.p:st.me;if(id===st.me)st.orders=[...st.orders,i];else st.folk=st.folk.map(p=>p.id===id?{...p,orders:[...p.orders,i]}:p)}}
  e.preventDefault();$('toast').hidden=true;draw()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&fresh()){$('toast').hidden=true;draw()}});
+// two windows side by side: this one takes what the other saved at once, and does not save in return
+addEventListener('storage',e=>{if(e.key===KEY&&fresh()){$('toast').hidden=true;mute=true;try{draw()}finally{mute=false}}});
+// the page moves to the garment that was saved. The chest has a drawer for each, so there the department stays
+const place=o=>{if(!CL.on)st.g=o.g;st.type=typeIn(o.t,st.g)};
 // feedback on a garment that arrived
 let fo=null,ford=false;
 function feed(id){ford=st.orders.some(i=>i.id===id);const i=(ford?st.orders:st.items).find(i=>i.id===id);if(!i)return;fo={sit:'',like:'',...i};if(fo.like===0)fo.like='';
@@ -594,10 +896,12 @@ function feed(id){ford=st.orders.some(i=>i.id===id);const i=(ford?st.orders:st.i
 $('bz').onchange=e=>{[fo.k,fo.z]=e.target.value.split('|')};
 $('fbk').onsubmit=e=>{e.preventDefault();if(!fo.sit||!fo.like){$('berr').textContent=!fo.sit&&!fo.like?'חסרות שתי תשובות: איך הבגד יושב, והאם אוהבים את זה ככה.':!fo.sit?'חסרה תשובה: איך הבגד יושב על הגוף.':'חסרה תשובה: האם אוהבים את זה ככה.';$('berr').hidden=false;return}
  const wd=wget('b',fo,'berr');if(wd===false)return;
- const p=st,{u:_,...o}={...wput(fo,wd),fb:1},t0=st.taste[o.t]||learn(its(),o.t);st={...st,taste:{...st.taste}};
- if(ford){st.orders=st.orders.filter(i=>i.id!==o.id);st.items=[...st.items,o]}else st.items=st.items.map(i=>i.id===o.id?o:i);
- delete st.taste[o.t];st.type=o.t;st.g=o.g;const t1=learn(st.items,o.t);
- $('db').close();draw();toast(t1!==t0?`תודה. הטעם ב${TYPES[o.t][0]} עודכן ל${TASTE.find(x=>x[0]===t1)[1]}`:'תודה. ההמלצות עודכנו',()=>{st=p;draw()})};
+ $('db').close();sat(wput(fo,wd),ford)};
+// how it sits is saved. from: it was on the way until now
+function sat(x,from){const p=st,{u:_,...o}={...x,fb:1},t0=st.taste[o.t]||learn(its(),o.t);st={...st,taste:{...st.taste}};
+ if(from){st.orders=st.orders.filter(i=>i.id!==o.id);st.items=[...st.items,o]}else st.items=st.items.map(i=>i.id===o.id?o:i);
+ delete st.taste[o.t];place(o);const t1=learn(st.items,o.t);
+ draw();toast(t1!==t0?`תודה. הטעם ב${TYPES[o.t][0]} עודכן ל${TASTE.find(x=>x[0]===t1)[1]}`:'תודה. ההמלצות עודכנו',()=>{st=p;draw()})}
 $('brm').onclick=()=>{const p=st;st={...st,orders:st.orders.filter(i=>i.id!==fo.id),items:st.items.filter(i=>i.id!==fo.id)};$('db').close();draw();toast(ford?'ההזמנה הוסרה':'הבגד נמחק',()=>{st=p;draw()})};
 // garment form
 let ed=null,fs=null;
@@ -615,7 +919,7 @@ async function next(){const f=line.shift();if(!f)return;lineAt++;const me=++job;
  tell(ok?(pickT?'קראנו את זה מהתווית. כדאי לוודא שזה נכון.':'קראנו את זה מהתווית. כדאי לוודא, ולבחור מה הבגד.'):r.brand?'זיהינו את המותג. את המידה צריך לבחור.':r.sizes.length?`המידה נראית ${r.sizes[0].z}. את המותג צריך לבחור.`:'לא הצלחנו לקרוא. אפשר לבחור ידנית, או לצלם שוב מקרוב וישר.');
  if(r.brand&&r.sizes.length>1){$('sug').innerHTML='<span>או אולי</span>'+r.sizes.slice(1).map((z,i)=>`<button type="button" data-i="${i+1}" dir="ltr">${esc(z.z)}</button>`).join('');$('sug').onclick=e=>{const b=e.target.closest('[data-i]');if(b){set(r.sizes[+b.dataset.i]);fdraw()}}}}
 // the camera, inside the page: garment types scroll like camera modes, the shutter shows the chosen type
-const ICON={tee:'M8 3 3 6l2 4 3-1v12h8V9l3 1 2-4-5-3c-.6 1.5-2 2.5-4 2.5S8.6 4.5 8 3z',shirt:'M8 3 4 5 2 16l3 .5L7 9v12h10V9l2 7.5 3-.5-2-11-4-2M8 3l2 5 2-1 2 1 2-5M12 7v14M10.5 11h.01M10.5 15h.01',knit:'M8 4 4 6 2 17l3 .5L7 10v8h10v-8l2 7.5 3-.5-2-11-4-2c-1 1.3-2.4 2-4 2s-3-.7-4-2zM7 18v2h10v-2M9.5 18v2M12 18v2M14.5 18v2',fleece:'M8 6 4 8 2 18l3 .5L7 12v9h10v-9l2 6.5 3-.5-2-10-4-2M8 6c0-2.5 1.8-4 4-4s4 1.5 4 4c-1 1.5-2.4 2.5-4 2.5S9 7.5 8 6zM9 15h6l-1 3h-4zM11 8.5v3M13 8.5v3',coat:'M8 3 4 5 2 18l3 .5L6.5 11V22h11V11l1.5 7.5 3-.5-2-13-4-2M8 3l4 8 4-8M12 11v11M7 16h3M14 16h3',pants:'M6 2h12l1 20h-5l-2-12-2 12H5zM6 5h12',jeans:'M6 2h12l1 20h-5l-2-12-2 12H5zM6 5h12M6.2 5c1.8 0 2.8 1 2.8 3M17.8 5c-1.8 0-2.8 1-2.8 3M12 5v4',dress:'M9 2v3c0 1.3-1 2-1 3l2 2-6 12h16l-6-12 2-2c0-1-1-1.7-1-3V2M9 5c1 1.3 5 1.3 6 0M10 10h4',skirt:'M7 3h10v3H7zM7 6 3 19c5 2 13 2 18 0L17 6',top:'M8 2v2c0 2.5-2 3.5-2 6v11h12V10c0-2.5-2-3.5-2-6V2M8 4c1.5 3 6.5 3 8 0',leggings:'M7 2h10l-1 20h-3l-1-13-1 13H8zM7 4.5h10',overall:'M6 11h12l1 11h-5l-2-7-2 7H5zM8 11V5h8v6M8 5 7 2M16 5l1-3M10 7h4v2h-4z'};
+const ICON={tee:'M8 3 3 6l2 4 3-1v12h8V9l3 1 2-4-5-3c-.6 1.5-2 2.5-4 2.5S8.6 4.5 8 3z',shirt:'M8 3 4 5 2 16l3 .5L7 9v12h10V9l2 7.5 3-.5-2-11-4-2M8 3l2 5 2-1 2 1 2-5M12 7v14M10.5 11h.01M10.5 15h.01',knit:'M8 4 4 6 2 17l3 .5L7 10v8h10v-8l2 7.5 3-.5-2-11-4-2c-1 1.3-2.4 2-4 2s-3-.7-4-2zM7 18v2h10v-2M9.5 18v2M12 18v2M14.5 18v2',fleece:'M8 6 4 8 2 18l3 .5L7 12v9h10v-9l2 6.5 3-.5-2-10-4-2M8 6c0-2.5 1.8-4 4-4s4 1.5 4 4c-1 1.5-2.4 2.5-4 2.5S9 7.5 8 6zM9 15h6l-1 3h-4zM11 8.5v3M13 8.5v3',coat:'M8 3 4 5 2 18l3 .5L6.5 11V22h11V11l1.5 7.5 3-.5-2-13-4-2M8 3l4 8 4-8M12 11v11M7 16h3M14 16h3',pants:'M6 2h12l1 20h-5l-2-12-2 12H5zM6 5h12',jeans:'M6 2h12l1 20h-5l-2-12-2 12H5zM6 5h12M6.2 5c1.8 0 2.8 1 2.8 3M17.8 5c-1.8 0-2.8 1-2.8 3M12 5v4',dress:'M9 2v3c0 1.3-1 2-1 3l2 2-6 12h16l-6-12 2-2c0-1-1-1.7-1-3V2M9 5c1 1.3 5 1.3 6 0M10 10h4',skirt:'M7 3h10v3H7zM7 6 3 19c5 2 13 2 18 0L17 6',top:'M8 2v2c0 2.5-2 3.5-2 6v11h12V10c0-2.5-2-3.5-2-6V2M8 4c1.5 3 6.5 3 8 0',leggings:'M7 2h10l-1 20h-3l-1-13-1 13H8zM7 4.5h10',overall:'M6 11h12l1 11h-5l-2-7-2 7H5zM8 11V5h8v6M8 5 7 2M16 5l1-3M10 7h4v2h-4z',shorts:'M6 4h12l2 13h-7l-1-6-1 6H4zM6 7h12',sweats:'M7 2h10l1 17h-5l-1-11-1 11H6zM7 5h10M12 5l-1 3M12 5l1 3M6 19v3h5v-3M13 19v3h5v-3',trunks:'M6 4h12l2 13h-7l-1-6-1 6H4zM6 7h12M12 7l-1.500 4M12 7l1.500 4M5 14c1-1 2 1 3 0s2 1 3 0',swim:'M8 2v4c0 2-1 3-1 5s1 3 0 6c2 0 4 2 4 5h2c0-3 2-5 4-5-1-3 0-4 0-6s-1-3-1-5V2M8 5c1 4 7 4 8 0'};
 const ico=t=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ICON[t]}"/></svg>`;
 // a wheel of garment types. The list stands there many times over, and when it stops it moves unseen to the same place in the middle copy.
 // pass: called for each type that goes through the middle. pick: called once, for the one chosen
@@ -652,16 +956,19 @@ let pickT=null,stream=null,sx=null;
 function setT(t){pickT=t;$('shut').innerHTML=ico(t);$('shut').setAttribute('aria-label','לצלם תווית של '+TYPES[t][0])}
 const modes=wheel('modes',setT,setT);
 function stopCam(){stream?.getTracks().forEach(t=>t.stop());stream=null;$('cv').srcObject=null}
-async function shoot(t=st.type){const ts=typesOf(st.g);pickT=ts.includes(t)?t:ts[0];
- $('dcam').classList.remove('off');$('gal').textContent='מהגלריה';$('aim').textContent='בוחרים בגד ומצלמים את התווית מקרוב';$('shut').style.visibility='hidden';$('dcam').showModal();setT(pickT);modes.fill(types(st.g),pickT);modes.set(pickT);openCam()}
+const cams=g=>types(g).filter(x=>!FIXED[x[0]]);
+// a computer has no gallery
+const GAL=()=>CL.on?'מהמחשב':'מהגלריה';
+async function shoot(t=st.type){const ts=cams(st.g).map(x=>x[0]);pickT=ts.includes(t)?t:ts[0];
+ $('dcam').classList.remove('off');$('gal').textContent=GAL();$('aim').textContent='בוחרים בגד ומצלמים את התווית מקרוב';$('shut').style.visibility='hidden';$('dcam').showModal();setT(pickT);modes.fill(cams(st.g),pickT);modes.set(pickT);openCam()}
 // again: the person pressed "לנסות שוב". The no-camera state stays until the camera really opens
 async function openCam(again){const d=$('dcam');$('camsg').textContent='פותחים את המצלמה';$('again').disabled=true;
  try{const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}},audio:false});if(!d.open){s.getTracks().forEach(t=>t.stop());return}
-  if(again){d.classList.remove('off');$('gal').textContent='מהגלריה';$('aim').textContent='בוחרים בגד ומצלמים את התווית מקרוב';modes.set(pickT)}
+  if(again){d.classList.remove('off');$('gal').textContent=GAL();$('aim').textContent='בוחרים בגד ומצלמים את התווית מקרוב';modes.set(pickT)}
   stream=s;$('cv').srcObject=s;await $('cv').play().catch(()=>{});$('camsg').textContent='';$('shut').style.visibility=''}
- catch(e){if(!d.open)return;d.classList.add('off');$('gal').textContent='לבחור תמונה מהגלריה';$('aim').textContent='בוחרים בגד ואז תמונה של התווית';
+ catch(e){if(!d.open)return;d.classList.add('off');$('gal').textContent='לבחור תמונה '+GAL();$('aim').textContent='בוחרים בגד ואז תמונה של התווית';
   const n=e?.name;$('again').hidden=n!=='NotAllowedError'&&n!=='NotReadableError';modes.set(pickT);
-  $('camsg').textContent=n==='NotAllowedError'?(again?'עדיין אין הרשאה למצלמה.':'המצלמה לא נפתחה, כי הדפדפן לא קיבל הרשאה.')+' אפשר לאשר מצלמה בהגדרות הדפדפן, או לבחור תמונה מהגלריה.':n==='NotReadableError'?'המצלמה לא נפתחה, אולי כי אפליקציה אחרת משתמשת בה. אפשר לסגור אותה ולנסות שוב, או לבחור תמונה מהגלריה.':'לא מצאנו מצלמה במכשיר הזה. אפשר לבחור תמונה מהגלריה.'}
+  $('camsg').textContent=n==='NotAllowedError'?(again?'עדיין אין הרשאה למצלמה.':'המצלמה לא נפתחה, כי הדפדפן לא קיבל הרשאה.')+' אפשר לאשר מצלמה בהגדרות הדפדפן, או לבחור תמונה '+GAL()+'.':n==='NotReadableError'?'המצלמה לא נפתחה, אולי כי אפליקציה אחרת משתמשת בה. אפשר לסגור אותה ולנסות שוב, או לבחור תמונה '+GAL()+'.':'לא מצאנו מצלמה במכשיר הזה. אפשר לבחור תמונה '+GAL()+'.'}
  finally{$('again').disabled=false}}
 $('again').onclick=()=>openCam(true);
 $('dcam').addEventListener('close',stopCam);
@@ -682,46 +989,61 @@ function told2(){if(!tabR)return;const{T,sel,ask,ax,inch}=tabR,lost=sel<0?[]:T.r
 $('tcol').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;tabR.sel=+b.dataset.i;tabR.ask=tabR.T.rows.some(r=>r.n[tabR.sel]?.[1]>r.n[tabR.sel]?.[0])?'':'mode';fillT();draw()};
 $('ttype').onchange=e=>{st.type=e.target.value;if(TYPES[st.type][1]==='dress')st.axis='c';draw()};
 $('tcam').onchange=e=>{const f=[...e.target.files];e.target.value='';shots(f)};
-async function shots(f){f=f.slice(0,6);if(!f.length)return;tabR=null;st.otxt=$('otxt').value='';$('tcol').innerHTML='';draw();if(!$('dt').open)$('dt').showModal();const m=$('tmsg'),L=[];
+async function shots(f){f=f.slice(0,6);if(!f.length)return;plain();tabR=null;st.otxt=$('otxt').value='';$('tcol').innerHTML='';draw();if(!$('dt').open)$('dt').showModal();const m=$('tmsg'),L=[];
  try{for(const[i,x]of f.entries())L.push(await readTable(x,s=>m.textContent=s+(f.length>1?` (${i+1} מתוך ${f.length})`:'')))}catch{m.textContent='הסורק לא נפתח במכשיר הזה. אפשר להקליד את המספרים.';$('ofix').open=true;return}
  const T=joinTables(L);if(!T){m.textContent='לא מצאנו טבלת מידות בתמונה. כדאי לוודא שכל הטבלה נראית בצילום, עם שמות המידות, ולצלם שוב. אפשר גם להקליד.';return}
  tabR={T};draw()}
 // the width of the garment itself: asked lying flat, kept as the way around
 const FLAT={c:[35,85,'רוחב הבגד כשהוא מונח, בס"מ','מניחים את הבגד סגור על שולחן ומודדים מבית שחי לבית שחי.'],w:[20,70,'רוחב המותן כשהבגד מונח, בס"מ','מניחים את הבגד סגור על שולחן ומודדים את המותן מצד לצד.']},wm=i=>need(i.t,i.g)[0];
-function wset(p,i){const m=wm(i);$(p+'wl').textContent=FLAT[m][2];$(p+'wh').textContent=FLAT[m][3];$(p+'w').value=i.real?.[m]?Math.round(i.real[m]*5)/10:''}
+function wset(p,i){const m=wm(i);$(p+'w').closest('.wide').hidden=!FLAT[m];if(!FLAT[m]){$(p+'w').value='';return}$(p+'wl').textContent=FLAT[m][2];$(p+'wh').textContent=FLAT[m][3];$(p+'w').value=i.real?.[m]?Math.round(i.real[m]*5)/10:''}
 // undefined: nothing written. false: written and not possible, and the message says why
-function wget(p,i,err){const m=wm(i),s=$(p+'w').value.trim().replace(',','.');if(!s)return undefined;const v=+s,[a,b]=FLAT[m];if(v>=a&&v<=b)return{...i.real,[m]:v*2};
+function wget(p,i,err){const m=wm(i),s=$(p+'w').value.trim().replace(',','.');if(!s||!FLAT[m])return undefined;const v=+s,[a,b]=FLAT[m];if(v>=a&&v<=b)return{...i.real,[m]:v*2};
  $(err).textContent=v>b&&v<=b*2?`${n0(v)} ס"מ נראה כמו היקף. צריך את הרוחב כשהבגד מונח, מצד לצד.`:`רוחב הבגד: צריך מספר בסנטימטרים, בין ${a} ל-${b}.`;$(err).hidden=false;$(p+'w').focus();return false}
 const wput=(i,r)=>{const o={...i};if(r)o.real=r;else if(o.real){const{[wm(i)]:_,...x}=o.real;if(Object.keys(x).length)o.real=x;else delete o.real}return o};
-function form(i){ed=i?.id||null;fs={g:st.g,t:st.type,b:'',z:'',k:'',cut:'reg',sit:'reg',like:1,...i};$('fdel').hidden=!i;$('fcam').hidden=!!i;$('fme').hidden=!!i||!document.body.classList.contains('new');$('dh').textContent=i?'עריכת בגד':'בגד שיש לי';$('ferr').hidden=true;fs.oth=!!i&&!i.own&&!charted(i);$('fob').value=fs.oth?fs.b:'';$('foz').value=fs.oth?fs.z:'';wset('f',fs);$('fmore').open=!!i&&!fs.oth&&(fs.cut!=='reg'||fs.sit!=='reg'||fs.like!==1||fs.g!==st.g);fdraw();$('dg').showModal();ftW.set(fs.t)}
+function form(i){ed=i?.id||null;fs={g:st.g,t:st.type,b:'',z:'',k:'',cut:'reg',sit:'reg',like:1,...i};$('fdel').hidden=!i;$('fcam').hidden=!!i;$('fme').hidden=!!i||!document.body.classList.contains('new');$('dh').textContent=i?'עריכת בגד':many()?'בגד שיש '+to():'בגד שיש לי';$('ferr').hidden=true;fs.oth=!!i&&!i.own&&!charted(i);$('fob').value=fs.oth?fs.b:'';$('foz').value=fs.oth?fs.z:'';wset('f',fs);$('fmore').open=!!i&&!fs.oth&&(fs.cut!=='reg'||fs.sit!=='reg'||fs.like!==1||fs.g!==st.g);fdraw();$('dg').showModal();ftW.set(fs.t)}
 const typeW=wheel('type',t=>{st.type=t;if(TYPES[t][1]==='dress')st.axis='c';draw()});
 // it counts when the wheel stops, so passing a type does not clear the brand
 const ftW=wheel('ftype',t=>{fs.t=t;fdraw()});
-function fdraw(){if(!typesOf(fs.g).includes(fs.t))fs.t='tee';
+function fdraw(){fs.t=typeIn(fs.t,fs.g);const fix=!!FIXED[fs.t];if(fix)fs.cut='reg';$('fcut').closest('fieldset').hidden=fix;$('fcam').style.display=fix?'none':'';$('fozl').textContent=fix?'מידה אירופית':'מידה בתווית';
  seg('fdept',DEPT,fs.g,v=>{fs.g=v;fs.z='';fdraw()});ftW.fill(types(fs.g),fs.t);
  const bs=Object.keys(D[fs.g]).filter(b=>tables(fs.g,b,fs.t).length);if(!fs.oth&&!bs.includes(fs.b)){fs.b='';fs.z=''}
- $('fb').innerHTML='<option value="">בחירה</option>'+bs.map(b=>`<option${b===fs.b?' selected':''}>${esc(b)}</option>`).join('')+`<option value="+"${fs.oth?' selected':''}>מותג אחר</option>`;$('foth').hidden=!fs.oth;$('fz').closest('label').hidden=fs.oth;$('fb').closest('.pair').classList.toggle('one',!!fs.oth);if($('fwb').parentElement!==(fs.oth?$('foth'):$('fmore').lastElementChild))(fs.oth?$('foth'):$('fmore').lastElementChild).append($('fwb'));{const w=$('fw').value,was=$('fwl').textContent;wset('f',fs);if(w&&was===$('fwl').textContent)$('fw').value=w}
+ $('fb').innerHTML='<option value="">בחירה</option>'+bs.map(b=>`<option value="${esc(b)}"${b===fs.b?' selected':''}>${esc(aer(b,fs.t))}</option>`).join('')+`<option value="+"${fs.oth?' selected':''}>מותג אחר</option>`;$('foth').hidden=!fs.oth;$('fz').closest('label').hidden=fs.oth;$('fb').closest('.pair').classList.toggle('one',!!fs.oth);if($('fwb').parentElement!==(fs.oth?$('foth'):$('fmore').lastElementChild))(fs.oth?$('foth'):$('fmore').lastElementChild).append($('fwb'));{const w=$('fw').value,was=$('fwl').textContent;wset('f',fs);if(w&&was===$('fwl').textContent)$('fw').value=w}
  const ks=fs.oth?[]:fs.b?tables(fs.g,fs.b,fs.t):[];if(!fs.oth&&!ks.some(k=>k===fs.k&&D[fs.g][fs.b][k].some(r=>r.z===fs.z)))fs.z='';
  $('fz').disabled=!fs.b;$('fz').innerHTML=`<option value="">${fs.b?'בחירה':'קודם מותג'}</option>`+ks.map(k=>{const op=D[fs.g][fs.b][k].filter(r=>need(fs.t,fs.g).some(m=>r[m])).map(r=>`<option value="${k}|${r.z}"${k===fs.k&&r.z===fs.z?' selected':''}>${esc(szl(fs.g,fs.b,k,r.z))}</option>`).join('');return ks.length>1?`<optgroup label="${k==='L'?'אותיות':'מספרים'}">${op}</optgroup>`:op}).join('');
  seg('fcut',CUTS,fs.cut,v=>{fs.cut=v;fnow()});seg('fsit',SITS,fs.sit,v=>{fs.sit=v;fnow()});seg('flike',LIKE,String(fs.like||1),v=>{fs.like=v==='1'?1:v;fnow()});fnow();snap()}
-function fnow(){$('fnow').textContent=`יושב ${SITS.find(c=>c[0]===fs.sit)[1]}, גזרה ${fs.cut==='reg'?'רגילה':CUTS.find(c=>c[0]===fs.cut)[1]}${fs.like==='s'||fs.like==='b'?', ועדיף '+LIKE.find(l=>l[0]===fs.like)[1]:''}${fs.g===st.g?'':', ממחלקת '+DEPT.find(d=>d[0]===fs.g)[1]}`}
+function fnow(){$('fnow').textContent=`יושב ${SITS.find(c=>c[0]===fs.sit)[1]}${FIXED[fs.t]?'':`, גזרה ${fs.cut==='reg'?'רגילה':CUTS.find(c=>c[0]===fs.cut)[1]}`}${fs.like==='s'||fs.like==='b'?', ועדיף '+LIKE.find(l=>l[0]===fs.like)[1]:''}${fs.g===st.g?'':', ממחלקת '+DEPT.find(d=>d[0]===fs.g)[1]}`}
 $('fme').onclick=()=>{$('dg').close();me()};$('fcam').onclick=()=>{const t=fs.t;$('dg').close();shoot(t)};
 // the line hides once open, so the keyboard moves on to the first choice
 $('fmore').querySelector('summary').onclick=()=>setTimeout(()=>$('fcut-'+fs.cut).focus({preventScroll:true}));
 $('fb').onchange=e=>{$('ferr').hidden=true;fs.oth=e.target.value==='+';fs.b=fs.oth?'':e.target.value;if(fs.oth)setTimeout(()=>$('fob').focus());fs.z='';fdraw()};$('fz').onchange=e=>{$('ferr').hidden=true;[fs.k,fs.z]=e.target.value.split('|');fs.z??='';snap()};
-$('fg').onsubmit=e=>{e.preventDefault();ftW.stop();const oth=fs.oth;if(oth){fs.b=$('fob').value.trim();fs.z=$('foz').value.trim();fs.k='L';if(!fs.b||!fs.z||!$('fw').value.trim()){$('ferr').textContent=!fs.b?'חסר שם המותג.':!fs.z?'חסרה המידה שכתובה בתווית.':'חסר רוחב הבגד. למותג הזה אין לנו טבלה, ולכן צריך למדוד את הבגד עצמו.';$('ferr').hidden=false;$(!fs.b?'fob':!fs.z?'foz':'fw').focus();return}}
+$('fg').onsubmit=e=>{e.preventDefault();ftW.stop();const oth=fs.oth;if(oth){fs.b=$('fob').value.trim();fs.z=$('foz').value.trim();fs.k='L';const fix=FIXED[fs.t];if(fix&&fs.b&&fs.z&&!std(fs.t,fs.z)){$('ferr').textContent=fs.t==='bra'?'צריך מידה כמו 75B, עם מספר ואות.':'צריך מידה אירופית, בין 34 ל-51.';$('ferr').hidden=false;$('foz').focus();return}if(!fs.b||!fs.z||!fix&&!$('fw').value.trim()){$('ferr').textContent=!fs.b?'חסר שם המותג.':!fs.z?'חסרה המידה שכתובה בתווית.':'חסר רוחב הבגד. למותג הזה אין לנו טבלה, ולכן צריך למדוד את הבגד עצמו.';$('ferr').hidden=false;$(!fs.b?'fob':!fs.z?'foz':'fw').focus();return}}
  const wd=wget('f',fs,'ferr');if(wd===false)return;
  if(!fs.b||!fs.z){$('ferr').textContent=!fs.b?'חסר המותג. בוחרים אותו מהרשימה, ואז את המידה.':'חסרה המידה. בוחרים את מה שכתוב בתווית.';$('ferr').hidden=false;$(fs.b?'fz':'fb').focus();return}
- const prev=[...st.items],{oth:_,...o}=wput(fs,wd);const more=line.length;if(ed)st.items=st.items.map(i=>i.id===ed?{...o,id:ed}:i);else{o.id='g'+Date.now().toString(36);st.items=[...st.items,o];st.type=o.t;st.g=o.g}
+ const prev=[...st.items],{oth:_,...o}=wput(fs,wd);const more=line.length;if(ed)st.items=st.items.map(i=>i.id===ed?{...o,id:ed}:i);else{o.id='g'+Date.now().toString(36);st.items=[...st.items,o];place(o)}
  const rest=line;line=[];$('dg').close();draw();toast(ed?'הבגד עודכן':'הבגד נוסף',()=>{st.items=prev;draw()});if(more){line=rest;next()}};
 $('fdel').onclick=()=>{const prev=[...st.items];st.items=st.items.filter(i=>i.id!==ed);$('dg').close();draw();toast('הבגד נמחק',()=>{st.items=prev;draw()})};
-const MI={c:'mc',w:'mw',h:'mh2'};
-function me(){for(const m in MI)$(MI[m]).value=st.meas[m]??'';$('merr').hidden=true;$('dm').showModal()}
-$('fm').onsubmit=e=>{e.preventDefault();const r={};for(const m in MI){const s=$(MI[m]).value.trim().replace(',','.');if(!s)continue;const v=+s;if(!(v>=45&&v<=175)){$('merr').textContent=`${MEAS[m]}: צריך מספר בסנטימטרים, בין 45 ל-175.`;$('merr').hidden=false;$(MI[m]).focus();return}r[m]=v}
+// a person more, another name, or taking somebody away
+let pe=null;function person(k){const solo=!many();pe={k,g:''};const dep=k==='edit'&&CL.on;$('ph').textContent={new:'להוסיף אדם',edit:dep?solo?'לשנות מחלקה':'לשנות שם או מחלקה':'לשנות שם',del:`למחוק את ${who()}?`}[k];$('pmf').hidden=!(k==='new'&&solo&&!st.n);$('pgf').hidden=k!=='new'&&!dep;$('pnf').hidden=k==='del'||dep&&solo;if(dep)pe.g=st.g;$('pgl').textContent=solo&&!st.n?'המחלקה של האדם הנוסף':'מחלקה';$('pdel').textContent='למחוק את '+who();$('pm').value='';$('pn').value=k==='edit'?st.n:'';$('pnl').textContent=k==='new'&&solo&&!st.n?'השם של האדם הנוסף':'שם';
+ const c=st.items.length,o=st.orders.length,s=Object.keys(st.meas).length,has=[c&&(c===1?'בגד אחד':c===2?'שני בגדים':c+' בגדים'),o&&(o===1?'הזמנה אחת':o===2?'שתי הזמנות':o+' הזמנות'),s&&'המדידות'].filter(Boolean);
+ $('pp').textContent=k==='new'?'לכל אחד יש בגדים, הזמנות ומדידות משלו. כל מי שמשתמש בדפדפן הזה יכול לראות את של כולם.':k==='del'?(has.length?`${has.length>1?has.slice(0,-1).join(', ')+' ו'+(/^[א-ת]/.test(has.at(-1))?'':'-')+has.at(-1):has[0]} של ${who()} יימחקו. `:`אין כאן בגדים של ${who()}. `)+'אצל האחרים לא ישתנה כלום.':'';
+ seg('pg',DEPT,pe.g,v=>{pe.g=v;$('perr').hidden=true});$('perr').hidden=true;$('pgo').textContent={new:'להוסיף',edit:dep?'לשמור':'לשמור את השם',del:'למחוק'}[k];$('pdel').hidden=k!=='edit'||solo;if(!$('dp').open)$('dp').showModal();if(k==='del')$('pno').focus();else $($('pnf').hidden?'pg-'+pe.g:$('pmf').hidden?'pn':'pm').focus()}
+$('pnew').onclick=()=>person('new');$('ped').onclick=()=>person('edit');$('pdel').onclick=()=>person('del');
+$('fp').onsubmit=e=>{e.preventDefault();const{k,g}=pe,n=nameOf($('pn').value),m=nameOf($('pm').value),err=(t,f)=>{$('perr').textContent=t;$('perr').hidden=false;$(f)?.focus()},prev=st;
+ if(k==='del'){const[p,...r]=people().filter(x=>x.id!==st.me),gone=who(),{id,...d}=p;st={...st,...d,me:id,folk:r};st.type=typeIn(st.type,st.g);$('dp').close();draw();typeW.set(st.type);toast(`${gone}: הכול נמחק`,()=>{st=prev;draw();typeW.set(st.type)});return}
+ if(!$('pmf').hidden&&!m)return err('חסר השם שלך.','pm');if(!n&&!$('pnf').hidden)return err('חסר שם.','pn');
+ if([...(k==='edit'?st.folk:people()).map(p=>p.n),...($('pmf').hidden?[]:[m])].includes(n)&&n)return err(`השם ${n} כבר קיים. בוחרים שם אחר.`,'pn');
+ if(k==='edit'){const d=g||st.g;st={...st,n:$('pnf').hidden?st.n:n,g:d,type:typeIn(st.type,d)};$('dp').close();draw();toast($('pgf').hidden?'השם נשמר':'נשמר',()=>{st=prev;draw()});return}
+ if(!g)return err('חסרה מחלקה: גברים או נשים.','pg-m');if(st.folk.length>11)return err('אפשר להוסיף עד 12 אנשים.');
+ const id='p'+Date.now().toString(36);st=swap({...st,n:$('pmf').hidden?st.n:m},{id,n,g,items:[],orders:[],meas:{},taste:{}});$('dp').close();draw();typeW.set(st.type);scrollTo(0,0);toast('נשמר. עכשיו מוסיפים בגד '+to(),()=>{st=prev;draw();typeW.set(st.type)})};
+const MI={c:'mc',w:'mw',h:'mh2',u:'mu',f:'mf'};
+function me(){$('mub').hidden=st.g!=='f';$('mfb').hidden=WAIT.includes('shoe');for(const m in MI)$(MI[m]).value=st.meas[m]??'';$('merr').hidden=true;$('dm').showModal()}
+$('fm').onsubmit=e=>{e.preventDefault();const r={};for(const m in MI){const s=$(MI[m]).value.trim().replace(',','.');if(!s)continue;const v=+s;if(!tapeOk(m,v)){$('merr').textContent=`${MEAS[m]}: צריך מספר בסנטימטרים, בין ${M9[m].a} ל-${M9[m].z}.`;$('merr').hidden=false;$(MI[m]).focus();return}r[m]=v}
  const prev=st.meas;st.meas=r;$('dm').close();draw();toast('המדידה נשמרה',()=>{st.meas=prev;draw()})};
 document.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 document.querySelectorAll('dialog').forEach(d=>{d.addEventListener('close',()=>{if(d.id==='dg'&&!d.open){job++;unpic()}if(d.contains($('toast')))document.body.append($('toast'));snap()});d.onclick=e=>{if(e.target===d)d.close()}});
-document.addEventListener('click',e=>{const b=e.target.closest('[data-dlg],[data-add],[data-ed],[data-me],[data-or],[data-fb],[data-buy],[data-tb],[data-wd],[data-cam],#start');if(!b)return;if('wd' in b.dataset){const i=st.items.find(i=>i.id===b.dataset.wd);if(i.own||i.fb){feed(i.id);$('bw').focus()}else{form(i);if(!fs.oth)$('fmore').open=true;$('fw').focus()}return}if('tb' in b.dataset)table(b.dataset.tb);else if(b.dataset.dlg)$(b.dataset.dlg).showModal();else if('cam' in b.dataset||b.id==='start')shoot();else if('me' in b.dataset)me();else if(b.dataset.or||b.dataset.fb)feed(b.dataset.or||b.dataset.fb);else if(b.dataset.buy){const[n,k,z]=b.dataset.buy.split('|');order({b:n,k,z})}else if(b.dataset.ed)form(st.items.find(i=>i.id===b.dataset.ed));else form()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-dlg],[data-add],[data-ed],[data-me],[data-or],[data-fb],[data-buy],[data-tb],[data-wd],[data-cam],#start');if(!b)return;if('wd' in b.dataset){const i=st.items.find(i=>i.id===b.dataset.wd);if(i.own||i.fb){feed(i.id);$('bw').focus()}else{form(i);if(!fs.oth)$('fmore').open=true;$('fw').focus()}return}if('tb' in b.dataset)table(b.dataset.tb);else if(b.dataset.dlg)$(b.dataset.dlg).showModal();else if('cam' in b.dataset||b.id==='start')shoot();else if('me' in b.dataset)me();else if(b.dataset.or||b.dataset.fb)feed(b.dataset.or||b.dataset.fb);else if(b.dataset.buy){const[n,k,z]=b.dataset.buy.split('|');order({b:n,k,z})}else if(b.dataset.ed)form(st.items.find(i=>i.id===b.dataset.ed));else if(CL.on)CL.add();else form()});
+// the extension says that it is here, so it is not offered
+document.addEventListener('mida-here',()=>{if(CL.on)draw()});
 let tm;function toast(s,undo){const t=$('toast');([...document.querySelectorAll('dialog[open]')].pop()||document.body).append(t);t.firstElementChild.textContent=s;t.hidden=false;t.lastElementChild.hidden=!undo;t.lastElementChild.onclick=()=>{undo();t.hidden=true};clearTimeout(tm);tm=setTimeout(()=>t.hidden=true,7000)}
 $('otxt').value=st.otxt;$('oname').value=st.oname;$('oname').oninput=e=>{st.oname=e.target.value;save()};$('otxt').oninput=e=>{tabR=null;$('tmsg').textContent='';$('tcol').innerHTML='';st.otxt=e.target.value;draw()};
 $('cp').onclick=async()=>{const c=btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify({g:st.g,items:st.items.map(({id,...i})=>i),orders:st.orders.map(({id,...i})=>i),meas:st.meas,taste:st.taste}))));try{await navigator.clipboard.writeText(c);$('cmsg').textContent='הקוד הועתק.'}catch{$('code').value=c;$('code').select();$('cmsg').textContent='לא הצלחנו להעתיק. הקוד נמצא בשדה, אפשר להעתיק ממנו.'}};
@@ -734,20 +1056,21 @@ const LINK='mida.link',came=()=>{try{const c=JSON.parse(localStorage.getItem(LIN
 function readLink(s){const m=s.match(/https?:\/\/[^\s"'<>]+/i),words=clear(s.replace(/https?:\/\/\S+/gi,' '));let U=null;try{U=m&&new URL(m[0])}catch{}if(!U&&!kindOf(words).t)return null;
  let path='';try{path=U?decodeURIComponent(U.pathname):''}catch{path=U.pathname}const parts=path.split('/').filter(Boolean).map(p=>clear(p.replace(/[-_+.]/g,' '))),slug=parts.join(' '),host=U?.hostname||'',shop=U?shopName(host):'',all=words+' '+slug;
  const starts=x=>Object.keys(BRANDS).find(b=>{const r=new RegExp(BRANDS[b].source.replace(/^\^/,'^(?:').replace(/\$$/,')(?![\\p{L}\\d])'),'iu');return r.test(x)}),b=TABLES.includes(shop)?'':OWN.find(o=>o[1].test(host))?.[0]||[words.replace(/^[^:]{0,40}:\s*/,''),words,...parts].map(starts).find(Boolean)||'',id=U?.searchParams.get('goods_id');
- return{b,shop:TABLES.includes(shop)?shop:b||shop,t:kindOf(words).t||kindOf(slug).t,g:genderOf(words,path)||st.g,cut:cutOf(all),u:U?.protocol==='https:'?U.origin+U.pathname+(id?'?goods_id='+encodeURIComponent(id):''):''}}
+ return{b,shop:TABLES.includes(shop)?shop:b||shop,...(()=>{const w=kindOf(words),k=w.t?w:kindOf(slug),g=genderOf(words,path)||k.g||st.g;return{t:sea(k.t,g),g}})(),cut:cutOf(all),u:U?.protocol==='https:'?U.origin+U.pathname+(id?'?goods_id='+encodeURIComponent(id):''):''}}
 const early=()=>{if(!demo())return false;toast('קודם מוסיפים בגד אחד שיושב טוב, ואז מדביקים או משתפים שוב.');return true};
 function gotText(s){if(early())return;const l=readLink(s);if(!l){ask('לא מצאנו כאן קישור לבגד. בחנות לוחצים על "שיתוף", מעתיקים את הקישור וחוזרים לכאן.');return}lk=l;try{localStorage.setItem(LINK,JSON.stringify({shop:l.shop,u:l.u,at:Date.now()}))}catch{}
- if(TABLES.includes(l.shop)){toTable(`ב-${l.shop} לכל בגד יש טבלה משלו, והיא לא מגיעה עם הקישור. מצלמים מסך של טבלת המידות ומביאים אותו לכאן.`);return}ask('')}
+ if(WAIT.includes(l.t)){ask('לנעליים ולבגדי ים עדיין אין כאן מידות. אפשר להדביק קישור לבגד אחר.');return}
+ if(TABLES.includes(l.shop)&&FIXED[l.t]){ask(`ב-${l.shop} לכל מוצר יש טבלה משלו, ולנעליים ולחזיות אנחנו עוד לא יודעים לקרוא אותה.`);return}if(TABLES.includes(l.shop)){toTable(`ב-${l.shop} לכל בגד יש טבלה משלו, והיא לא מגיעה עם הקישור. מצלמים מסך של טבלת המידות ומביאים אותו לכאן.`);return}ask('')}
 function gotPics(f){if(early())return;const c=came();if($('dl').open)$('dl').close();if(!$('dt').open){st.oname=$('oname').value=c?c.shop:''}shots(f)}
 function toTable(say){const l=lk||{};if(typesOf(l.g||st.g).includes(l.t||st.type)){st.g=l.g||st.g;if(l.t){st.type=l.t;st.cut=l.cut}}if($('dl').open)$('dl').close();tabR=null;st.otxt=$('otxt').value='';$('tcol').innerHTML='';table(l.shop||'');$('tmsg').textContent=say||''}
 // say: a message above the paste button. Without it the window answers for the link in lk
 function ask(say){const link=say==='';$('lp').textContent=say||'';$('lgo').hidden=link;$('lbox').hidden=!link;if(link)answerLink();if(!$('dl').open)$('dl').showModal()}
 function answerLink(){const l=lk;if(!typesOf(l.g).includes(l.t))l.t='';const bs=Object.keys(D[l.g]).filter(b=>!TABLES.includes(b)&&(!l.t||tables(l.g,b,l.t).length));
  $('lb').innerHTML=`<option value="">${l.b&&!bs.includes(l.b)?esc(nm(l.b)):'לבחור'}</option>`+bs.map(b=>`<option value="${esc(b)}"${b===l.b?' selected':''}>${esc(nm(b))}</option>`).join('');$('lt').innerHTML=(l.t?'':'<option value="">לבחור</option>')+types(l.g).map(([k,n])=>`<option value="${k}"${k===l.t?' selected':''}>${n}</option>`).join('');
- seg('ldept',DEPT,l.g,v=>{l.g=v;answerLink();$('ldept-'+v).focus()});const o=$('lout'),miss=!l.b&&!l.t?'את המותג ואת סוג הבגד':!l.b?'את המותג':!l.t?'את סוג הבגד':'';$('ltab').hidden=false;
+ seg('ldept',DEPT,l.g,v=>{l.g=v;l.t=sea(l.t,v);answerLink();$('ldept-'+v).focus()});const o=$('lout'),miss=!l.b&&!l.t?'את המותג ואת סוג הבגד':!l.b?'את המותג':!l.t?'את סוג הבגד':'';$('ltab').hidden=false;
  if(miss){o.innerHTML=`<p>הקישור לא אומר ${miss}. בוחרים כאן, והמידה תופיע. אם המותג לא ברשימה, מצלמים את טבלת המידות.</p>`;return}
  const a=byBrand(l.b,st,l);if(!a){o.innerHTML=`<p>אין לנו טבלה של <bdi>${esc(nm(l.b))}</bdi> לבגד הזה. מצלמים את טבלת המידות שבעמוד.</p>`;return}
- if(a.no){o.innerHTML=`<p>כדי לדעת את המידה כאן צריך קודם ${a.no==='bot'?l.g==='f'?'מכנסיים או חצאית':'מכנסיים':'חולצה אחת'} שיושבים עליכם טוב.</p><button class="b" data-cam>לצלם תווית</button>`;$('ltab').hidden=true;return}
+ if(a.no){o.innerHTML=`<p>כדי לדעת את המידה כאן צריך קודם ${{bot:l.g==='f'?'מכנסיים או חצאית שיושבים':'מכנסיים שיושבים',bra:'חזייה אחת שיושבת',shoe:'זוג נעליים אחד שיושב',top:'חולצה אחת שיושבת'}[a.no]} עליכם טוב.</p>${FIXED[l.t]?'<button class="b" data-add>לבחור מותג ומידה</button>':'<button class="b" data-cam>לצלם תווית</button>'}`;$('ltab').hidden=true;return}
  const p=a.L[0],q=a.L[1],from=`${{o:'לפי הטבלה הרשמית של',p:'לפי הטבלה החלקית של',a:'לפי טבלה ישנה של',n:'לפי טבלה לא רשמית של'}[a.s]} <bdi>${esc(nm(l.b))}</bdi> ל${l.g==='f'?'נשים':'גברים'}.`;
  if(p.off){o.innerHTML=`<p><b>אין כאן מידה שמתאימה לכם.</b> המידות שלכם ${p.off==='big'?'גדולות':'קטנות'} מהטבלה. ${from}</p>`;return}$('ltab').hidden=true;
  o.innerHTML=`<div class="big"><span class="k">${esc(p.z)}</span><p><b>להזמין <bdi>${esc(p.z)}</bdi>.</b>${p.alt?` גם <bdi>${esc(p.alt)}</bdi> יכולה להתאים.`:''}${q&&!q.off?` במספרים: <bdi>${esc(q.z)}</bdi>.`:''} ${from}</p></div><button class="b" id="lbuy">הזמנתי <bdi>${esc(p.z)}</bdi></button>`;
@@ -766,13 +1089,22 @@ let inst=null;const PH=/iPhone|iPad|iPod/.test(navigator.userAgent)?'i':/Android
 function how(){$('phow').hidden=!PH||matchMedia('(display-mode: standalone)').matches||!!st.cutin;$('ptxt').innerHTML=PH==='i'?`<p>עושים את זה פעם אחת, באפליקציה "קיצורי דרך" של אפל:</p><ol class="steps"><li>לוחצים על + ומוסיפים את הפעולה <bdi>Copy to Clipboard</bdi> (העתקה ללוח).</li><li>מוסיפים את הפעולה <bdi>Open URLs</bdi> (פתיחת כתובת) ומדביקים בה את הכתובת שלמטה.</li><li>בפרטי הקיצור מפעילים הצגה בתפריט השיתוף, ונותנים לו את השם "מה המידה שלי".</li></ol><button class="b" id="pcopy">להעתיק את הכתובת</button><p>מעכשיו לוחצים בחנות על "שיתוף", בוחרים "מה המידה שלי", וכאן לוחצים "להדביק".</p>`
  :`<p>מוסיפים את האתר למסך הבית. מעכשיו לוחצים בחנות על "שיתוף" ובוחרים "מה המידה שלי". כך גם עם צילום מסך של טבלה.</p>${inst?'<button class="b" id="padd">להוסיף למסך הבית</button>':'<p>בתפריט של כרום בוחרים "הוספה למסך הבית".</p>'}`;
  if($('pcopy'))$('pcopy').onclick=async()=>{const u=location.origin+location.pathname+'#paste';try{await navigator.clipboard.writeText(u);toast('הכתובת הועתקה')}catch{toast(u)}};if($('padd'))$('padd').onclick=async()=>{const p=inst;inst=null;await p.prompt();how()}}
-addEventListener('beforeinstallprompt',e=>{e.preventDefault();inst=e;how()});addEventListener('appinstalled',how);
-async function arrived(){const h=location.hash;if(h!=='#paste'&&h!=='#shared')return;history.replaceState(null,'',location.pathname);
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();inst=e;how();app()});addEventListener('appinstalled',()=>{inst=null;how();app();toast('האפליקציה הותקנה')});
+// installing: Chrome and Edge give a window of their own (inst), an iPhone only a menu, and there the icon starts with a storage of its own, so the garments move with the code
+const APP=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+function app(){CL.draw();$('app').hidden=APP||!(inst||PH==='i');if($('app').hidden)return;$('atxt').innerHTML=PH==='i'?`<p>האתר יקבל אייקון במסך הבית וייפתח במסך מלא, גם בלי אינטרנט.</p><ol class="steps"><li>מעתיקים את הבגדים בכפתור שלמטה, כי האפליקציה נפתחת ריקה.</li><li>לוחצים בדפדפן על "שיתוף" ובוחרים "הוספה למסך הבית".</li><li>פותחים את האפליקציה, לוחצים "להעביר את הבגדים ממכשיר אחר" ומדביקים.</li></ol><button class="b" id="acopy">להעתיק את הבגדים ${esc(whose())}</button>`
+ :'<p>האתר ייפתח בחלון משלו, גם בלי אינטרנט. הבגדים ששמרתם יהיו שם.</p><button class="b" id="aadd">להתקין</button>';
+ if($('acopy'))$('acopy').onclick=()=>$('cp').onclick();if($('aadd'))$('aadd').onclick=async()=>{const p=inst;inst=null;await p.prompt();how();app()}}
+app();if(APP)navigator.storage?.persist?.().catch(()=>{});
+async function arrived(){const h=location.hash;
+ // the extension opens the site on the person it spoke of
+ if(h.startsWith('#of-')){history.replaceState(null,'',location.pathname);shutAll();show2(h.slice(4));return}
+ if(h!=='#paste'&&h!=='#shared')return;history.replaceState(null,'',location.pathname);
  if(h==='#paste'){st.cutin=1;save();how();if(!early())ask('לוחצים "להדביק", ומה ששיתפתם מהחנות ייקרא כאן.');return}
  try{const c=await caches.open('mida-share'),K=await c.keys(),pics=[];let s='';for(const k of K){const r=await c.match(k);if(k.url.endsWith('/text'))s=await r.text();else pics.push(await r.blob())}await caches.delete('mida-share');if(pics.length)gotPics(pics);else gotText(s)}catch{ask('מה ששיתפתם לא הגיע. מעתיקים את הקישור או את הצילום ומדביקים כאן.')}}
 addEventListener('hashchange',arrived);if('serviceWorker' in navigator&&isSecureContext)navigator.serviceWorker.register('sw.js').catch(()=>{});
 function snap(){try{window.claude?.hot?.snapshot(()=>({f:$('dg').open?{fs,ed}:null}))}catch{}}
-const boot=d=>{draw();how();arrived();if(d?.f?.fs){form(d.f.ed?{...d.f.fs,id:d.f.ed}:null);fs={...fs,...d.f.fs};fdraw()}};
+const boot=d=>{CL.start();draw();how();arrived();accStart();if(d?.f?.fs){form(d.f.ed?{...d.f.fs,id:d.f.ed}:null);fs={...fs,...d.f.fs};fdraw()}};
 if(window.claude?.hot?.ready)window.claude.hot.ready(boot);else boot(window.claude?.hot?.data);
 
 }</script></body></html>

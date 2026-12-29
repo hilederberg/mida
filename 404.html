@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>True to My Size</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="canonical" href="https://truetomysize.com/"><meta property="og:title" content="True to My Size"><meta property="og:url" content="https://truetomysize.com/"><meta property="og:description" content="Scan the label of an item that fits well, and see which size to order at every store."><meta property="og:image" content="https://truetomysize.com/card.png">
+<script>
+// the site moved to truetomysize.com. A browser keeps clothes by address, so what is saved here goes along after the #, which is not sent to any server. Nothing is deleted here. The other side is at the head of src/page.html
+(async()=>{const N='https://truetomysize.com/',priv=/\/privacy(\.html)?$/.test(location.pathname);let to=N+(priv?'privacy.html':'')+location.search+location.hash;
+if(!priv)try{const g=k=>localStorage.getItem(k)??undefined,v=g('mida.v1'),f=g('mida.folk'),o=JSON.parse(v||'null');
+ if(v&&(f||o?.items?.length||o?.orders?.length||Object.keys(o?.meas||{}).length)){let s=0;for(const c of v+(f||''))s=(s*31+c.codePointAt(0))|0;to=N+location.search+'#from='+encodeURIComponent(JSON.stringify({v,f,l:g('mida.lang')||'he',a:g('mida.about'),s:String(s),h:location.hash}))}}catch{}
+ // the copy for use without a network is not needed here any more
+ const tidy=async()=>{for(const k of await caches.keys())if(k.startsWith('mida-'))await caches.delete(k);for(const r of await navigator.serviceWorker.getRegistrations())if(new URL(r.scope).pathname.startsWith('/mida/'))await r.unregister()};
+ await Promise.race([tidy().catch(()=>{}),new Promise(y=>setTimeout(y,1000))]);location.replace(to)})();
+</script></head><body style="font:18px/1.6 system-ui;background:#f0e8da;color:#161412;text-align:center;padding:20vh 20px"><p>True to My Size moved to <a href="https://truetomysize.com/">truetomysize.com</a></p><p lang="he" dir="rtl">מה המידה שלי עבר לכתובת <a href="https://truetomysize.com/">truetomysize.com</a></p></body></html>

@@ -1,6 +1,6 @@
 // two jobs. 1: the site opens without a network: what comes from this site is fetched fresh and a copy is kept, and the copy is used when there is no answer.
 // The scanner in t/ is 11 MB and never changes, so it is taken from the copy; a new scanner needs a new name in SCAN
-const PAGE='mida-page',SCAN='mida-scan-1',HOME=new URL('./',self.registration.scope).href,FIRST=['./','manifest.webmanifest','icon-192.png','rubik-he.woff2','rubik-la.woff2'];
+const PAGE='mida-page',SCAN='mida-scan-1',HOME=new URL('./',self.registration.scope).href,FIRST=['./','manifest.webmanifest','manifest.en.webmanifest','icon-192.png','rubik-he.woff2','rubik-la.woff2'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(PAGE).then(c=>c.addAll(FIRST.map(f=>new Request(f,{cache:'no-cache'})))))});
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('mida-scan-')&&k!==SCAN)await caches.delete(k);await self.clients.claim()})()));
 const keep=async(name,key,r)=>{if(r.ok&&r.type==='basic')await(await caches.open(name)).put(key,r).catch(()=>{})};
